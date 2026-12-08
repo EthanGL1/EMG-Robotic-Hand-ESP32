@@ -1,0 +1,26 @@
+# The public repository is intentionally documentation-only.
+*.csv
+*.zip
+*.stl
+*.3mf
+*.step
+*.kicad_*
+*.ino
+*.py
+*.xlsx
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.svg
+*.log
+.env
+.env.*
+*consent*
+*participant*
+*recording*
+*raw*
+node_modules/
