@@ -18,4 +18,4 @@ No license is provided because ownership and redistribution rights for the proje
 
 ## Version
 
-Status assessed on 7 December 2026. The underlying project remains under development; this repository records the evidence boundary at that date.
+Status assessed on 8 December 2026. The Mode 1 Python recorder is version 3.2.0 and uses runtime serial-port selection rather than a machine-specific port default. Its software suite passed 60/60 synthetic/offline tests in the recorded Windows/Python 3.15.2 environment. The port listing at closeout found no device, and no port or physical acquisition was tested. The underlying project remains under development; this repository records the evidence boundary at that date.
