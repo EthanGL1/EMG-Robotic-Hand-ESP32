@@ -1,26 +1,31 @@
-# The public repository is intentionally documentation-only.
-*.csv
-*.zip
-*.stl
-*.3mf
-*.step
-*.kicad_*
-*.ino
-*.py
-*.xlsx
-*.docx
-*.pdf
-*.png
-*.jpg
-*.jpeg
-*.tif
-*.tiff
-*.svg
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
 *.log
-.env
-.env.*
-*consent*
+.DS_Store
+Thumbs.db
+
+# Human recordings and private context must stay outside the public tree
+/contexto/
+/**/grabaciones/raw/
+*.partial.csv
 *participant*
-*recording*
-*raw*
-node_modules/
+*consent*
+*recording*.csv
+*.zip
+*.pdf
+
+# Permit only the documented InMoov mesh directory
+*.stl
+!cad_stl/
+!cad_stl/STL_derecha/
+!cad_stl/STL_derecha/*.stl
+
+# Private CAD editor and incomplete board artifacts
+*.kicad_prl
+*.kicad_pcb
+*.lck
+**/.history/
+**/.git/
+

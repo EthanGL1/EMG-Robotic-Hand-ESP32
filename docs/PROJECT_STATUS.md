@@ -1,25 +1,33 @@
 # Project status
 
-**Assessment date:** 8 December 2026  
-**Repository scope:** Documentation only  
-**Evidence status:** Internal documentary audit; physical operation not verified
+**Snapshot:** 8 December 2026. **Repository scope:** versioned software source, KiCad schematic records, seven upstream InMoov STL meshes, and engineering documentation. **Validation status:** software checks are separate from physical and scientific validation.
 
-## What is documented
+## Version map
 
-The Mode 1 Python acquisition application is now labeled **OWO 3.2.0** and selects a serial adapter at runtime instead of assuming a machine-specific port. Its current software suite passes **60/60 offline synthetic tests** in the recorded Python 3.15.2 Windows environment. The closeout port enumeration found no available serial device; no serial port was opened. The user reports that the application works when connected, but this audit did not independently verify a connected acquisition. The D3/V3 firmware protocol, OWO filter settings, output fields, and scientific results were not changed by this portability closeout.
+| Mode | Version | Role | Evidence status |
+|---|---|---|---|
+| Mode 1 | D3/V3 firmware | Two-channel acquisition protocol; no servo control | Source/build records exist; target 1 kHz and live acquisition were not measured in this migration. |
+| Mode 1 | OWO Python 3.2.0 | GUI recorder for serial D3 frames | 61/61 synthetic/offline tests passed for Windows/Python 3.15.2; no connected port was available during closeout. |
+| Mode 3 | V1, V2, V3 | Historical collective controllers | Preserved as distinct sources; physical operation not established. The two V1 copies differ and are labeled separately. |
+| Mode 3 | V4 | Baseline used in the internal manuscript | Static review and prior compile/test records exist; it was not uploaded or physically exercised in this closeout. |
+| Mode 3 | V5 | Separate sensitivity/angle candidate | Compile-only. It is not the manuscript baseline and has no physical/mechanical validation. |
 
-The project records describe an ESP32-based hand with two sEMG input channels and five servos. The V4 source configures adaptive envelope thresholds and collective open/close commands. It does not implement independent finger movement, a pinch gesture, or a trained classifier. A separate hand-shaped assembly is documented in the private project archive.
+The controller sends five servo outputs as a collective open/close action. Five outputs do not demonstrate five independently controlled fingers. No trained gesture model is included; OWO's model_prediction field is not an inference result.
 
-After the V4 audit, a separate V5 sensitivity candidate was copied and compiled. It changes `FRAC_CIERRE` from 0.40 to 0.35, `FRAC_APERTURA` from 0.70 to 0.60, `K_REPOSO` from 4.0 to 3.5, and commanded open/close angles from 30°/150° to 25°/140°. This candidate has not been uploaded or tested physically; all reported results in the internal manuscript refer to V4. The candidate is not included in this documentation-only repository.
+## Engineering artifact status
 
-## What the available evidence does not establish
+- Seven STL files correspond by name to parts listed on the official InMoov 2020 hand page. The local preparation note reports that these were selected without modification from a user-provided archive. No upstream byte-for-byte comparison was performed. They are attributed to InMoov, carry the upstream CC BY-NC 3.0 terms, and are not presented as original project geometry.
+- No parametric CAD or slicer project was found. The right-hand mesh set is incomplete and fit with the local SG90N is not verified.
+- The KiCad folder contained two schematic variants and one project file. The included export is a source-derived schematic image. The audit reported 31 ERC errors and 7 warnings. The 79-byte PCB file was not treated as a routed board.
+- Firmware pin assignments are documented separately from verified physical wiring. See Pin assignments.
 
-The audit did not establish physical sensor wiring, working electrode acquisition, independent recognition performance, generalization, measured end-to-end movement latency, angular accuracy, repeatability, or safe operation. A successful source compilation and static checks do not demonstrate that firmware was uploaded or that the hand moved as intended. The schematic review reports unresolved electrical-rule-check issues and does not represent a routed PCB.
+## What is not established
 
-No new human recording, electrode application, firmware upload, or physical actuation test was performed as part of the audit. The V5 compile result establishes source buildability only. Historical recordings are not redistributed here, and the records reviewed did not establish the required ethics, consent, ownership, or publication permissions.
+No independent gesture-classification accuracy, between-session generalization, measured sEMG-to-motion latency, force, torque, angular range, repeatability, stall current, electrical isolation, physical emergency stop, or human-use safety is established. No human experiment or live serial acquisition was performed in this migration.
 
-## Work required before further claims
+The repository is not a clinical device or a validated prosthesis. Electrode connection and powered actuation require a qualified electrical/mechanical safety review and independent bench verification.
 
-The electrical design, module modes and reference topology, wiring continuity, isolation, current limits, independent servo supply, physical stop, and pinch or stall hazards require engineering review and bench verification. Human testing requires the relevant ethics and consent determination. A future three-gesture protocol also requires a controller that implements and passes bench audit for the third gesture before data collection.
+## Data and rights boundary
 
-This status describes documentation evidence only. It is not a safety assessment, medical-device assessment, or authorization for human use.
+Raw and partial EMG recordings, participant-level metadata, photos, the original ZIP, the internal manuscript, and third-party PDFs are excluded. The reviewed records did not establish participant consent/ethics status or redistribution permission. Project code and KiCad sources are included at the owner's request without a general reuse license. Only the InMoov meshes have a scoped upstream license notice; do not apply it to other repository files.
+

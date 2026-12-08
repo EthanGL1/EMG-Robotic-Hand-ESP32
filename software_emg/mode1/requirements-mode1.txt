@@ -1,0 +1,7 @@
+# Dependencias directas verificadas para el grabador EMG Modo 1.
+# Entorno local registrado: Python 3.15.2, Windows.
+# Compatibilidad con otros sistemas operativos/Python no se ensayó aquí.
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+pyserial==3.5

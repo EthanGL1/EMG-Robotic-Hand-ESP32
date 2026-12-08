@@ -1,0 +1,13 @@
+component,specification,quantity,source_or_reference,unit_cost_usd,subtotal_usd,status
+ESP32 development board,"ESP32-S Dev Module; exact board revision not physically identified",1 reported,local firmware and schematic records,UNKNOWN,UNKNOWN,reported_not_verified
+AD8232 breakout modules,"Exact breakout manufacturer and circuit variant not identified",2 configured channels,local Mode 1 and Mode 3 records,UNKNOWN,UNKNOWN,reported_not_verified
+Surface electrodes,"Electrode brand and exact type not confirmed",quantity not verified,local protocol notes,UNKNOWN,UNKNOWN,not_verified
+Servo motors,"SG90N marking reported; exact manufacturer/model not verified",5 configured outputs,local firmware records,UNKNOWN,UNKNOWN,reported_not_verified
+Servo power supply,"Dedicated supply required; actual supply/capacity not verified",1 required but not confirmed,schematic labels 5 V; firmware comment is a recommendation,UNKNOWN,UNKNOWN,not_verified
+Tendon line,"Nylon line; exact diameter and quantity not verified",1 roll reported,local cost note without receipt,2.00_REPORTED,UNKNOWN,unverified_report
+Servo adapter,"Adapter print; cost basis and total quantity unclear",UNKNOWN,local cost note without receipt,0.25_REPORTED_BASIS_UNKNOWN,UNKNOWN,ambiguous_report
+Fasteners,"Dimensions and material not verified",5 reported,local notes without purchase record,UNKNOWN,UNKNOWN,unverified_report
+Printed mechanical parts,"Selected InMoov STL subset; actual print material/cost absent",1 incomplete set,project assembly notes,UNKNOWN,UNKNOWN,not_verified
+Wire and protoboard,"Exact quantities and purchase cost absent",UNKNOWN,not inventoried,UNKNOWN,UNKNOWN,not_verified
+TOTAL,"Not calculable from available records",NOT_APPLICABLE,"No complete invoice or verified quantities/costs",NOT_CALCULABLE,NOT_CALCULABLE,not_reported
+

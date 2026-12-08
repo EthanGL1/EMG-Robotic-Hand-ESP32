@@ -1,0 +1,9 @@
+category,representative_location,reason,retained_reference
+RAW_DATA,"historical and partial EMG CSV recordings",Participant data rights, ethics, consent, and redistribution status not established; excluded from public release,"Original project ZIP and private workspace remain preserved"
+PRIVATE_CONTEXT,"contexto/ and checkpoint archives",Contains internal state, audit logs, raw-derived material, and workspace history,"Use the private workspace context/checkpoints under their existing access controls"
+MANUSCRIPT,"articulo/ DOCX, PDF, HTML, Markdown and figures",Internal article and figure rights/editorial status not cleared for redistribution,"Local article remains outside the public package"
+ORIGINAL_ARCHIVE,"MANO_GRABACION_windows_1.zip",Contains mixed project and human-recording materials; not safe for public export,"Preserved unchanged in the project root with hash in private handoff"
+INCOMPLETE_HARDWARE,"79-byte KiCad PCB placeholder",Not a usable or verified board,"Schematic source retained; board remains excluded"
+EDITOR_STATE,"KiCad .history, nested .git, .kicad_prl and lock files",Local editor/history artifacts not part of the release payload,"Preserved in source workspace"
+PRIVATE_BINARY,"third-party research PDFs and auxiliary ZIP files",No redistribution review for those works; not needed to reproduce the public source snapshot,"References point to bibliographic sources"
+CAPTURE_METADATA,"participant/session metadata and raw sidecars",Could reveal participant/session information and is not cleared for public release,"Synthetic fixtures only in the included test suite"

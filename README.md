@@ -1,21 +1,51 @@
-# Two-channel sEMG robotic hand: project documentation
+# EMG Robotic Hand ESP32
 
-This public repository contains a concise project overview and an evidence-bounded status record for a five-servo robotic hand configured for two-channel surface electromyography (sEMG) input.
+This repository contains a versioned engineering handoff for a two-channel surface electromyography (sEMG) robotic-hand project. It combines Mode 1 signal acquisition and Mode 3 collective hand control, a public set of upstream InMoov STL parts, the project KiCad schematic variants, and evidence-bounded engineering documentation.
 
-## Project status
+The repository documents a prototype. It is not a medical device, a validated prosthesis, a clinical controller, or a safety certification.
 
-The manuscript and evidence audit describe V4 threshold-based, collective open/close commands. A separate V5 sensitivity candidate was later compile-checked; it lowers thresholds and commanded angles but has not been uploaded or physically evaluated, and its source is not included here. An assembled hand-shaped prototype is documented in the private project archive, but this repository does not contain photographs, source code, schematics, CAD, or recordings. The available records do not establish independent gesture-recognition performance, measured hand latency, angular accuracy, repeatability, or safety. No validated physical-control claim is made.
+## Current scope
 
-Read [Project status](docs/PROJECT_STATUS.md), [Reproducibility and data boundary](docs/REPRODUCIBILITY.md), and [References](docs/REFERENCES.md).
+- **Mode 1 acquisition:** ESP32 D3/V3 firmware and the OWO Python 3.2.0 recorder. The included suite passed 61/61 synthetic/offline software tests. The serial port is selected at runtime. A connected acquisition was not independently verified in this release.
+- **Mode 3 control:** the versioned collective open/close sketches V1 through V4, plus a separate V5 sensitivity candidate. V4 is the manuscript baseline. V5 was compile-checked only and does not replace V4.
+- **Mechanical files:** seven right-hand STL meshes from the InMoov Hand i2 family are under `cad_stl/`. They are attributed to Gael Langevin / InMoov and carry the upstream CC BY-NC 3.0 terms. This is an incomplete set; it contains no parametric CAD, validated assembly, or project print profile.
+- **Electronics:** two KiCad schematic variants and a high-resolution render are under `hardware/`. They are design records, not an electrically validated or production-ready board. The source audit recorded 31 ERC errors and 7 warnings; the available PCB file was only 79 bytes and is not included.
+- **Experimental data:** participant-level recordings and partial recordings are not included. See `experimental_data/README.md` and `docs/DATA_AND_MODELS.md`.
 
-## Scope and safety
+## Start here
 
-This is a documentation-only status repository. It is not a construction guide, clinical device, or validated controller. The project has not passed physical electrical, mechanical, or human-use validation. Historical human recordings are not included; their ethics, consent, ownership, and redistribution status require documentation before any release.
+Read [Project status](docs/PROJECT_STATUS.md), [Engineering pillars and evidence](docs/ENGINEERING_PILLARS.md), [Pin assignments](docs/PINOUT.md), [Data and model availability](docs/DATA_AND_MODELS.md), and [Reproducibility](docs/REPRODUCIBILITY.md).
 
-## Rights
+The image below is the exported KiCad schematic, not a wiring or safety approval. For legibility, open the SVG directly.
 
-No license is provided because ownership and redistribution rights for the project's source code and design files have not been verified. Public visibility does not grant permission to reuse repository contents. Do not assume any license beyond applicable law.
+![KiCad schematic export; ERC issues remain unresolved](hardware/diagrams/schematic_overview.png)
 
-## Version
+## Run the offline Mode 1 checks
 
-Status assessed on 8 December 2026. The Mode 1 Python recorder is version 3.2.0 and uses runtime serial-port selection rather than a machine-specific port default. Its software suite passed 60/60 synthetic/offline tests in the recorded Windows/Python 3.15.2 environment. The port listing at closeout found no device, and no port or physical acquisition was tested. The underlying project remains under development; this repository records the evidence boundary at that date.
+From the repository root, with a supported Python installation and dependencies in `software_emg/mode1/requirements-mode1.txt`:
+
+```powershell
+python -m pip install -r "software_emg/mode1/requirements-mode1.txt"
+python "software_emg/mode1/doctor.py"
+python "software_emg/mode1/OWO.py" --version
+python -B -m unittest discover -s "software_emg/mode1/grabacion_emg_v3/tests" -p "test_grabador_emg_v3.py" -v
+```
+
+The test suite uses synthetic fixtures. It does not require a serial board and does not validate live sampling, signal quality, electrodes, or hand actuation. See the mode-specific guide before connecting hardware.
+
+## Safety and evidence limits
+
+- The software sends five servo commands collectively; it does not provide independently controlled fingers or a trained gesture classifier.
+- V4's approximately 129 ms threshold-to-final-`Servo.write` value is derived from source timing. It is not a measured sEMG-to-motion latency. A one-second refractory period can delay opening.
+- The BOOT action detaches servo control signals. It does not disconnect actuator power and is not an electrical emergency stop.
+- Actual servo supply topology, common-ground continuity, isolation, electrode current limits, and stall current were not verified. Use a dedicated, appropriately rated servo supply; never power servos from the ESP32 USB, 5 V, or 3.3 V logic rail.
+- No hand motion, force, torque, joint angle, repeatability, physical latency, or human-use safety result is claimed.
+- Do not attach electrodes to a person or energize the mechanism based on this repository alone.
+
+## Rights and redistribution
+
+The InMoov meshes retain their upstream attribution and non-commercial terms; see [`cad_stl/README.md`](cad_stl/README.md). No blanket license is provided for project firmware, Python code, schematics, or documentation. Their presence in this repository follows the project owner's explicit publication request; that does not grant a general reuse license or extend the InMoov license to other files. Third-party dependencies retain their own licenses.
+
+## Citation and version
+
+This documentation snapshot was prepared on 8 December 2026. There is no DOI or publication citation for this prototype. Bibliographic sources and scope notes are in [`docs/REFERENCES.md`](docs/REFERENCES.md).
