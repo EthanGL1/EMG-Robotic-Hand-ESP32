@@ -4,16 +4,16 @@
 
 ## 1. Mechanical origin and modifications
 
-The seven released meshes match filenames listed by the official InMoov Hand 2020 page and were reported in the local preparation note as unmodified files from a user-provided archive. The archive-to-upstream byte hashes were not compared. No project-authored parametric CAD, STEP, F3D, FreeCAD, slicer profile, or G-code was found. No substantial project-specific geometric changes are evidenced. The local right-hand selection is incomplete; assembly completion, SG90N fit, tendon routing, tolerances, strength, and print orientation are unverified.
+The release contains a selected set of 23 local STL files, 48 geometric mesh bodies, in four top-level folders and five inventory categories. The set combines InMoov-derived parts with documented preparation changes: five SG90 pulley cavities were circularized to nominal 5.10 mm, the 29 mm main gear was extracted and translated to the print origin, six additional bodies from the source gear file were separated, and a previously prepared reinforced RotaWrist3 variant was retained. An exact upstream byte comparison was not performed. No project-authored parametric CAD, STEP, F3D, or FreeCAD source was found. This is an incomplete right-hand selection; fit, tendon routing, tolerances, strength, and complete assembly are unverified.
 
 ## 2. Print settings
 
 | Part group | Upstream guidance | Local print record |
 |---|---|---|
-| Covers, palm cover, finger tips | InMoov Hand i2 page: up to 0.25 mm resolution, 30% infill, 2 mm wall; support required; raft if needed by the printer | Material, layer height, infill pattern, wall count, support placement, orientation, temperatures, printer, slicer, and fit are not recorded |
-| Fingers, pulley, adapter | The upstream page gives part-specific support guidance; do not infer local settings from it | No local print profile or material identified |
+| Covers, palm cover, finger tips | InMoov Hand i2 page: up to 0.25 mm resolution, 30% infill, 2 mm wall; support required; raft if needed by the printer | PLA/20% gyroid is a local material estimate; no actual spool, printer, slicer, or completed print record is identified |
+| Hand, fingers, pulley, adapter, transmission, forearm, wrist | Use part-specific upstream orientation/support guidance when available; do not transfer upstream settings as local observations | A starting reference is recorded in `cad_stl/PRINTING_GUIDE.md`: 0.20 mm hand/adapter/covers/forearm, 0.16 mm pulleys/transmission/wrist, 4–5 walls, and ≥0.8 mm top/bottom. Machine-specific temperatures, support, orientation, and fit remain unverified |
 
-The upstream values are references only. They do not describe an observed local print. STL units are not declared by the file format and were not verified against a calibration part.
+The upstream values are references only. The local values describe an estimate and preparation starting point, not settings proven on a particular printer or completed print. STL units are not encoded by the file format; verify the slicer's reported dimensions before printing.
 
 ## 3. Biomechanics, degrees of freedom, range, and torque
 
@@ -59,7 +59,7 @@ Historical data audits are descriptive only: five CSVs contained 1,081,463 rows;
 
 No evidence establishes that the electrode-connected subsystem is battery-only, galvanically isolated from the actuator supply or mains, or protected by verified input-current limits. The AD8232 is a front-end IC; a breakout and the complete system require separate review. The LO pins are configured in V4, but their physical connection and behavior were not checked. Do not connect electrodes to a person on the basis of this design record. No human-use or clinical safety claim is made.
 
-For printing and post-processing, project-specific materials and processes are unrecorded. Follow the safety data sheet for the actual filament, adhesives, solvents, and finishing compounds; control particulate exposure and use appropriate ventilation and PPE. No chemical post-processing is documented as performed.
+For printing, the project records a generic PLA reference profile, but the actual printer, slicer, filament brand, machine parameters, and finished-print settings are unrecorded. Follow the safety data sheet for the actual filament, adhesives, solvents, and finishing compounds; control particulate exposure and use appropriate ventilation and PPE. No chemical post-processing is documented as performed.
 
 ## 8. Reproducible documentation and BOM
 

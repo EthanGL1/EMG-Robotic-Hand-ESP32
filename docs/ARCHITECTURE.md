@@ -1,23 +1,21 @@
 # Architecture
 
-**Snapshot:** 8 December 2026. The diagram describes configured software and signal paths; it does not certify the physical wiring.
+**Snapshot:** 8 December 2026. This text describes configured software and signal paths. It does not certify physical wiring or electrical safety.
 
-```mermaid
-flowchart LR
-  A[AD8232 channel 1] -->|GPIO34 ADC| B[ESP32 Mode 1 D3/V3]
-  C[AD8232 channel 2] -->|GPIO35 ADC| B
-  B -->|USB serial D3 frames| D[OWO 3.2.0 recorder]
-  D --> E[CSV and JSON session files]
-  D --> F[Offline plots and quality flags]
-  G[ESP32 Mode 3 V1 to V5] -->|configured five servo outputs| H[Collective open and close command]
-```
+## Data and control paths
 
-Mode 1 and Mode 3 are separate firmware paths. Mode 1 acquires two ADC channels and records serial frames; it has no servo control. Mode 3 reads two analog channels and commands five outputs collectively; it is not a gesture classifier. The hand controller does not consume the Mode 1 CSV or its Python analysis at runtime.
+1. The two configured AD8232 channels are read by the ESP32 Mode 1 D3/V3 firmware at GPIO34 and GPIO35.
+2. Mode 1 sends serial D3 frames over USB to the OWO Python 3.2.0 recorder, which can save CSV and JSON session files and display offline quality information.
+3. Mode 1 has no servo control. The hand controller does not consume the Mode 1 CSV or Python analysis at runtime.
+4. The separate Mode 3 firmware reads two configured analog inputs and sends five servo outputs together for a collective open or close action. It is not an independent-finger controller or gesture classifier.
 
-| Component | Input | Output | Evidence/limit |
+| Component | Input | Output | Evidence and limit |
 |---|---|---|---|
-| Mode 1 D3/V3 firmware | ADC1 GPIO34 and GPIO35 | Sequenced and timestamped D3 serial frames with raw ADC, conversion fields and CRC | Compiled; no physical rate or analog calibration measured |
-| OWO Python 3.2.0 | D3 frames and pseudonymous session configuration | CSV/JSON and display | 61/61 synthetic/offline tests; no connected acquisition independently repeated |
-| Mode 3 firmware | Two configured analog inputs | Five servo signal outputs | All seven sketches compiled; no upload or physical motion test |
-| KiCad records | Schematic source variants | Logical connection documentation and rendered image | 31 ERC errors and 7 warnings recorded; not a safety approval |
-| STL assets | Upstream InMoov meshes | Seven right-hand part meshes | No parametric source or verified local print/assembly settings |
+| Mode 1 D3/V3 firmware | ADC1 GPIO34 and GPIO35 | Sequenced and timestamped D3 serial frames with raw ADC, conversion fields, and CRC | Build records exist; physical rate and analog calibration were not measured in this release |
+| OWO Python 3.2.0 | D3 frames and pseudonymous session configuration | CSV/JSON and display | Prior synthetic/offline results are in the test report; no connected acquisition was independently verified |
+| Mode 3 firmware | Two configured analog inputs | Five servo signal outputs | Seven versioned sketches are preserved; no physical motion test is claimed here |
+| KiCad records | Two editable schematic variants | Source design records | ERC findings remain; exported electrical diagrams are intentionally absent from this public snapshot |
+| STL assets | 23 selected InMoov-derived binary STL files | 48 geometric mesh bodies in four top-level folders and five inventory categories | No complete validated kit, parametric source, or physical fit/assembly result |
+| Electronics BOM | Project records and configured values | Reported, unknown, and required items separated | Exact variants, vendor, costs, power capacity, and wiring are not fully verified |
+
+See docs/PINOUT.md for software-configured pins, hardware/bom/README.md for material inventory and scope, cad_stl/PRINTING_GUIDE.md for printer-adaptable steps, and docs/KNOWN_ISSUES.md for unresolved validation.

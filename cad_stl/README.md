@@ -1,20 +1,33 @@
-# InMoov Hand i2 mesh subset
+# Selected InMoov-derived hand and wrist meshes
 
-These seven right-hand STL meshes were selected from a user-provided archive. The local preparation record says they were not modified. The official InMoov 2020 page lists the same filenames and declares CC BY-NC 3.0 for the hand files. The local archive was not byte-compared against an upstream download, so no upstream revision or exact-byte claim is made.
+## Contents and scope
 
-**Attribution:** Gael Langevin / InMoov, The new InMoov Hand (2020), https://inmoov.fr/inmoov-hand/ ; related Hand i2 page: https://inmoov.fr/hand-i2/ .
-**License:** Creative Commons Attribution-NonCommercial 3.0 Unported, https://creativecommons.org/licenses/by-nc/3.0/ .
-**Changes:** the local preparation note reports no STL modification; exact upstream-file comparison was not performed. This attribution does not imply InMoov endorsement.
+The release contains 23 binary STL files in cad_stl/STL_derecha, arranged in four top-level folders and five inventory categories: right-hand i2Hand, SG90 pulleys, i2 transmission, InMoov V4 forearm, and reinforced RotaWrist components. The selected files contain 48 geometric mesh bodies. A mesh body is not necessarily a separate functional part.
 
-| Local mesh | Triangles | SHA-256 |
-|---|---:|---|
-| i2_Adapter1109MG.stl | 3,024 | F1002AB0B22B7B5B8C45EB2F6CA7A9B372B5BE258B779FB75FB8F9CBF549AB68 |
-| i2_CoverFingerV3.stl | 27,916 | A22FB4607B8E3D59A52D553C475EADE29C702D82A214DF5A20C277560542467D |
-| i2_FingersTipX5V2.stl | 51,650 | 201DC2A39BA3B40642B5844316A3190B87A9C77B6F54C38262CD607541868841 |
-| i2_FingersX5V2.stl | 63,966 | 99E95C3809E16A2F88EEC48A1A7777B25FB28D2F71801D39DC277AD0847D2C6A |
-| i2_HandCoverV2.stl | 16,588 | 722F1023509D4871B39DE68474C65D65C8A79EE0BA9514F1DDF90945CC4884B2 |
-| i2_PalmCoverV2.stl | 15,274 | 27F0410FD2F9F00447D169AA8C49EBB7EF1489B345234A4E5D1E09549108D95A |
-| i2_PulleyX5V1.stl | 30,290 | 3773AA15F87828BB69179D525B7DD87E5A100FC3A2BCBD7C510E995BEC261BBB |
+This is a selected, incomplete set, not a complete validated hand kit. There is no parametric CAD, STEP source, slicer project, 3MF, G-code, validated scale, measured printer profile, or physical fit record. The STL format does not store a unit declaration. Confirm the displayed dimensions in the slicer before printing.
 
-This is an incomplete part set, not a complete validated hand kit. No parametric CAD, STEP, slicer profile, G-code, verified scale, material, or local print settings were found. Confirm adapter fit, tendon routing, clearances, and assembly in a non-powered bench setup before printing the full set. Do not infer the local printer settings from upstream guidance.
+Use the path-level cad_stl/MANIFEST.csv and STL_derecha/Documentacion/Inventario_STL.csv to check filenames, mesh bytes, triangle counts, SHA-256 values, source inventory, and estimated material. Run python cad_stl/tools/verify_meshes.py from the repository root to check the 23 meshes and regenerate the manifest. The Spanish visual inventory in STL_derecha/Documentacion/Inventario_visual_STL.png is a companion overview.
 
+## Attribution, license, and changes
+
+Attribution: Gaël Langevin / InMoov, The new InMoov Hand (2020), https://inmoov.fr/inmoov-hand/; related Hand i2 page: https://inmoov.fr/hand-i2/; InMoov Download page: https://inmoov.fr/download/.
+
+The upstream InMoov assets are identified by the project as Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0): https://creativecommons.org/licenses/by-nc/3.0/. This notice is limited to the attributed InMoov-derived STL assets and does not license unrelated project code or documentation. It does not imply InMoov endorsement.
+
+The local preparation records describe these changes:
+
+- The SG90 pulley file is derived from an SG90 4.8 mm base profile and has a circularized, nominal 5.10 mm inner shaft cavity. The nominal cavity is not a verified fit or torque-transmitting coupling.
+- The main 29 mm transmission gear was extracted from the split i2_WristGearV1 set and translated to the print origin; its recorded dimensions and teeth were not changed.
+- Six i2_WristGearV1 bodies are supplied as separate files. Do not add the old combined seven-body file on top of those splits.
+- The RotaWrist3 file is a pre-existing reinforced local variant. This release did not perform a new strength analysis or physical test.
+- The remaining files are selected as received in the local set. An exact upstream-file byte comparison was not performed, so that statement does not establish byte identity with a specific upstream archive.
+
+### Secondary repository overlap
+
+At the `fiifidawson/S.A.R.R.A` public repository revision `e7af02821fb1813cdce1e0e7c977571ef15ef1dc`, six selected files have byte-identical Git blob hashes to files in that repository: `robpart2V4.stl`, `robpart3V4.stl`, `robpart4V4.stl`, `robpart5V4.stl`, `RotaWrist1V4.stl`, and `RotaWrist2V3.stl`. Its README describes the mechanical system as an InMoov hand and forearm. This confirms that identical copies are present there, not which archive supplied the local files or who authored the original meshes. The S.A.R.R.A repository also has a root MIT license; this release does not treat that repository-level license as replacing the InMoov terms for these derived design assets. The local preparation note credits both Gaël Langevin/InMoov and Fiifi Dawson/S.A.R.R.A as source context. See `docs/THIRD_PARTY_NOTICES.md` for the attribution boundary. No endorsement by either project is implied.
+
+## Print preparation
+
+Read cad_stl/PRINTING_GUIDE.md before slicing. It separates the selected local reference profile from upstream Hand i2 settings and machine-specific parameters. Print and check a small calibration piece and one pulley before committing material to the full set. Test fit and retention without power, force, or a person wearing electrodes.
+
+The files and their geometric estimates do not establish printability, strength, tendon routing, joint clearances, or assembly. Do not use the printed mechanism with a person until the electrical and mechanical safety path has been independently reviewed.
