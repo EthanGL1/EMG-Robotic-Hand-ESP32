@@ -37,7 +37,7 @@ software/
   requirements/                  Dependencias separadas por entorno
 hardware/
   kicad/                         Esquemático y PDF actuales del controlador multigesto
-  bom/                           Electrónica, materiales y datos desconocidos
+  bom/                           Inventario de componentes y materiales
 cad/stl/                          Inventario mecánico seleccionado
 data/
   raw_csv/                        Cinco CSV originales
@@ -47,6 +47,8 @@ docs/
 tools/
   tests/                           Pruebas de rutas, manifiestos y firmware
 ~~~
+
+La lista independiente con cantidades, costos reportados y referencias comparables de un solo comercio está en [hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md](hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md).
 
 Las versiones retiradas del Modo 3 se pueden recuperar del historial Git. No se mantienen carpetas legacy, archive o copias espejo de los archivos fuente en el árbol activo.
 
