@@ -2,11 +2,11 @@
 # Clasifica movimientos (dedos y puno) a partir de una grabacion EMG usando PyTorch.
 #
 # Uso:        py modelo_emg_torch.py emg_20261116_142307.csv   (Windows; en Mac: python3 ...)
-#             (en VS Code con el boton de ejecutar, sin argumentos, usa el emg_*.csv mas reciente de esta carpeta)
+#             (sin argumentos busca el emg_*.csv mas reciente en data/raw_csv/)
 # Requisitos: py -m pip install torch numpy pandas scipy scikit-learn matplotlib   (Mac: python3 -m pip ...)
 #
-# Pensado para grabaciones hechas con grabar_emg_v2.py (un movimiento por repeticion).
-# Si el CSV tiene dos canales (columnas mV = flexores y mV_ext = extensores), usa los rasgos de los dos.
+# Acepta CSV históricos con etiqueta/repeticion y mV o flexores_mV/extensores_mV.
+# El formato de adquisición D3/V3 necesita una adaptación revisada; no se remapean etiquetas automáticamente.
 #
 # Que hace, paso a paso:
 #   1) Aísla las filas de reposo y movimiento de cada repetición antes de filtrar.
@@ -32,6 +32,7 @@ if str(SOFTWARE_DIR) not in sys.path:
     sys.path.insert(0, str(SOFTWARE_DIR))
 from project_paths import PROCESSED_RESULTS_DIR, RAW_DATA_DIR
 from emg_features import extraer_rasgos_repeticion
+from input_schema import normalize_legacy_csv, validate_cv_class_counts
 
 # ----------------------------- Configuracion (cambia y experimenta) -----------------------------
 MODELO = "lineal"        # "lineal" = regresion logistica | "mlp" = red neuronal con una capa oculta
@@ -56,12 +57,14 @@ else:
     archivo = str(candidatos[-1])
 print("Usando:", os.path.basename(archivo))
 df = pd.read_csv(archivo)
-df = df.rename(columns={"flexores_mV": "mV", "extensores_mV": "mV_ext"})   # tambien acepta el formato emg_dual_*.csv
+try:
+    df, canales_csv = normalize_legacy_csv(df)
+except ValueError as exc:
+    print(f"Error de esquema CSV: {exc}", file=sys.stderr)
+    sys.exit(2)
 etiquetas = df.etiqueta.to_numpy()
 repeticiones = df.repeticion.to_numpy()
-CANALES = {"mV": "flex_"}                          # columna del CSV -> prefijo de sus rasgos
-if "mV_ext" in df.columns and df.mV_ext.notna().all():
-    CANALES["mV_ext"] = "ext_"                     # segundo sensor (extensores)
+CANALES = {canal: ("flex_" if canal == "mV" else "ext_") for canal in canales_csv}
 print("Canales:", ", ".join({"mV": "flexores", "mV_ext": "extensores"}[c] for c in CANALES))
 
 # ----------------------------- 2) Rasgos por intento -----------------------------
@@ -71,7 +74,7 @@ RASGOS_CANAL = ["log_rms", "log_rms_rel", "log_wl", "cruces_cero", "cambios_pend
 NOMBRES_RASGOS = [p + n for p in CANALES.values() for n in RASGOS_CANAL]   # 15 por canal
 
 X, Y = [], []
-es_mov = ~pd.Series(etiquetas).str.startswith("reposo").to_numpy()
+es_mov = ~pd.Series(etiquetas).str.lower().str.startswith("reposo").to_numpy()
 for r in sorted(set(repeticiones[es_mov])):
     idx = np.where((repeticiones == r) & es_mov)[0]
     ridx = np.where((repeticiones == r) & ~es_mov)[0]
@@ -88,7 +91,15 @@ for r in sorted(set(repeticiones[es_mov])):
     Y.append(etiquetas[idx[0]])
 X = np.array(X, dtype=np.float32)
 clases = sorted(set(Y))
+try:
+    validate_cv_class_counts(Y, N_PLIEGUES)
+except ValueError as exc:
+    print(f"Error de datos de entrenamiento: {exc}", file=sys.stderr)
+    sys.exit(2)
 y_num = np.array([clases.index(c) for c in Y])    # PyTorch trabaja con numeros: 0, 1, 2...
+if X.ndim != 2 or X.shape[0] == 0 or not np.isfinite(X).all():
+    print("Error de datos de entrenamiento: no hay una matriz de rasgos bidimensional y finita para entrenar.", file=sys.stderr)
+    sys.exit(2)
 print(f"{len(X)} intentos, {X.shape[1]} rasgos, clases: {clases}")
 
 # ----------------------------- 3) Modelos de PyTorch -----------------------------

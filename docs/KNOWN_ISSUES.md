@@ -23,6 +23,8 @@ La hoja representa ánodos LED a GPIO y cátodos a GND común, activos en HIGH; 
 
 La validación aleatoria usa vectores de rasgos de repeticiones del material disponible; no hay una partición independiente por persona o sesión. El filtro bidireccional ahora procesa cada segmento de movimiento/reposo de forma aislada, de modo que una repetición vecina no aporta contexto al filtrado; la correlación entre ensayos de una misma sesión aún limita la inferencia. No interpretes estas métricas como rendimiento entre sesiones o personas.
 
+El entrenador acepta actualmente los CSV históricos con `etiqueta`/`repeticion` y `mV` o los canales duales históricos. No consume directamente los CSV D3/V3 del Modo 1; el código los rechaza para evitar asignar etiquetas o agrupar repeticiones sin una adaptación validada. Las grabaciones parciales con menos de cuatro repeticiones válidas para alguna clase tampoco son aptas para la configuración actual de cuatro pliegues.
+
 ## Mecánica e impresión
 
 El paquete STL es una selección incompleta. No hay CAD paramétrico, STEP, G-code ni perfil ligado a impresora y filamento identificados. La escala, el ajuste del adaptador, el recorrido de tendones, las holguras, la resistencia y el ensamblaje siguen sin validar. Usa una prueba de banco sin energía antes de probar movimiento.

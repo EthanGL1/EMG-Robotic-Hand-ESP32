@@ -17,12 +17,18 @@ Para Modo 1, usa CPython 3.15.x, que coincide con el entorno registrado para `so
 
 El listado de puertos no abre una conexión serial. Para análisis offline, crea otro entorno e instala software/requirements/research-analysis.txt. No ejecutes el análisis con un archivo que no tenga autorización de uso.
 
+Para el modo de análisis, usa CPython 3.12.x y el archivo de dependencias separado:
+
+    py -3.12 -m venv .venv-research
+    .\.venv-research\Scripts\python.exe -m pip install -r software/requirements/research-analysis.txt
+    .\.venv-research\Scripts\python.exe -m pip check
+
 ## Sintaxis, pruebas y compilación
 
     python -m compileall -q software tools
-    python -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
-    python -B -m unittest discover -s software/machine_learning/tests -p "test_*.py" -v
-    python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+    .\.venv-mode1\Scripts\python.exe -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
+    .\.venv-research\Scripts\python.exe -B -m unittest discover -s software/machine_learning/tests -p "test_*.py" -v
+    .\.venv-mode1\Scripts\python.exe -B -m unittest discover -s tools/tests -p "test_*.py" -v
     powershell -ExecutionPolicy Bypass -File firmware/compile_all.ps1
 
 La compilación genera binarios locales y no programa la placa. Las pruebas automatizadas no activan hardware ni abren un puerto COM.
@@ -30,7 +36,7 @@ La compilación genera binarios locales y no programa la placa. Las pruebas auto
 ## Alcance y criterios de aceptación
 
 - `test_grabador_emg_v3.py` verifica el protocolo, las rutas, la captura y la exportación con datos sintéticos; no requiere un ESP32 ni abre puertos seriales.
-- `software/machine_learning/tests/` verifica el contrato de extracción por repetición y las transformaciones de rasgos con datos sintéticos; no entrena ni publica un modelo.
+- `software/machine_learning/tests/` verifica los esquemas CSV admitidos/rechazados, la relación clase/repetición, el mínimo por pliegue y las transformaciones de rasgos con datos sintéticos; no entrena ni publica un modelo.
 - `tools/tests/` verifica el filtro de publicación del manifiesto, la resolución de rutas de software y las condiciones estáticas documentadas del firmware.
 - Aceptación: cada comando termina con código de salida cero y la suite informa cero fallos. Un resultado satisfactorio solo cubre el alcance sintético o estático indicado arriba.
 - `compile_all.ps1` debe completar los cinco sketches mantenidos sin cargar código. La verificación física, serial, eléctrica y mecánica queda fuera de estas pruebas.

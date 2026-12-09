@@ -1,6 +1,7 @@
 # Local environments and generated files
 .venv/
 .venv-mode1/
+.venv-research/
 .venv-legacy/
 venv/
 env/
