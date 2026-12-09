@@ -1,21 +1,56 @@
-# Architecture
+# Arquitectura del sistema y modos de software
 
-**Snapshot:** 8 December 2026. This text describes configured software and signal paths. It does not certify physical wiring or electrical safety.
+El proyecto integra adquisición sEMG, análisis offline y control autónomo de una mano experimental. El Modo 1 no transmite señales al controlador de mano en tiempo real; el Modo 3 no carga el modelo PyTorch.
 
-## Data and control paths
+## Modos y protocolos
 
-1. The two configured AD8232 channels are read by the ESP32 Mode 1 D3/V3 firmware at GPIO34 and GPIO35.
-2. Mode 1 sends serial D3 frames over USB to the OWO Python 3.2.0 recorder, which can save CSV and JSON session files and display offline quality information.
-3. Mode 1 has no servo control. The hand controller does not consume the Mode 1 CSV or Python analysis at runtime.
-4. The separate Mode 3 firmware reads two configured analog inputs and sends five servo outputs together for a collective open or close action. It is not an independent-finger controller or gesture classifier.
-
-| Component | Input | Output | Evidence and limit |
+| Modo | Entrada y procesamiento | Salida | Fuentes mantenidas |
 |---|---|---|---|
-| Mode 1 D3/V3 firmware | ADC1 GPIO34 and GPIO35 | Sequenced and timestamped D3 serial frames with raw ADC, conversion fields, and CRC | Build records exist; physical rate and analog calibration were not measured in this release |
-| OWO Python 3.2.0 | D3 frames and pseudonymous session configuration | CSV/JSON and display | Prior synthetic/offline results are in the test report; no connected acquisition was independently verified |
-| Mode 3 firmware | Two configured analog inputs | Five servo signal outputs | Seven versioned sketches are preserved; no physical motion test is claimed here |
-| KiCad records | Two editable schematic variants | Source design records | ERC findings remain; exported electrical diagrams are intentionally absent from this public snapshot |
-| STL assets | 23 selected InMoov-derived binary STL files | 48 geometric mesh bodies in four top-level folders and five inventory categories | No complete validated kit, parametric source, or physical fit/assembly result |
-| Electronics BOM | Project records and configured values | Reported, unknown, and required items separated | Exact variants, vendor, costs, power capacity, and wiring are not fully verified |
+| 1 — adquisición D3/V3 | Dos salidas analógicas AD8232; firmware D3/V3 y OWO 3.2.0. GPIO34/35 y 921600 baud son configuración de código. El objetivo de 1 kHz no es una tasa física medida. OWO enumera puertos y deja seleccionar el COM en tiempo de ejecución. | Visualización y archivos CSV/JSON en `data/raw_csv/`; sin control de servos. | `firmware/mode1/emg_grabar_v3/`, `software/mode1/OWO.py` |
+| 1 — protocolos auxiliares anteriores | El firmware de texto numérico y `grabar_emg_v2.py` usan 921600 baud; el diagnóstico AD8232 lee OUT/LO a 115200 baud. No mezclar framing, baud ni firmware con D3/V3. | Captura o diagnóstico serial, separados de OWO D3/V3. | `firmware/mode1/emg_grabar_text_protocol/`, `software/acquisition/grabar_emg_v2.py`, `firmware/mode1/emg_ad8232_diagnostic/` |
+| 2 — análisis offline | `modelo_emg_torch.py` lee CSV históricos con `etiqueta`/`repeticion` y `mV`, o `flexores_mV`/`extensores_mV`; rechaza directamente el esquema D3/V3. Extrae rasgos por repetición y usa validación cruzada estratificada aleatoria. El preflight exige al menos cuatro repeticiones válidas por clase para cuatro pliegues y que cada ID de repetición corresponda a una sola etiqueta. | Tablas, figuras y modelo experimental local en `data/processed_results/`; no se publica modelo entrenado ni se conecta a firmware. | `software/signal_processing/`, `software/machine_learning/modelo_emg_torch.py` |
+| 3 — ciclo original | No lee EMG, LO ni botón; rutina temporizada de cinco servos, entre 0° y 180° con pausas de 3 s. | Movimiento colectivo de ensayo, sin calibración ni gestos independientes. | `firmware/mode3/collective_open_close_original/` |
+| 3 — controlador multigesto | Lee dos canales EMG en GPIO34/35, sin usar LO. Clasifica con umbrales y patrones calibrados, no con red neuronal. | Apertura/cierre colectivos y patrones calibrados para medio/pulgar; cinco indicadores de estado. | `firmware/mode3/multigesture_led_controller/` |
 
-See docs/PINOUT.md for software-configured pins, hardware/bom/README.md for material inventory and scope, cad_stl/PRINTING_GUIDE.md for printer-adaptable steps, and docs/KNOWN_ISSUES.md for unresolved validation.
+Las utilidades de texto experimentales `software/experimental_protocols/grabar_abrir_cerrar.py` y `owo_multimovement_gui.py` son auxiliares antiguas. `software/signal_processing/revisar_calidad.py` acompaña flujos de protocolo anteriores; no reemplaza OWO 3.2.0/D3/V3.
+
+El análisis offline usa una fila de características por repetición. Las repeticiones de una persona o sesión pueden caer en particiones distintas; las métricas no prueban generalización entre sujetos o sesiones. El filtrado bidireccional se aplica dentro de cada segmento movimiento/reposo de una repetición.
+
+## Diagrama del sistema
+
+~~~mermaid
+flowchart LR
+  flexor[AD8232 flexores] -->|OUT GPIO34| acquisition[ESP32 Modo 1 D3/V3]
+  extensor[AD8232 extensores] -->|OUT GPIO35| acquisition
+  acquisition -->|USB UART 921600 baud| owo[OWO Python 3.2.0]
+  owo --> raw[CSV local]
+  raw --> offline[Análisis offline]
+  offline --> processed[Resultados locales]
+
+  channel_a[Canal EMG A] -->|OUT GPIO34| hand[ESP32 controlador EMG Modo 3]
+  channel_b[Canal EMG B] -->|OUT GPIO35| hand
+  hand -->|GPIO23 22 21 19 18| servo[Cinco servos]
+  hand -->|GPIO32 33 26 27 14| indicators[LED de estado]
+  cycle[Sketch original temporizado, sin EMG] -->|GPIO23 22 21 19 18| servo
+  supply[Fuente separada para servos] --> servo
+~~~
+
+## Control Modo 3 y límites
+
+Los dos sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. GPIO0/BOOT y `Servo.detach()` no desconectan la alimentación de los actuadores ni son un paro de emergencia. Usa fuente de servos separada y revisa topes y movimiento sin carga antes de cualquier ensayo.
+
+GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa herramienta y el Modo 3 corresponden a programas y conexiones independientes. Consulta [PINOUT.md](PINOUT.md) antes de cablear.
+
+## Organización
+
+- `firmware/`: sketches activos, catálogo y compilación.
+- `software/`: adquisición, protocolos, análisis y dependencias separadas.
+- `data/raw_csv/`: ubicación local ignorada por Git; los datos humanos no se distribuyen sin permiso documentado.
+- `data/processed_results/`: destino local de datos derivados.
+- `hardware/kicad/`: un proyecto editable actual del Modo 3; las hojas históricas se recuperan del historial Git.
+- `hardware/bom/`: componentes, materiales, cantidades conocidas y datos pendientes.
+- `cad/stl/`: selección incompleta de 23 mallas y guías FDM generales.
+- `docs/`: arquitectura, instrucciones de uso y límites técnicos.
+- `tools/`: generación de manifiestos y utilidades de mantenimiento.
+
+No hay esquemáticos dedicados al grabador D3/V3 ni al ciclo original de servos; sus pinouts se describen desde el firmware.

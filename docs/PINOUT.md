@@ -1,38 +1,23 @@
-# Pin assignments
+# Mapa de pines por firmware y esquemático
 
-**Status:** software-configured pins transcribed from source code. This is not a validated wiring table. The KiCad schematic has unresolved ERC findings and physical continuity was not checked.
+Las columnas de firmware se leen del código fuente. La columna KiCad describe la hoja actual del Modo 3. Ninguna tabla verifica la continuidad de un montaje.
 
-## Mode 1: acquisition firmware D3/V3
+| Implementación | EMG OUT | LO+ / LO− | Servos: pulgar/índice/medio/anular/meñique | LEDs: color, función y GPIO | Botón | Serie |
+|---|---|---|---|---|---|---:|
+| Modo 1 D3/V3 | GPIO34 / GPIO35 | No leído | — | — | — | 921600 baud |
+| Modo 1 diagnóstico AD8232 | GPIO34 / GPIO35 | GPIO32 / GPIO18; GPIO33 / GPIO19 | — | — | — | 115200 baud |
+| Modo 1 texto numérico | GPIO34 / GPIO35 | No leído | — | — | — | 921600 baud |
+| Modo 3 ciclo original | No leído | No leído | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | — | — | 115200 baud |
+| Modo 3 multigesto | GPIO34 / GPIO35 | No leído | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | Verde reposo GPIO32; azul puño GPIO33; rojo abrir GPIO26; blanco medio GPIO27; amarillo pulgar GPIO14 | GPIO0 a GND, INPUT_PULLUP | 115200 baud |
+| Hoja KiCad actual | GPIO34 / GPIO35 | LO y SND no conectados | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | Ánodos a GPIO32/33/26/27/14; cátodos a GND común | GPIO0 a GND | No aplica |
 
-| Function | ESP32 pin | Notes |
-|---|---:|---|
-| Flexor-channel ADC input | GPIO34 | AD8232 OUT is the configured input. |
-| Extensor-channel ADC input | GPIO35 | AD8232 OUT is the configured input. |
-| Serial data | USB/UART | D3/V3 firmware target is 921600 baud. |
-| Servos | None | Acquisition-only firmware. |
-| LO+/LO- | None | Acquisition-only firmware does not read these pins. |
+## Restricciones de conexión
 
-The code configures 12-bit ADC conversion and a target 1 kHz paired frame rate; the actual rate, channel skew, analog scaling, and data loss require measurement.
-
-The latest project wiring note records two AD8232 breakouts powered from 3.3 V and common ESP32 ground, with each OUT assigned to its ADC input above. It lists two three-lead sets for six electrode positions, but does not identify the actual module or lead connector. It says LO+/LO− are unused; SDN may be left open only when a pull-up is confirmed on the exact breakout, otherwise it must be held high as that module specifies. These are recorded connection intentions, not a checked wiring harness. Confirm labels and datasheets for the exact board and breakout. This text replaces a rendered connection diagram; it does not establish electrical safety or authorize connection to a person.
-
-## Mode 3: hand-control firmware V4
-
-| Function | ESP32 pin | Notes |
-|---|---:|---|
-| EMG channel 1 | GPIO34 | Configured ADC input. |
-| EMG channel 2 | GPIO35 | Configured ADC input. |
-| LO+ channel 1 | GPIO32 | Configured digital input; physical connection unverified. |
-| LO- channel 1 | GPIO33 | Configured digital input; physical connection unverified. |
-| LO+ channel 2 | GPIO25 | Configured digital input; physical connection unverified. |
-| LO- channel 2 | GPIO27 | Configured digital input; physical connection unverified. |
-| Thumb servo signal | GPIO23 | Software assignment. |
-| Index servo signal | GPIO22 | Software assignment. |
-| Middle servo signal | GPIO21 | Software assignment. |
-| Ring servo signal | GPIO19 | Software assignment. |
-| Little-finger servo signal | GPIO18 | Software assignment. |
-| BOOT input | GPIO0 | Toggles servo signal attach/detach; not a power-cut E-stop. |
-
-Mode 1 and Mode 3 are different firmware modes. Do not combine the pin tables or assume the schematic proves the wiring. Servo power must use a separate, appropriately rated supply and must not be taken from ESP32 logic rails.
-
-
+- La hoja y el firmware conectan ánodos LED a sus GPIO y cátodos a GND común; el nivel activo es HIGH. El mapa de colores fue reportado por el usuario, pero no se identificaron modelo ni limitadores internos.
+- No se reportan resistencias externas de 330 ohmios. No energices LED desnudos sin limitar corriente. Si el módulo incluye resistencias, verifica su ficha o topología antes de conectar.
+- Modo 3 multigesto configura GPIO32, GPIO33, GPIO26, GPIO27 y GPIO14 como salidas LED. No conectes señales LO de otro módulo a esos pines al usar este firmware.
+- El firmware multigesto no lee LO y no detecta electrodos sueltos. Un LED apagado no confirma contacto adecuado.
+- El ciclo original de Modo 3 no lee EMG, LO ni el botón; ordena 0° y 180° a los cinco servos con pausas de 3 s. Comprueba límites mecánicos en una prueba de banco sin potencia antes de conectar la mano.
+- GPIO0/BOOT no corta la alimentación de servos ni constituye un paro eléctrico.
+- Alimenta los servos desde una fuente separada dimensionada y protegida para los servos reales; no uses la alimentación lógica del ESP32. El esquema no demuestra capacidad de corriente, protección, aislamiento ni seguridad.
+- Los ángulos son valores de código, no posiciones mecánicas verificadas. El pulgar tiene sentido invertido respecto de los otros cuatro dedos.

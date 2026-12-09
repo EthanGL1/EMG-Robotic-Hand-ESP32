@@ -1,44 +1,52 @@
-# EMG Robotic Hand ESP32
+# Mano robótica con control sEMG y ESP32
 
-This repository is a versioned engineering handoff for a two-channel surface electromyography (sEMG) robotic-hand prototype. It contains the recorded Mode 1 acquisition software, Mode 3 collective control versions, editable KiCad schematic sources, a selected InMoov-derived mechanical set, and evidence-bounded documentation.
+Prototipo universitario de ingeniería para adquirir señales de electromiografía de superficie (sEMG), analizar registros de forma offline y accionar una mano mecánica. El repositorio contiene firmware ESP32, software Python, esquemáticos editables de KiCad y una selección de mallas STL.
 
-This prototype is not a medical device, validated prosthesis, clinical controller, or safety certification.
+El proyecto no es un dispositivo médico ni una prótesis validada. La configuración del código no demuestra que el hardware esté conectado, sea seguro o funcione físicamente.
 
-## Current release
+## Modos de operación
 
-- **Mode 1:** ESP32 D3/V3 acquisition firmware and OWO Python 3.2.0 recorder. Previous offline test results are recorded in software_emg/mode1/RESULTADOS_PRUEBAS.md. They do not establish live acquisition or physical performance; tests were not repeated for this mechanical documentation update.
-- **Mode 3:** V1 through V4 collective open/close versions and a separate V5 sensitivity candidate. V4 remains the manuscript baseline. V5 is compile-only and has no physical validation.
-- **Mechanical files:** 23 binary STL files under cad_stl/STL_derecha, arranged in four top-level folders and five inventory categories. The files contain 48 geometric mesh bodies. This is a selected, incomplete set without validated fit, complete assembly, parametric CAD, STEP, 3MF, or G-code.
-- **Printing:** cad_stl/PRINTING_GUIDE.md gives a cross-printer workflow and labels the local PLA profile as a starting reference. The printer, slicer, filament brand, and machine-specific profile were not supplied.
-- **Electronics and materials:** hardware/bom/BOM.csv records reported, configured, required, and unknown items separately. Actual component identities and a complete cost total remain unverified.
-- **KiCad:** two editable schematic variants remain under hardware/kicad_schematic. Exported diagram files are not part of this release. The text-only pin assignments and BOM are not verified wiring or a production-ready board.
-- **Experimental data:** participant-level and partial EMG recordings, participant metadata, photographs, the original ZIP, the internal manuscript, and third-party PDFs are excluded. See experimental_data/README.md and docs/DATA_AND_MODELS.md.
+| Modo | Función | Componentes principales |
+|---|---|---|
+| 1 | Adquisición de dos canales sEMG mediante protocolo D3/V3 | ESP32, dos canales AD8232 y OWO Python 3.2.0 |
+| 2 | Inspección y análisis offline de CSV compatibles | Herramientas de procesamiento y modelo exploratorio PyTorch |
+| 3 | Accionamiento de la mano | Un sketch original de ciclo colectivo o un controlador EMG multigesto; son firmwares alternativos |
 
-## Start here
+El Modo 1 no controla los servos en tiempo real. El Modo 2 no se carga en el ESP32. Los dos sketches del Modo 3 usan conexiones distintas; consulta el [mapa de pines](docs/PINOUT.md) antes de cablear.
 
-Read docs/PROJECT_STATUS.md, docs/ENGINEERING_PILLARS.md, docs/PINOUT.md, docs/DATA_AND_MODELS.md, and docs/REPRODUCIBILITY.md. For printing and assembly preparation, read cad_stl/PRINTING_GUIDE.md and cad_stl/README.md. For electronics, materials, and cost limitations, read hardware/bom/README.md.
+## Estructura
 
-## Offline Mode 1 checks
+```text
+firmware/       Sketches activos y catálogo
+software/       Adquisición, protocolos, análisis y dependencias
+hardware/       KiCad y lista de materiales
+cad/stl/        Inventario de 23 mallas seleccionadas y guías de impresión
+data/raw_csv/   Ubicación local ignorada por Git para datos autorizados
+data/processed_results/  Resultados procesados locales
+docs/           Arquitectura, instalación, uso, límites y referencias
+tools/          Generador de manifiestos y utilidades de mantenimiento
+```
 
-The prior offline test report and dependency list are in software_emg/mode1. Those checks use synthetic fixtures. They do not require a serial board and do not validate live sampling, signal quality, electrodes, hand movement, or actuation.
+## Inicio rápido
 
-## Release integrity
+Consulta la [guía de uso](docs/USER_GUIDE.md) para preparar los entornos de Python en Windows, seleccionar un puerto serial y ejecutar las aplicaciones. El firmware activo y sus limitaciones se describen en [firmware/](firmware/README.md). Las dependencias están separadas por entorno en `software/requirements/`.
 
-Run `python tools/build_release_manifests.py` from this directory to regenerate `docs/PUBLIC_RELEASE_MANIFEST.csv` and `SHA256SUMS.txt`. The manifest records each content file's size, SHA-256, classification, and rights boundary. `SHA256SUMS.txt` covers every other file, including the manifest. The selected 23 STL hashes and mesh counts are also summarized in `cad_stl/MANIFEST.csv`.
+## Datos experimentales
 
-## Safety and evidence limits
+Los CSV humanos originales no se distribuyen en esta versión mientras no exista autorización de redistribución documentada. `data/raw_csv/` conserva solo una guía; Git ignora los CSV colocados allí. Para análisis local, utiliza una copia autorizada y conserva intactos sus encabezados y bytes. Consulta [datos y modelos](docs/DATA_AND_MODELS.md).
 
-- The controller sends five servo commands collectively. It does not provide five independently controlled fingers or a trained gesture classifier.
-- V4's approximately 129 ms threshold-to-final Servo.write value is derived from source timing. It is not measured sEMG-to-motion latency. A one-second refractory period can delay opening.
-- The BOOT action detaches servo control signals. It does not disconnect actuator power or act as an electrical emergency stop.
-- Servo power topology, common-ground continuity, isolation, electrode current limits, and stall current were not physically verified. Size and check the servo supply for the actual actuators and wiring; never power servos from ESP32 logic rails.
-- No hand motion, force, torque, joint angle, repeatability, physical latency, or human-use safety result is claimed.
-- Do not connect electrodes to a person or power the mechanism based on this repository alone.
+## Materiales y costos
 
-## Rights and redistribution
+Consulta la [lista independiente de materiales y costos](hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md).
 
-The InMoov-derived STL assets carry the attribution and non-commercial notice documented in cad_stl/README.md and docs/THIRD_PARTY_NOTICES.md. That notice does not license the project's firmware, Python code, schematics, or other documents. InMoov endorsement is not implied. Third-party dependencies retain their own terms.
+## Hardware y fabricación
 
-## Citation and snapshot
+El proyecto KiCad vigente se encuentra en `hardware/kicad/current_multigesture/`; el [esquemático editable y su PDF](hardware/kicad/README.md) documentan el controlador multigesto. El inventario CAD contiene 23 mallas, no un kit completo validado. Sigue la [guía general de impresión FDM](cad/stl/PRINTING_GUIDE.md) y confirma escala, ajuste y recorrido de tendones en un montaje sin energía.
 
-This documentation snapshot is dated 8 December 2026. No DOI or publication citation exists for this prototype. Sources and scope notes are in docs/REFERENCES.md.
+Los LEDs están documentados con ánodos a GPIO y cátodos a tierra común, pero no se confirmó la limitación de corriente. La alimentación de servos tampoco está especificada. No energices LEDs sin limitación adecuada ni alimentes servos desde la línea lógica del ESP32.
+
+## Seguridad, alcance y licencias
+
+GPIO0/BOOT y `Servo.detach()` no desconectan la fuente de los servos ni son un paro de emergencia. No conectes electrodos a una persona para validar software. La adquisición, el movimiento, el circuito, el ajuste mecánico y la seguridad requieren evaluación independiente en el hardware real.
+
+Las mallas derivadas de InMoov conservan su atribución y licencia específica. Esa licencia no cubre automáticamente firmware, software, datos, esquemáticos ni documentación; revisa [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).

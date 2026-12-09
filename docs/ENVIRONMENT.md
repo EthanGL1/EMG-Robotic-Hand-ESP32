@@ -1,18 +1,18 @@
-# Environment and dependencies
+# Entorno y dependencias
 
-The current verification was performed on Windows 11 x64 using Python 3.15.2, NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and pyserial 3.5. `python -m pip check` reported no broken requirements. The direct Python requirements are listed in `software_emg/mode1/requirements-mode1.txt`; a full transitive lockfile is not included.
+## Firmware
 
-Firmware compilation used Arduino CLI 1.6.0, ESP32 platform package `esp32:esp32` 4.0.0, and the `esp32:esp32:esp32` board target. This records the local compile environment, not a universal toolchain lock. The package includes a PowerShell compile script for Windows. No Linux or macOS run was performed.
+Arduino CLI y la plataforma Espressif `esp32:esp32` se usan para compilar los sketches. Los dos controladores del Modo 3 dependen de la biblioteca ESP32Servo. `firmware/compile_all.ps1` compila los cinco sketches activos; no programa una placa y no confirma la revisión física del módulo.
 
-KiCad CLI 10.0.7 was used to export the baseline schematic vector image; a 300 dpi raster image was derived for display. The project source audit recorded 31 ERC errors and 7 warnings. The exported drawing is not an electrically verified PCB or wiring guide.
+## Python
 
-Python commands, from the repository root:
+Las dependencias se separan por función:
 
-```powershell
-python -m pip install -r "software_emg/mode1/requirements-mode1.txt"
-python "software_emg/mode1/OWO.py" --version
-python "software_emg/mode1/OWO.py" --help
-python "software_emg/mode1/OWO.py" --list-ports
-```
+- `software/requirements/mode1.txt`: OWO 3.2.0 y adquisición D3/V3.
+- `software/requirements/research-analysis.txt`: protocolos auxiliares, análisis de señal y modelo exploratorio.
 
-Choose an interpreter and environment appropriate to the host system. The serial-port API is selected at runtime; supported adapters and behavior on other operating systems have not been independently tested here.
+Usa un entorno virtual distinto para cada archivo de dependencias. Las instrucciones de Windows están en [guía de uso](USER_GUIDE.md). Los scripts seleccionan puertos seriales durante la ejecución y no fijan el COM del equipo de una sola persona.
+
+## Salidas y hardware
+
+Las rutas comunes se definen en `software/project_paths.py`. Los CSV y resultados de análisis permanecen locales y se ignoran por Git. Cierra el monitor serial antes de iniciar una aplicación que use el puerto.

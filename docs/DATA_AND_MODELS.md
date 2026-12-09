@@ -1,18 +1,17 @@
-# Data and model availability
+# Datos y modelos
 
-## Data disposition
+## Datos sEMG
 
-This repository contains no raw, partial, or participant-level sEMG recordings; recording metadata; participant identifiers; or consent documents. Historical and partial files remain in the private project workspace because the reviewed records do not establish the required ethics determination, consent, ownership, and redistribution permissions.
+Los registros humanos originales se mantienen en almacenamiento local privado y no forman parte de esta publicación mientras sus permisos de redistribución no estén documentados. `data/raw_csv/` contiene instrucciones; Git ignora los archivos CSV locales. Usa solamente datos cuyo uso y procesamiento estén autorizados, y conserva la fuente original sin alterar sus encabezados ni bytes.
 
-The local audit inventory reports five historical CSVs with 1,081,463 rows and four incomplete partial captures with 6,861 rows. Those are aggregate inventory counts only. The repository does not contain the files needed to independently reproduce those counts.
+Las herramientas admiten esquemas históricos con `etiqueta`/`repeticion` y `mV`, o con los canales `flexores_mV`/`extensores_mV`. El protocolo D3/V3 usa `movement`/`repetition` y `emg1_mV`/`emg2_mV`; no se transforma automáticamente porque las etiquetas y la semántica de repetición no son equivalentes. Cada identificador de repetición debe corresponder a una sola etiqueta. El analizador de machine learning requiere al menos cuatro repeticiones válidas por clase para cuatro pliegues.
 
-One historical file is a single two-channel session with eight repetitions per active label. Those repetitions are not independent participants. The exploratory replay used the same session for calibration and evaluation, so its 6/6 event counts and rest-interval counts are not held-out accuracy or generalizable false-actuation rates. No classification metric is reported as validated project performance.
+## Adquisición y productos derivados
 
-## Models
+OWO 3.2.0 captura tramas D3/V3 y guarda archivos localmente en `data/raw_csv/`. Las utilidades de adquisición anteriores usan rutas resueltas por `software/project_paths.py`. Los resultados derivados pertenecen a `data/processed_results/`, carpeta local ignorada por Git.
 
-No trained gesture classifier or model weights are included. OWO's model_prediction field is empty in this recorder workflow; the application acquires and labels data and does not infer gestures or control servos.
+## Modelo offline
 
-## Future release conditions
+El modelo PyTorch permite regresión logística o una MLP y extrae un vector de características por repetición. La validación cruzada estratificada aleatoria puede repartir repeticiones de la misma sesión entre pliegues; por ello no demuestra generalización a personas o sesiones nuevas. El programa rechaza las combinaciones de etiquetas y formatos que no cumplen el esquema esperado.
 
-A future data release requires documented ethics/consent and redistribution permissions, a privacy assessment, a de-identification plan, a schema/data dictionary, file-level checksums, and an independent evaluation split. Do not add raw or partial recordings to this repository until those gates are resolved and the release is reviewed.
-
+El archivo de modelo `.pt` no se distribuye ni se carga en firmware. El controlador de la mano no ejecuta inferencia PyTorch.

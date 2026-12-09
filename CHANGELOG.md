@@ -1,16 +1,20 @@
-# Changelog
+# Historial de cambios
 
-## 2026-12-08 — Mechanical and BOM closeout
+## 2026-12-09 — Documentación, materiales y publicación
 
-- Replaced the previous seven-file STL subset with the current 23-file local selection, including path-level hashes, mesh counts, attribution, and known-change notes.
-- Added an adaptable FDM printing guide and a detailed electronics/materials BOM that distinguishes reported values, requirements, unknowns, and cost gaps.
-- Removed the public AGENTS.md and exported KiCad schematic/pinout diagrams while preserving editable schematic source files and text pin assignments.
-- Updated the mechanical scope and license notices. No exact upstream mesh comparison, machine-specific G-code, physical fit check, or powered hand test was performed.
+- Se consolidó la lista de materiales con costos reportados por el propietario y referencias comerciales fechadas de Walmart Estados Unidos.
+- Se añadieron instrucciones breves para colaboradores y se centralizaron los enlaces técnicos desde el README principal.
+- Se retiraron los CSV humanos del árbol distribuible mientras sus permisos de redistribución siguen sin documentación. Los archivos fuente se conservaron en almacenamiento local privado.
+- Se actualizaron los manifiestos del paquete y los SHA-256 correspondientes.
 
-## 2026-12-08 — Engineering snapshot
+## 2026-12-09 — Firmware y conexiones
 
-- Added versioned Mode 1 D3/V3 and Mode 3 V1–V5 Arduino sketches and OWO 3.2.0 software with offline synthetic tests.
-- Added seven attributed InMoov STL meshes, two KiCad schematic variants, a high-resolution render, and logical pinout diagram.
-- Added evidence-bounded engineering, setup, reproduction, safety, data, rights, and restoration documentation.
-- Excluded human recordings, partial captures, internal manuscript files, the original archive, PCB placeholder, KiCad editor history, and generated local artifacts.
-- Recorded compile and software test results separately from unperformed physical validation.
+- Se conservaron tres sketches de Modo 1 y dos controladores alternativos de Modo 3.
+- Se alinearon la documentación del controlador multigesto, los colores de los LED, el mapa de pines y el esquemático KiCad vigente.
+- Se documentaron las limitaciones de seguridad eléctrica, alimentación de servos y validación física.
+
+## 2026-12-08 — Organización de ingeniería
+
+- Se centralizaron las utilidades de adquisición, procesamiento y análisis en `software/`.
+- Se organizaron 23 mallas STL con inventario, atribución y guía general de impresión.
+- Se conservaron los fuentes editables de KiCad, los firmware activos y los scripts funcionales de mantenimiento.
