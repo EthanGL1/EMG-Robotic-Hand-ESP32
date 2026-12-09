@@ -1,8 +1,6 @@
-# Local environments and generated files
+# Entornos y cachés locales
 .venv/
-.venv-mode1/
-.venv-research/
-.venv-legacy/
+.venv-*/
 venv/
 env/
 ENV/
@@ -20,6 +18,8 @@ __pycache__/
 node_modules/
 .coverage
 htmlcov/
+
+# Secretos, credenciales y temporales
 .env
 .env.*
 !.env.example
@@ -28,49 +28,27 @@ htmlcov/
 *.p12
 *.pfx
 *.crt
-.DS_Store
-Desktop.ini
-desktop.ini
 *.tmp
 *.temp
 *.bak
 *~
+*.log
+*.rpt
+*.junit.xml
+coverage.xml
+test-results.xml
+
+# Archivos generados y compilaciones
 build/
 dist/
 *.o
 *.elf
 *.hex
 *.bin
-*.log
-Thumbs.db
-
-# Private project context
-/contexto/
-**/grabaciones/
-**/recordings/
-*.csv
-!cad/stl/MANIFEST.csv
-!cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
-!cad/stl/STL_derecha/Documentacion/Inventario_STL.csv
-!docs/PUBLIC_RELEASE_MANIFEST.csv
-!hardware/bom/BOM.csv
-!data/
-!data/raw_csv/
-!data/raw_csv/emg_20261124_095357.csv
-!data/raw_csv/emg_20261124_095444.csv
-!data/raw_csv/emg_20261124_134402.csv
-!data/raw_csv/emg_20261124_163514.csv
-!data/raw_csv/emg_dual_20261124_174114.csv
-*.json
-*.jsonl
-*.zip
-*.pdf
-!hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf
-*.doc
-*.docx
-*.pptx
-*.xls
-*.xlsx
+*.pt
+*.pth
+*.onnx
+*.keras
 *.npy
 *.npz
 *.mat
@@ -94,27 +72,57 @@ Thumbs.db
 *.png
 !cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png
 
-# Private CAD editor and incomplete board artifacts
+# Datos tabulares y científicos locales; publicar solo inventarios autorizados
+*.csv
+!cad/stl/MANIFEST.csv
+!cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
+!cad/stl/STL_derecha/Documentacion/Inventario_STL.csv
+!docs/PUBLIC_RELEASE_MANIFEST.csv
+!hardware/bom/BOM.csv
+
+# Mantener fuera del repositorio los datos crudos de personas
+/data/raw_csv/*.csv
+/data/processed_results/*
+!/data/processed_results/README.md
+**/grabaciones/
+**/recordings/
+
+# Contexto privado y herramientas de agentes
+/contexto/
+AGENTS.md
+AGENT.md
+CLAUDE.md
+GEMINI.md
+SKILL.md
+**/.codex/
+**/.claude/
+**/.gemini/
+**/.cursor/
+**/.agent/
+**/.agents/
+
+# Archivos de oficina y paquetes de origen
+*.zip
+*.json
+*.jsonl
+*.pdf
+!hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf
+*.doc
+*.docx
+*.pptx
+*.xls
+*.xlsx
+.DS_Store
+Desktop.ini
+desktop.ini
+Thumbs.db
+
+# Artefactos privados o intermedios de KiCad
 *.kicad_prl
 *.lck
 **/.history/
-**/.git/
-
-
-# Private and generated research outputs
-*.pt
-*.pth
-*.onnx
-*.keras
-*.erc
-*.rpt
-*.junit.xml
-coverage.xml
-test-results.xml
-/docs/checkpoints/
 **/checkpoints/
 **/reports/
 **/test-results/
-data/processed_results/
 **/RESULTADOS_PRUEBAS.md
 **/TEST_RESULTS*.md

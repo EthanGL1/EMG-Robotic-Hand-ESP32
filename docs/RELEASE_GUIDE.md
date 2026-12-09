@@ -1,13 +1,9 @@
-# Revisión de lanzamiento
+# Publicación de versiones
 
-1. Ejecuta `git fetch origin` y confirma que el branch del PR sigue siendo el destino.
-2. Revisa `git status`, árbol, cambios y contribuciones desde el último commit. No uses force push/reset.
-3. Comprueba el ZIP y los sketches fuente; coteja hashes y pinout por versión.
-4. Ejecuta tests Python, sintaxis, `pip check` por entorno, compile-all, diagnósticos sin abrir COM, meshes, BOM, KiCad ERC y enlaces internos. Etiqueta cada resultado PASS/FAIL/BLOCKED/NOT RUN con alcance.
-5. Revisa privacidad/licencias, mallas permitidas y exclusiones. Solo los cinco CSV enumerados están aprobados en este índice. Nuevas grabaciones personales no se publican sin autorización.
-6. Prepara el índice Git selectivamente. El generador lee archivos staged; actualiza `docs/PUBLIC_RELEASE_MANIFEST.csv` y `SHA256SUMS.txt`, vuelve a hacer stage y comprueba hashes.
-7. Revisa el diff staged, nombres, secretos, artefactos temporales y conteo de sketches.
-8. Crea un commit con mensaje claro, empuja al branch del PR existente y verifica que el SHA remoto coincide. Mantén el PR abierto y no hagas merge automático.
-9. Actualiza el README del proyecto, los documentos técnicos y el índice de contexto privado. Mantén los resultados de ejecución y los checkpoints operativos fuera del repositorio público.
+1. Confirma el estado y la procedencia de los archivos que cambiarán. Conserva las contribuciones existentes y no reescribas el historial.
+2. Excluye datos humanos, metadatos privados y derivados cuya redistribución no esté autorizada de forma verificable.
+3. Actualiza la documentación técnica, el inventario de publicación y los SHA-256 de los archivos distribuidos.
+4. Integra en `main` los cambios autorizados mediante un merge normal. No dejes el cierre publicado únicamente en una rama temporal y no uses `force push`.
+5. Describe los límites de la versión con precisión. Las pruebas de software o una compilación no confirman conexiones, seguridad, adquisición o movimiento físico.
 
-La publicación registra archivos y bytes. No prueba la seguridad, consentimiento, autoría de hardware ni validación física.
+La atribución de las mallas InMoov no concede una licencia general para el firmware, el software, los datos ni los esquemáticos. Consulta `THIRD_PARTY_NOTICES.md` antes de redistribuir material de terceros.

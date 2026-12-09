@@ -26,7 +26,7 @@ Carga `firmware/mode1/emg_grabar_v3/emg_grabar_v3.ino` desde Arduino IDE o CLI y
 .\.venv-mode1\Scripts\python.exe software\mode1\OWO.py
 ```
 
-El destino predeterminado es `data/raw_csv/`. Los nuevos CSV locales no están autorizados automáticamente para publicación: Git ignora grabaciones no incluidas explícitamente en el inventario de publicación. Conserva consentimiento, procedencia y metadatos fuera del repo público cuando corresponda.
+El destino predeterminado es `data/raw_csv/`. Los archivos de captura permanecen locales e ignorados por Git. No publiques datos humanos ni metadatos derivados sin autorización verificable de uso y redistribución.
 
 ## 3. Compilar firmware
 
@@ -48,7 +48,7 @@ Crea un entorno separado de análisis con CPython 3.12.x. Evalúa calidad o ejec
 py -3.12 -m venv .venv-research
 .\.venv-research\Scripts\python.exe -m pip install -r software\requirements\research-analysis.txt
 .\.venv-research\Scripts\python.exe software\signal_processing\revisar_calidad.py
-.\.venv-research\Scripts\python.exe software\machine_learning\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
+.\.venv-research\Scripts\python.exe software\machine_learning\modelo_emg_torch.py RUTA_LOCAL_A_CSV_AUTORIZADO
 ```
 
 Los gráficos y pesos derivados se guardan en `data/processed_results/`. El modelo no se comunica con el firmware. Admite CSV históricos con `etiqueta`/`repeticion` y `mV` o `flexores_mV`/`extensores_mV`; el esquema D3/V3 actual no es compatible de forma directa y el programa explica el bloqueo sin remapear etiquetas. Cada clase necesita al menos cuatro repeticiones utilizables. La validación cruzada separa vectores de rasgos por repetición; no separa grupos de persona o sesión y no estima generalización entre ellas.

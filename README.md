@@ -1,123 +1,52 @@
-# Mano robótica EMG — ESP32
+# Mano robótica con control sEMG y ESP32
 
-Proyecto de ingeniería experimental para adquisición de sEMG con AD8232 y control de una mano robótica con ESP32. El controlador Modo 3 combina apertura/cierre colectivos con patrones calibrados del dedo medio y el pulgar; no ofrece control independiente arbitrario de cada dedo. El repositorio reúne firmware, adquisición y análisis Python, esquemáticos KiCad editables, mallas STL seleccionadas, cinco CSV originales y documentación técnica.
+Prototipo universitario de ingeniería para adquirir señales de electromiografía de superficie (sEMG), analizar registros de forma offline y accionar una mano mecánica. El repositorio contiene firmware ESP32, software Python, esquemáticos editables de KiCad y una selección de mallas STL.
 
-No es un dispositivo médico, una prótesis validada ni una certificación de seguridad. Los pines y parámetros describen los archivos de código; el cableado, las características eléctricas y el comportamiento físico requieren validación en el equipo real.
+El proyecto no es un dispositivo médico ni una prótesis validada. La configuración del código no demuestra que el hardware esté conectado, sea seguro o funcione físicamente.
 
-## Estado vigente
+## Modos de operación
 
-| Parte | Implementación mantenida | Estado de esta entrega |
+| Modo | Función | Componentes principales |
 |---|---|---|
-| Modo 1 — adquisición | ESP32 D3/V3 y OWO Python 3.2.0 | Pruebas offline y comandos de diagnóstico; adquisición física no verificada en este cierre |
-| Modo 1 — herramientas auxiliares | Sketch de diagnóstico AD8232, sketch de protocolo de texto, scripts de calidad y adquisición | Conservados por función; no sustituyen D3/V3 |
-| Modo 3 — ciclo original de servos | Abre y cierra cinco servos en secuencia temporizada, sin entrada EMG | Copia exacta de la fuente local, verificada por SHA-256; compilación sin prueba física |
-| Modo 3 — controlador EMG actualizado | Control multigesto con LEDs, derivado del sketch incluido en Mano_EMG_Original_LEDS.zip | PWM se conecta después de 20 decisiones consecutivas de reposo; calibración manual y LEDs revisados con regresiones; sin carga ni ensayo físico |
-| Datos | Cinco CSV de origen en data/raw_csv/ | Archivos preservados sin cambios; no se añadieron capturas nuevas |
-| Hardware | Un proyecto KiCad editable y PDF del controlador Modo 3 multigesto | Las hojas antiguas se conservan en el historial Git; ERC y revisión eléctrica/física siguen pendientes |
-| Mecánica | 23 mallas STL seleccionadas | Conjunto incompleto; sin impresión ni validación de ensamble |
+| 1 | Adquisición de dos canales sEMG mediante protocolo D3/V3 | ESP32, dos canales AD8232 y OWO Python 3.2.0 |
+| 2 | Inspección y análisis offline de CSV compatibles | Herramientas de procesamiento y modelo exploratorio PyTorch |
+| 3 | Accionamiento de la mano | Un sketch original de ciclo colectivo o un controlador EMG multigesto; son firmwares alternativos |
 
-## Arquitectura
-
-La adquisición Modo 1 no controla la mano en tiempo real. Los dos controladores Modo 3 son firmware independientes y no se cargan simultáneamente. Consulta la [arquitectura y diagrama del sistema](docs/ARCHITECTURE.md) y el [pinout](docs/PINOUT.md).
+El Modo 1 no controla los servos en tiempo real. El Modo 2 no se carga en el ESP32. Los dos sketches del Modo 3 usan conexiones distintas; consulta el [mapa de pines](docs/PINOUT.md) antes de cablear.
 
 ## Estructura
 
-~~~text
-firmware/
-  mode1/                         D3/V3 y sketches auxiliares de diagnóstico/protocolo
-  mode3/
-    collective_open_close_original/
-    multigesture_led_controller/
-software/
-  mode1/                         OWO 3.2.0, diagnóstico y pruebas
-  acquisition/                   Grabadores seriales auxiliares
-  experimental_protocols/        Protocolos experimentales y visualización
-  signal_processing/             Evaluación de calidad
-  machine_learning/              Entrenamiento y evaluación offline
-  requirements/                  Dependencias separadas por entorno
-hardware/
-  kicad/                         Esquemático y PDF actuales del controlador multigesto
-  bom/                           Inventario de componentes y materiales
-cad/stl/                          Inventario mecánico seleccionado
-data/
-  raw_csv/                        Cinco CSV originales
-  processed_results/              Destino de resultados derivados
-docs/
-  ARCHITECTURE.md                 Modos de software y diagrama Mermaid canónico
-tools/
-  tests/                           Pruebas de rutas, manifiestos y firmware
-~~~
+```text
+firmware/       Sketches activos y catálogo
+software/       Adquisición, protocolos, análisis y dependencias
+hardware/       KiCad y lista de materiales
+cad/stl/        Inventario de 23 mallas seleccionadas y guías de impresión
+data/raw_csv/   Ubicación local ignorada por Git para datos autorizados
+data/processed_results/  Resultados procesados locales
+docs/           Arquitectura, instalación, uso, límites y referencias
+tools/          Generador de manifiestos y utilidades de mantenimiento
+```
 
-La lista independiente con cantidades, costos reportados y referencias comparables de un solo comercio está en [hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md](hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md).
+## Inicio rápido
 
-Las versiones retiradas del Modo 3 se pueden recuperar del historial Git. No se mantienen carpetas legacy, archive o copias espejo de los archivos fuente en el árbol activo.
+Consulta la [guía de uso](docs/USER_GUIDE.md) para preparar los entornos de Python en Windows, seleccionar un puerto serial y ejecutar las aplicaciones. El firmware activo y sus limitaciones se describen en [firmware/](firmware/README.md). Las dependencias están separadas por entorno en `software/requirements/`.
 
-## Firmware mantenido y conexiones
+## Datos experimentales
 
-| Implementación | EMG | LO | Servos / LEDs | Serial |
-|---|---|---|---|---:|
-| Modo 1 D3/V3 | flexores GPIO34; extensores GPIO35 | no leído | sin servos | 921600 baud |
-| Modo 3 original: ciclo de servos | no lee EMG | no lee LO | servos GPIO23/22/21/19/18; alterna 0°/180° con pausas de 3 s | 115200 baud |
-| Modo 3 actualizado: control EMG multigesto | OUT GPIO34/35 | no leído | servos GPIO23/22/21/19/18; LED verde reposo GPIO32, azul puño GPIO33, rojo abrir GPIO26, blanco medio GPIO27, amarillo pulgar GPIO14 (ánodo en GPIO, cátodo a GND, activo HIGH) | 115200 baud |
+Los CSV humanos originales no se distribuyen en esta versión mientras no exista autorización de redistribución documentada. `data/raw_csv/` conserva solo una guía; Git ignora los CSV colocados allí. Para análisis local, utiliza una copia autorizada y conserva intactos sus encabezados y bytes. Consulta [datos y modelos](docs/DATA_AND_MODELS.md).
 
-El controlador EMG multigesto acepta modos internos 2, 3 y 4 por serial. Son configuraciones internas de ese sketch, no los modos generales de software del repositorio. Distingue puño, apertura y patrones calibrados de dedo medio/pulgar mediante umbrales y comparación con plantillas; no usa una red neuronal. El sketch original solo prueba un ciclo de servo y no procesa EMG. Revisa los VERSION.md de firmware/mode3 para parámetros, comandos, algoritmos y hashes.
+## Materiales y costos
 
-El pin BOOT/GPIO0 no es un paro de emergencia. Servo.detach() detiene PWM, no la alimentación eléctrica de los servos. Usa una fuente de actuadores adecuada y retira su energía antes de ajustar la mecánica.
+Consulta la [lista independiente de materiales y costos](hardware/bom/LISTA_DE_MATERIALES_Y_COSTOS.md).
 
-## Instalación y ejecución en Windows
+## Hardware y fabricación
 
-Usa un entorno independiente para el grabador Modo 1:
+El proyecto KiCad vigente se encuentra en `hardware/kicad/current_multigesture/`; el [esquemático editable y su PDF](hardware/kicad/README.md) documentan el controlador multigesto. El inventario CAD contiene 23 mallas, no un kit completo validado. Sigue la [guía general de impresión FDM](cad/stl/PRINTING_GUIDE.md) y confirma escala, ajuste y recorrido de tendones en un montaje sin energía.
 
-~~~powershell
-py -3.15 -m venv .venv-mode1
-.\.venv-mode1\Scripts\Activate.ps1
-python -m pip install -r software\requirements\mode1.txt
-python software\mode1\doctor.py
-python software\mode1\OWO.py --version
-python software\mode1\OWO.py --help
-python software\mode1\OWO.py --list-ports
-~~~
+Los LEDs están documentados con ánodos a GPIO y cátodos a tierra común, pero no se confirmó la limitación de corriente. La alimentación de servos tampoco está especificada. No energices LEDs sin limitación adecuada ni alimentes servos desde la línea lógica del ESP32.
 
-Carga firmware/mode1/emg_grabar_v3/emg_grabar_v3.ino en la placa correspondiente. Cierra el monitor serie antes de abrir el puerto desde OWO. La detección de puertos enumera adaptadores; el puerto se elige en ejecución.
+## Seguridad, alcance y licencias
 
-Para compilar los cinco sketches mantenidos, instala Arduino CLI, el core Espressif ESP32 y ESP32Servo y ejecuta desde PowerShell:
+GPIO0/BOOT y `Servo.detach()` no desconectan la fuente de los servos ni son un paro de emergencia. No conectes electrodos a una persona para validar software. La adquisición, el movimiento, el circuito, el ajuste mecánico y la seguridad requieren evaluación independiente en el hardware real.
 
-~~~powershell
-powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
-~~~
-
-La compilación no programa la placa. Ejecuta las suites offline con:
-
-~~~powershell
-.\.venv-mode1\Scripts\python.exe -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
-.\.venv-research\Scripts\python.exe -B -m unittest discover -s software/machine_learning/tests -p "test_*.py" -v
-.\.venv-mode1\Scripts\python.exe -B -m unittest discover -s tools/tests -p "test_*.py" -v
-~~~
-
-Las herramientas de investigación tienen dependencias separadas en software/requirements/research-analysis.txt; consulta software/README.md antes de ejecutar el modelo.
-
-## Datos y reproducibilidad
-
-Los cinco CSV en data/raw_csv/ conservan bytes originales y hashes documentados en data/raw_csv/README.md. Las nuevas capturas se mantienen ignoradas por Git; configura su salida en software/project_paths.py si necesitas conservarlas localmente. Los resultados derivados se guardan en data/processed_results/.
-
-El modelo PyTorch es una herramienta offline para exploración. Acepta CSV históricos con `etiqueta`/`repeticion` y `mV` o `flexores_mV`/`extensores_mV`; no consume directamente CSV D3/V3 del Modo 1 porque su esquema de etiquetas requiere una adaptación revisada. Extrae una fila de rasgos por repetición y aplica validación estratificada aleatoria a esa matriz; el filtro bidireccional procesa cada segmento de movimiento/reposo de manera aislada. Esto evita que una repetición vecina aporte contexto al filtro, pero los pliegues pueden incluir ensayos de la misma sesión o participante. La evaluación no demuestra generalización entre sesiones o personas. No hay modelo conectado al firmware ni modelo entrenado publicado.
-
-Regenera docs/PUBLIC_RELEASE_MANIFEST.csv y SHA256SUMS.txt después de preparar los archivos en el índice:
-
-~~~powershell
-python tools/build_release_manifests.py
-~~~
-
-Revisa [reproducibilidad](docs/REPRODUCIBILITY.md), [estado científico](docs/SCIENTIFIC_STATUS.md) y [limitaciones](docs/KNOWN_ISSUES.md); las versiones se recuperan con Git y los manifiestos.
-
-## Electrónica y mecánica
-
-hardware/kicad/ contiene el proyecto editable vigente del controlador Modo 3 multigesto y su PDF de referencia. Las hojas antiguas pueden recuperarse del historial Git, según `hardware/kicad/README.md`. La hoja actual representa ánodos LED en GPIO32/33/26/27/14 y cátodos a GND común, activos en HIGH; colores reportados: verde reposo, azul puño, rojo abrir, blanco medio, amarillo pulgar. No se reportan resistencias externas de 330 ohmios y no se verificó limitación interna de corriente; no energices LED desnudos. La hoja sigue sin validación ERC/eléctrica completa y la fuente de servos está sin especificar. No hay hojas dedicadas al protocolo D3/V3 ni al ciclo original de servos.
-
-cad/stl/ contiene 23 mallas seleccionadas, no un kit completo validado. No se suministran CAD paramétrico, STEP, escala confirmada, perfil de laminado específico ni G-code. Selecciona los ajustes a partir de la impresora y el filamento reales, revisa cada pieza en el laminador y comprueba ajuste y tendones en un banco sin energía antes de montar.
-
-## Seguridad, licencia y procedencia
-
-No conectes electrodos a una persona ni uses la mano en una persona basándote únicamente en este repositorio. No se verificaron aislamiento, seguridad eléctrica, corriente de electrodo, movimiento, fuerza, repetibilidad ni latencia física.
-
-Las mallas derivadas de InMoov llevan la atribución y el aviso CC BY-NC 3.0 descritos en [cad/stl/README.md](cad/stl/README.md) y [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md). Esa atribución no concede licencia general para el firmware, Python, KiCad, datos o documentos y no implica aprobación de InMoov.
+Las mallas derivadas de InMoov conservan su atribución y licencia específica. Esa licencia no cubre automáticamente firmware, software, datos, esquemáticos ni documentación; revisa [avisos de terceros](docs/THIRD_PARTY_NOTICES.md).

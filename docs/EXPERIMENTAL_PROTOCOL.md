@@ -15,4 +15,4 @@ Firmware D3/V3 transmite secuencia, timestamp, ADC, conversión mV, diferencia t
 - Original: no hay protocolo EMG ni calibración; el sketch alterna los cinco servos entre 0° y 180° y espera 3 s entre órdenes. Es una rutina de movimiento, no un controlador de gesto.
 - Multigesto actualizado: 10 s de espera automática; 7 s basal, tres repeticiones de puño, abrir y medio y tres repeticiones de pulgar. Al terminar, se habilita automáticamente. Medio y pulgar tienen comprobaciones internas; no existe una regla general de rechazo basal/puño/abrir.
 
-No se registró una prueba con electrodos/placa durante esta entrega. Para reproducir un estudio, registra lote de electrodos, colocación, operador, descanso, configuración exacta de firmware, participante/sesión, código, filtros, temperatura y motivos de exclusión bajo el procedimiento ético aplicable.
+Para reproducir un estudio, registra lote de electrodos, colocación, operador, descanso, configuración exacta de firmware, participante/sesión seudonimizada, código, filtros, temperatura y motivos de exclusión según el protocolo ético aplicable.

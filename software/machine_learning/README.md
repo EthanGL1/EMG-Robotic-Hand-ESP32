@@ -1,6 +1,6 @@
 # Modelo EMG offline
 
-`modelo_emg_torch.py` acepta un CSV como argumento o busca `emg_*.csv` en `data/raw_csv/`. Escribe el gráfico y el archivo `.pt` en `data/processed_results/` sin modificar el CSV de entrada.
+`modelo_emg_torch.py` acepta una ruta CSV como argumento o busca archivos locales `emg_*.csv` en `data/raw_csv/`. Esa carpeta no incluye datos en la versión pública. Usa registros cuyo análisis esté autorizado. El programa guarda el gráfico y el archivo `.pt` en `data/processed_results/` sin modificar la fuente.
 
 El entrenador admite los CSV históricos con `etiqueta`, `repeticion` y `mV`, o con `etiqueta`, `repeticion`, `flexores_mV` y `extensores_mV`. Rechaza de forma explícita la adquisición D3/V3 (`movement`, `repetition`, `emg1_mV`, `emg2_mV`): no existe un mapeo de clases y repeticiones aprobado para convertirla. Cada ID de repetición debe contener una sola clase de movimiento y una clase necesita al menos cuatro repeticiones utilizables para la validación de cuatro pliegues. Para el conjunto histórico completo, el ejemplo dual tiene ocho repeticiones por clase; grabaciones parciales pueden no ser suficientes.
 
