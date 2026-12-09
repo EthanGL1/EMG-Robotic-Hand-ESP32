@@ -75,12 +75,26 @@ class TrackedFileInventoryTests(unittest.TestCase):
         )
 
     def test_release_path_filter_allows_only_listed_inventory_csv_and_media(self) -> None:
-        self.assertTrue(builder.is_public_release_path("docs/BOM.csv"))
+        self.assertFalse(builder.is_public_release_path("docs/BOM.csv"))
         self.assertTrue(builder.is_public_release_path("data/raw_csv/emg_20261124_095357.csv"))
         self.assertTrue(builder.is_public_release_path("cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png"))
+        self.assertTrue(builder.is_public_release_path("hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf"))
+        self.assertFalse(builder.is_public_release_path("docs/evidence/erc-report.pdf"))
         self.assertFalse(builder.is_public_release_path("sessions/session.csv"))
         self.assertFalse(builder.is_public_release_path("data/raw_csv/unlisted.csv"))
         self.assertFalse(builder.is_public_release_path("private/photo.jpg"))
+        self.assertTrue(builder.is_public_release_path("data/processed_results/README.md"))
+        for path in (
+            "software/mode1/RESULTADOS_PRUEBAS.md",
+            "docs/checkpoints/CHECKPOINT_29_RECONCILIACION.md",
+            "data/processed_results/metrics.csv",
+            "data/processed_results/model.pt",
+            "reports/kicad/erc.rpt",
+            "software/logs/run.log",
+            "private/coverage.xml",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(builder.is_public_release_path(path))
 
 
 if __name__ == "__main__":

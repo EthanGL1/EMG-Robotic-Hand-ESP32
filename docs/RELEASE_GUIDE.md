@@ -8,6 +8,6 @@
 6. Prepara el índice Git selectivamente. El generador lee archivos staged; actualiza `docs/PUBLIC_RELEASE_MANIFEST.csv` y `SHA256SUMS.txt`, vuelve a hacer stage y comprueba hashes.
 7. Revisa el diff staged, nombres, secretos, artefactos temporales y conteo de sketches.
 8. Crea un commit con mensaje claro, empuja al branch del PR existente y verifica que el SHA remoto coincide. Mantén el PR abierto y no hagas merge automático.
-9. Actualiza `docs/checkpoints/` y el README local si cambia la versión publicada.
+9. Actualiza el README del proyecto, los documentos técnicos y el índice de contexto privado. Mantén los resultados de ejecución y los checkpoints operativos fuera del repositorio público.
 
 La publicación registra archivos y bytes. No prueba la seguridad, consentimiento, autoría de hardware ni validación física.

@@ -1,30 +1,62 @@
 # Reproducibilidad
 
-## Firmware y software
+Ejecuta los comandos desde la raíz del repositorio. Usa una copia de trabajo limpia y entornos virtuales separados para Modo 1 y análisis. Los resultados y los informes temporales deben permanecer fuera del árbol público.
 
-Desde la raíz del repositorio, revisa los hashes de `firmware/CATALOGO_VERSIONES.md`, instala por separado los manifests de `software/requirements/` y ejecuta:
+## Entorno Python
 
-```powershell
-python -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
-python -B -m unittest discover -s tools/tests -p "test_*.py" -v
-powershell -ExecutionPolicy Bypass -File firmware/compile_all.ps1
-python software/mode1/OWO.py --version
-python software/mode1/OWO.py --help
-python software/mode1/OWO.py --list-ports
-```
+Para Modo 1, usa CPython 3.15.x, que coincide con el entorno registrado para `software/requirements/mode1.txt`. El análisis exploratorio conserva un entorno independiente compatible con CPython 3.12.x y `research-analysis.txt`.
 
-La enumeración de puertos no abre un puerto. No se programa automáticamente ninguna placa.
+    py -3.15 -m venv .venv-mode1
+    .\.venv-mode1\Scripts\Activate.ps1
+    python -m pip install -r software/requirements/mode1.txt
+    python -m pip check
+    python software/mode1/doctor.py
+    python software/mode1/OWO.py --version
+    python software/mode1/OWO.py --help
+    python software/mode1/OWO.py --list-ports
 
-## Archivos de datos
+El listado de puertos no abre una conexión serial. Para análisis offline, crea otro entorno e instala software/requirements/research-analysis.txt. No ejecutes el análisis con un archivo que no tenga autorización de uso.
 
-Los cinco CSV raw están en `data/raw_csv/`. Su esquema, filas físicas, tamaño y SHA-256 se registran en `data/raw_csv/README.md`. Para verificar integridad, regenera `SHA256SUMS.txt`/`docs/PUBLIC_RELEASE_MANIFEST.csv` mediante `tools/build_release_manifests.py` después de preparar el índice Git y compara los hashes con el checkpoint de publicación.
+## Sintaxis, pruebas y compilación
 
-Datos nuevos y productos de análisis deben conservar fuente, versión de herramienta, filtros, unidades, parámetros, fecha y método de partición. El análisis PyTorch agrupa filas de un mismo registro en pliegues, por lo que no debe usarse para afirmar desempeño entre sesiones o participantes. No hay modelo conectado al firmware ni resultados nuevos calculados en esta consolidación.
+    python -m compileall -q software tools
+    python -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
+    python -B -m unittest discover -s software/machine_learning/tests -p "test_*.py" -v
+    python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+    powershell -ExecutionPolicy Bypass -File firmware/compile_all.ps1
 
-## Reproducción geométrica y electrónica
+La compilación genera binarios locales y no programa la placa. Las pruebas automatizadas no activan hardware ni abren un puerto COM.
 
-`cad/stl/MANIFEST.csv` enumera las mallas verificadas; `cad/stl/PRINTING_GUIDE.md` ofrece solo pasos generales. No hay perfil de laminado, G-code, escala verificada ni validación de ensamble. KiCad ERC se ejecuta por cada `.kicad_sch`; el resultado debe conservar conteo de errores/avisos y no se interpreta como seguridad eléctrica.
+## Alcance y criterios de aceptación
 
-## Límites experimentales
+- `test_grabador_emg_v3.py` verifica el protocolo, las rutas, la captura y la exportación con datos sintéticos; no requiere un ESP32 ni abre puertos seriales.
+- `software/machine_learning/tests/` verifica el contrato de extracción por repetición y las transformaciones de rasgos con datos sintéticos; no entrena ni publica un modelo.
+- `tools/tests/` verifica el filtro de publicación del manifiesto, la resolución de rutas de software y las condiciones estáticas documentadas del firmware.
+- Aceptación: cada comando termina con código de salida cero y la suite informa cero fallos. Un resultado satisfactorio solo cubre el alcance sintético o estático indicado arriba.
+- `compile_all.ps1` debe completar los cinco sketches mantenidos sin cargar código. La verificación física, serial, eléctrica y mecánica queda fuera de estas pruebas.
 
-Las tasas de muestreo/decisión, temporizadores, baud y ángulos escritos en el firmware son configuraciones. La compilación y los tests offline no prueban la tasa física, sincronía de canales, posición real de servos, carga, latencia mecánica, aislamiento, ajuste o uso humano.
+## KiCad y mallas
+
+    kicad-cli sch erc --severity-all --format json --output "$env:TEMP/emg-mode3-erc.json" "hardware/kicad/current_multigesture/esquematico de la mano.kicad_sch"
+
+Guarda el informe ERC bajo TEMP y no lo añadas al repositorio. Trata las violaciones de KiCad como pendientes de revisión; ERC no valida cableado físico ni seguridad. Verifica también las dos hojas históricas con la misma orden si necesitas reproducir su estado.
+
+## CSV, STL y manifiestos
+
+Los cinco CSV originales y las 23 mallas se mantienen por su ruta y SHA-256 registrados. Para verificar los archivos:
+
+    Get-Content SHA256SUMS.txt | ForEach-Object { $parts = $_ -split '  ', 2; $actual = (Get-FileHash -LiteralPath $parts[1] -Algorithm SHA256).Hash.ToLower(); if ($actual -ne $parts[0]) { throw "Checksum mismatch: $($parts[1])" } }
+    python cad/stl/tools/verify_meshes.py
+    git diff --check
+
+El generador usa el índice Git. Revisa el contenido y prepara solo las rutas aprobadas antes de regenerar:
+
+    git add README.md docs hardware software firmware cad data tools
+    python tools/build_release_manifests.py
+    git add docs/PUBLIC_RELEASE_MANIFEST.csv SHA256SUMS.txt
+
+Los nuevos CSV de grabación, metadatos privados, modelos .pt/.pth, resultados derivados, logs, cachés, reportes ERC e informes de ejecución no forman parte del paquete público.
+
+## Recuperación de versiones
+
+Selecciona el commit o rama con git log, docs/HISTORICAL_VERSION_TRACEABILITY.md y firmware/CATALOGO_VERSIONES.md. Verifica SHA256SUMS.txt antes de usar una copia histórica y trabaja en un branch separado; no copies versiones retiradas encima de las activas.

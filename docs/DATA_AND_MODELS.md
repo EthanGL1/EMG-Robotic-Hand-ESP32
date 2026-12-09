@@ -15,6 +15,6 @@ Los archivos contienen series de EMG con etiquetas de tarea. Sus repeticiones te
 
 ## Modelo offline
 
-La implementación usa PyTorch para regresión logística o MLP configurable y características por ensayo. `RepeatedStratifiedKFold` divide filas, no grupos de participante/sesión. El filtrado offline bidireccional y la correlación temporal del mismo registro pueden influir en la métrica. Cualquier número histórico de exactitud requiere repetir el análisis con grupos independientes antes de interpretarlo como generalización.
+La implementación usa PyTorch para regresión logística o MLP configurable y características por ensayo. `RepeatedStratifiedKFold` divide filas de la matriz de rasgos (un vector por repetición), no grupos de participante/sesión. El filtro offline bidireccional procesa segmentos aislados por repetición, pero varios ensayos de una misma sesión pueden repartirse entre pliegues. Cualquier número histórico de exactitud requiere repetir el análisis con grupos independientes antes de interpretarlo como generalización.
 
 El artefacto `.pt` de entrenamiento no se consume en el firmware. El modo de mano no es un sistema de inferencia Torch.

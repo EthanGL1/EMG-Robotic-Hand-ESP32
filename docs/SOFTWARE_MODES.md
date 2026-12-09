@@ -16,7 +16,7 @@ No combines tasas, serial framing ni firmware entre el D3/V3 y el protocolo num�
 
 ## Modo 2 — procesamiento y modelos
 
-`revisar_calidad.py` procesa mediciones de protocolo anterior. `software/machine_learning/modelo_emg_torch.py` acepta una ruta CSV opcional, usa `data/raw_csv/*.csv` como búsqueda por defecto y guarda PNG/PT en `data/processed_results/`. Su validación por filas mezcla intentos del mismo archivo/sujeto; sus resultados no demuestran generalización entre sesiones ni usuarios y no deben presentarse como métrica independiente.
+`revisar_calidad.py` procesa mediciones de protocolo anterior. `software/machine_learning/modelo_emg_torch.py` acepta una ruta CSV opcional, usa `data/raw_csv/*.csv` como búsqueda por defecto y guarda PNG/PT en `data/processed_results/`. Extrae un vector de características por repetición y aplica validación cruzada aleatoria a esa matriz; no divide directamente las filas crudas. El filtrado bidireccional ocurre de forma aislada dentro de cada segmento de movimiento/reposo. Las repeticiones de una misma persona y sesión pueden quedar repartidas entre particiones, por lo que las métricas no demuestran generalización entre sesiones o usuarios.
 
 ## Modo 3 — controlador autónomo
 

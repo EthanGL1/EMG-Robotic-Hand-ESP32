@@ -1,43 +1,36 @@
-# Índice de documentación
+# Documentación
 
-## Arquitectura y estado
+## Proyecto y firmware
+- Arquitectura: ARCHITECTURE.md
+- Estado: PROJECT_STATUS.md
+- Modos de software: SOFTWARE_MODES.md
+- Pinout: PINOUT.md
+- Guía de uso: USER_GUIDE.md
+- Solución de problemas: TROUBLESHOOTING.md
+- Limitaciones: KNOWN_ISSUES.md
 
-- [Arquitectura](ARCHITECTURE.md)
-- [Estado del proyecto](PROJECT_STATUS.md)
-- [Modos de operación](SOFTWARE_MODES.md)
-- [Pinout por sketch](PINOUT.md)
-- [Problemas conocidos](KNOWN_ISSUES.md)
-- [Estado científico](SCIENTIFIC_STATUS.md)
+## Datos, método y evidencia
+- Protocolo experimental: EXPERIMENTAL_PROTOCOL.md
+- Datos y modelos: DATA_AND_MODELS.md
+- Estado científico: SCIENTIFIC_STATUS.md
+- Trazabilidad histórica de V4: HISTORICAL_VERSION_TRACEABILITY.md
+- Referencias: REFERENCES.md
+- Atribuciones y avisos: THIRD_PARTY_NOTICES.md
 
-## Uso, pruebas y recuperación
-
-- [Guía de uso](USER_GUIDE.md)
-- [Entorno y dependencias](ENVIRONMENT.md)
-- [Protocolo experimental](EXPERIMENTAL_PROTOCOL.md)
-- [Reproducibilidad](REPRODUCIBILITY.md)
-- [Restauración](RESTORE.md)
-- [Contexto local y checkpoints](CONTEXT_AND_CHECKPOINTS.md)
-- [Checkpoint de reconciliación](checkpoints/CHECKPOINT_29_RECONCILIATION.md)
-
-## Fuentes, datos y terceros
-
-- [Reconciliación de fuentes locales](LOCAL_SOURCE_RECONCILIATION.md)
-- [Trazabilidad de V4](HISTORICAL_VERSION_TRACEABILITY.md)
-- [Datos y modelos](DATA_AND_MODELS.md)
-- [Disponibilidad de código](CODE_AVAILABILITY.md)
-- [Avisos y atribuciones](THIRD_PARTY_NOTICES.md)
-- [Referencias](REFERENCES.md)
+## Instalación, verificación y mantenimiento
+- Entorno y dependencias: ENVIRONMENT.md
+- Reproducibilidad: REPRODUCIBILITY.md
+- Recuperación de versiones: RESTORE.md
+- Disponibilidad del código: CODE_AVAILABILITY.md
+- Guía de lanzamiento: RELEASE_GUIDE.md
+- Manifiesto público: PUBLIC_RELEASE_MANIFEST.csv
+- Checksums: ../SHA256SUMS.txt
 
 ## Hardware y fabricación
-
-- [KiCad](../hardware/kicad/README.md)
-- [BOM electrónica y materiales](../hardware/bom/README.md)
-- [STL](../cad/stl/README.md)
-- [Impresión FDM general](../cad/stl/PRINTING_GUIDE.md)
-
-## Mantenimiento
-
-- [Guía de lanzamiento](RELEASE_GUIDE.md)
-- [Trazabilidad de contribuciones](CONTRIBUTION_RECONCILIATION.md)
-- [Manifiesto público](PUBLIC_RELEASE_MANIFEST.csv)
-- [SHA256SUMS](../SHA256SUMS.txt)
+- Fuentes KiCad: ../hardware/kicad/README.md
+- Hoja multigesto editable: [proyecto KiCad](../hardware/kicad/current_multigesture/esquematico%20de%20la%20mano.kicad_sch)
+- PDF de referencia: [esquemático multigesto](../hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf)
+- BOM de electrónica y materiales: ../hardware/bom/README.md
+- Mallas STL: ../cad/stl/README.md
+- Impresión FDM general: ../cad/stl/PRINTING_GUIDE.md
+- Arquitectura de sistema: diagrams/system-architecture.md

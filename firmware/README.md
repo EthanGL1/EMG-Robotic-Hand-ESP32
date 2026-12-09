@@ -33,4 +33,7 @@ El script compila cinco sketches y no programa la placa. El objetivo `esp32:esp3
 
 El controlador EMG actualizado `multigesture_led_controller` es la implementación principal del Modo 3. Clasifica dos canales EMG y controla apertura/cierre colectivos, patrones de medio y pulgar y LEDs. `collective_open_close_original` es la fuente local original seleccionada: recorre abierto 0°/cerrado 180° cada tres segundos y no lee EMG ni LO. No lo conectes a una mano montada hasta comprobar límites y topes mecánicos. Consulta [el pinout por sketch](../docs/PINOUT.md), el [estado del proyecto](../docs/PROJECT_STATUS.md) y las notas completas en cada `VERSION.md`.
 
+El controlador multigesto espera 20 decisiones consecutivas de reposo antes de llamar a `Servo.attach()`. Es un interlock de software y no garantiza inmovilidad física ni desconecta la alimentación de servos.
+
 No hay una red neuronal en los sketches activos. La clasificación se apoya en umbrales y patrones medidos en una calibración temporizada. Ninguna compilación confirma adquisición en placa, cableado, calidad de señal, potencia de servos, ángulos mecánicos o seguridad.
+La hoja actual y el firmware usan cinco LED con ánodos en GPIO32/33/26/27/14 y cátodos a GND común; las salidas están activas en HIGH, conforme a la conexión reportada. Colores: verde reposo, azul puño, rojo abrir, blanco medio, amarillo pulgar. El tipo de LED y la limitación de corriente interna no se verificaron; no energices diodos desnudos en conexión directa.
