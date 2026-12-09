@@ -34,7 +34,7 @@ Material: **PLA**. Presentación: **carrete de 1 kg**. Precio reportado del carr
 | Muñeca RotaWrist | 81 | 1.78 |
 | **Total** | **632** | **13.91** |
 
-Nota: las cantidades se obtuvieron del inventario de piezas STL, no de un pesaje físico; los costos por grupo se calcularon con las masas originales sin redondear, por lo que la suma de importes por fila puede diferir un centavo del total calculado.
+Nota: las cantidades se obtuvieron del inventario de piezas STL; los costos por grupo se calcularon con las masas originales sin redondear, por lo que la suma de importes por fila puede diferir un centavo del total calculado.
 
 ## Materiales y fijaciones
 
@@ -43,9 +43,7 @@ Nota: las cantidades se obtuvieron del inventario de piezas STL, no de un pesaje
 | Hilo de nylon | 1 paquete | 2.00 | 2.00 | Precio reportado por el propietario; no se registró longitud consumida. |
 | Tornillos de fijación | 5 | 0.05 | 0.25 | Precio y cantidad reportados por el propietario; tipo y dimensiones no identificados. |
 
-## Equipos empleados
 
-No se documentaron modelos ni precios de adquisición de impresora 3D, computadora u otros equipos. No se les asigna costo dentro del presupuesto de fabricación.
 
 ## Presupuesto general
 
@@ -57,4 +55,4 @@ No se documentaron modelos ni precios de adquisición de impresora 3D, computado
 | Tornillos de fijación | 0.25 |
 | **Total estimado del proyecto** | **71.09** |
 
-El total combina referencias comerciales de Walmart Estados Unidos y precios reportados por el propietario; no es un precio de adquisición verificado. Si se confirma que los dos kits AD8232 incluyen los seis electrodos usados, el total estimado es **USD 70.07**. No se agregan cable USB, cableado genérico, conexiones eléctricas genéricas ni accesorios hipotéticos. No se incluyen envío, impuestos ni aranceles para Ecuador.
+El total combina referencias comerciales de Walmart Estados Unidos y precios reportados por el propietario; no es un precio de adquisición verificado. Si se confirma que los dos kits AD8232 incluyen los seis electrodos usados, el total estimado es **USD 70.07**. No se agregan cable USB para la conexion del esp32 y cableado genérico para conectar los componentes.
