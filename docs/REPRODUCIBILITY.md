@@ -1,46 +1,30 @@
-# Reproducibility
+# Reproducibilidad
 
-## Mode 1 recorder
+## Firmware y software
 
-Create a Python 3.15 environment and install the direct requirements:
-
-```powershell
-py -3.15 -m venv .venv-mode1
-.\.venv-mode1\Scripts\Activate.ps1
-python -m pip install -r software\mode1\requirements-mode1.txt
-python software\mode1\doctor.py
-python software\mode1\OWO.py --version
-python software\mode1\OWO.py --help
-python software\mode1\OWO.py --list-ports
-```
-
-Offline tests use synthetic frames and do not access hardware:
+Desde la raíz del repositorio, revisa los hashes de `firmware/CATALOGO_VERSIONES.md`, instala por separado los manifests de `software/requirements/` y ejecuta:
 
 ```powershell
-python -B -m unittest discover -s software\mode1\grabacion_emg_v3\tests -p test_grabador_emg_v3.py -v
-python -B -m unittest discover -s tools\tests -v
+python -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
+python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+powershell -ExecutionPolicy Bypass -File firmware/compile_all.ps1
+python software/mode1/OWO.py --version
+python software/mode1/OWO.py --help
+python software/mode1/OWO.py --list-ports
 ```
 
-## Legacy analysis tools
+La enumeración de puertos no abre un puerto. No se programa automáticamente ninguna placa.
 
-Use Python 3.12 x64 and `software/requirements.txt`. To process the dual-channel source recording:
+## Archivos de datos
 
-```powershell
-python software\legacy_windows\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
-```
+Los cinco CSV raw están en `data/raw_csv/`. Su esquema, filas físicas, tamaño y SHA-256 se registran en `data/raw_csv/README.md`. Para verificar integridad, regenera `SHA256SUMS.txt`/`docs/PUBLIC_RELEASE_MANIFEST.csv` mediante `tools/build_release_manifests.py` después de preparar el índice Git y compara los hashes con el checkpoint de publicación.
 
-Record the input file, script version, filter settings, window sizes, units and evaluation split with every processed result. Store derived products under `data/processed_results/`.
+Datos nuevos y productos de análisis deben conservar fuente, versión de herramienta, filtros, unidades, parámetros, fecha y método de partición. El análisis PyTorch agrupa filas de un mismo registro en pliegues, por lo que no debe usarse para afirmar desempeño entre sesiones o participantes. No hay modelo conectado al firmware ni resultados nuevos calculados en esta consolidación.
 
-## Firmware
+## Reproducción geométrica y electrónica
 
-With the Arduino toolchain listed in `ENVIRONMENT.md`, run:
+`cad/stl/MANIFEST.csv` enumera las mallas verificadas; `cad/stl/PRINTING_GUIDE.md` ofrece solo pasos generales. No hay perfil de laminado, G-code, escala verificada ni validación de ensamble. KiCad ERC se ejecuta por cada `.kicad_sch`; el resultado debe conservar conteo de errores/avisos y no se interpreta como seguridad eléctrica.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
-```
+## Límites experimentales
 
-Compilation does not upload firmware. Select the exact firmware and pin map for the intended mode before wiring. Physical performance requires separate measurement with synchronized timestamps and instrumentation.
-
-## Data
-
-Raw CSV files and their column definitions are provided in `data/raw_csv/`. Task repetitions from the same recording are not independent participants. The data package contains no trained gesture classifier or held-out participant evaluation.
+Las tasas de muestreo/decisión, temporizadores, baud y ángulos escritos en el firmware son configuraciones. La compilación y los tests offline no prueban la tasa física, sincronía de canales, posición real de servos, carga, latencia mecánica, aislamiento, ajuste o uso humano.

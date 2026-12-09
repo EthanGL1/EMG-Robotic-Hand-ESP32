@@ -30,7 +30,13 @@ from typing import Any, Iterable
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = SCRIPT_DIR.parent / "grabaciones" / "raw"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+SOFTWARE_DIR = REPOSITORY_ROOT / "software"
+if str(SOFTWARE_DIR) not in sys.path:
+    sys.path.insert(0, str(SOFTWARE_DIR))
+from project_paths import RAW_DATA_DIR
+
+DEFAULT_OUTPUT = RAW_DATA_DIR
 MODE1_APP_VERSION = "3.2.0"
 MODE1_DEPENDENCIES = ("numpy", "scipy", "matplotlib", "pyserial")
 TARGET_SAMPLE_RATE_HZ = 1000

@@ -1,13 +1,58 @@
-# User guide
+# Guía de uso
 
-## Mode 1 acquisition
+Esta guía describe pasos de software en Windows y herramientas equivalentes para otros sistemas. No sustituye el esquema o la verificación del hardware real.
 
-Use the matching Mode 1 D3/V3 firmware and the OWO Python 3.2.0 entry point. Install the direct dependencies with the command in `REPRODUCIBILITY.md`, run `software/mode1/doctor.py` for a non-invasive environment/port check, then run `software/mode1/OWO.py`. With no `--port` argument, the application discovers serial adapters at runtime, chooses a single recognized adapter, asks when more than one is available, and exits with a clear status if none is found. `--help`, `--version`, and `--list-ports` do not open a recording session. Close any other serial monitor before acquisition.
+## 1. Preparar Python para Modo 1
 
-The recorder uses pseudonymous participant IDs and writes new session files without overwriting an existing session. Its test fixtures are synthetic. Physical electrodes, channel polarity, wiring, sample rate, and electrical safety are not verified by these commands.
+Instala una versión de Python compatible con el manifest `software/requirements/mode1.txt`. Desde la raíz del repositorio:
 
-## Mode 3 firmware
+```powershell
+py -3 -m venv .venv-mode1
+.\.venv-mode1\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-mode1\Scripts\python.exe -m pip install -r software\requirements\mode1.txt
+.\.venv-mode1\Scripts\python.exe software\mode1\doctor.py
+.\.venv-mode1\Scripts\python.exe software\mode1\OWO.py --version
+.\.venv-mode1\Scripts\python.exe software\mode1\OWO.py --help
+.\.venv-mode1\Scripts\python.exe software\mode1\OWO.py --list-ports
+```
 
-Use `firmware/CATALOGO_VERSIONES.md` to choose an exact version and read its adjacent `VERSION.md`. V1 copies are different historical sources. V4 is the manuscript baseline. V5 is a compile-only candidate. `firmware/compile_all.ps1` compiles the seven sketches; it does not upload firmware. No sketch is a validated emergency stop or substitute for disconnecting actuator power.
+Los últimos tres comandos muestran información y enumeran puertos sin abrir una sesión serial. Un puerto no se fija en el código: selecciona el ESP32 detectado o especifica `--port` al iniciar una grabación. Usa un cable USB de datos y cierra el Monitor Serie mientras el grabador controla el puerto.
 
-Do not infer a safe servo power supply, mechanical setup, or electrode isolation from a pin map or schematic. See `PINOUT.md`, `ENGINEERING_PILLARS.md`, and `THIRD_PARTY_NOTICES.md` before any hardware reuse.
+## 2. Capturar datos
+
+Carga `firmware/mode1/emg_grabar_v3/emg_grabar_v3.ino` desde Arduino IDE o CLI y ejecuta:
+
+```powershell
+.\.venv-mode1\Scripts\python.exe software\mode1\OWO.py
+```
+
+El destino predeterminado es `data/raw_csv/`. Los nuevos CSV locales no están autorizados automáticamente para publicación: Git ignora grabaciones no incluidas explícitamente en el inventario de publicación. Conserva consentimiento, procedencia y metadatos fuera del repo público cuando corresponda.
+
+## 3. Compilar firmware
+
+Instala Arduino CLI, la plataforma ESP32 y ESP32Servo; luego ejecuta:
+
+```powershell
+arduino-cli core install esp32:esp32
+arduino-cli lib install ESP32Servo
+powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
+```
+
+La compilación no carga firmware. Para programar o conectar hardware se debe revisar por separado la placa, las señales y la alimentación.
+
+## 4. Ejecutar análisis Modo 2
+
+Crea un entorno separado desde `software/requirements/legacy-research.txt`. Evalúa calidad o ejecuta el modelo offline con ruta explícita:
+
+```powershell
+python software\signal_processing\revisar_calidad.py
+python software\machine_learning\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
+```
+
+Los gráficos y pesos derivados se guardan en `data/processed_results/`. El modelo no se comunica con el firmware y la validación por filas no estima generalización entre personas/sesiones.
+
+## 5. Operación Modo 3
+
+Solo `multigesture_led_controller` lee EMG para clasificar gestos: usa calibración automática después de 10 s; comandos seriales `2`, `3` y `4` seleccionan modo interno y paran la señal PWM; `C` vuelve a calibrar; `X` detiene; `A` habilita tras una calibración completa. El modo por defecto es 4. `collective_open_close_original` alterna automáticamente entre 0° y 180° cada 3 s; no lee EMG/LO ni detecta un botón de parada. No lo uses con una mano montada antes de comprobar que los extremos angulares sean seguros. Los sketches son independientes y no comparten configuración eléctrica comprobada.
+
+BOOT y `Servo.detach()` no son cortes de potencia. Antes de cualquier prueba, desconecta alimentación, comprueba conexiones y libera los dedos/tendones de obstáculos. No uses electrodos sobre una persona como parte de una prueba de software.

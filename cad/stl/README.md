@@ -1,33 +1,23 @@
-# Selected InMoov-derived hand and wrist meshes
+# Mallas de mano y muñeca derivadas de InMoov
 
-## Contents and scope
+## Contenido y alcance
 
-The release contains 23 binary STL files in cad/stl/STL_derecha, arranged in four top-level folders and five inventory categories: right-hand i2Hand, SG90 pulleys, i2 transmission, InMoov V4 forearm, and reinforced RotaWrist components. The selected files contain 48 geometric mesh bodies. A mesh body is not necessarily a separate functional part.
+La selección contiene 23 archivos STL binarios bajo cad/stl/STL_derecha/, 48 cuerpos de malla y cinco categorías: mano i2Hand derecha, poleas SG90, transmisión i2, antebrazo InMoov V4 y piezas reforzadas RotaWrist. Un cuerpo de malla no equivale necesariamente a una pieza independiente.
 
-This is a selected, incomplete set, not a complete validated hand kit. There is no parametric CAD, STEP source, slicer project, 3MF, G-code, validated scale, measured printer profile, or physical fit record. The STL format does not store a unit declaration. Confirm the displayed dimensions in the slicer before printing.
+Es una selección incompleta, no un kit validado. No incluye fuente CAD paramétrica, STEP, proyecto de laminado, 3MF, G-code, escala verificada ni evidencia de ajuste físico. Revisa cad/stl/MANIFEST.csv e Inventario_STL.csv para nombres, tamaños, triángulos, SHA-256 y estimaciones de material. El formato STL no declara unidades.
 
-Use the path-level cad/stl/MANIFEST.csv and STL_derecha/Documentacion/Inventario_STL.csv to check filenames, mesh bytes, triangle counts, SHA-256 values, source inventory, and estimated material. Run python cad/stl/tools/verify_meshes.py from the repository root to check the 23 meshes and regenerate the manifest. The Spanish visual inventory in STL_derecha/Documentacion/Inventario_visual_STL.png is a companion overview.
+## Atribución y cambios
 
-## Attribution, license, and changes
+Atribución: Gaël Langevin / InMoov, The new InMoov Hand (2020), https://inmoov.fr/inmoov-hand/; página Hand i2: https://inmoov.fr/hand-i2/; descargas: https://inmoov.fr/download/.
 
-Attribution: Gaël Langevin / InMoov, The new InMoov Hand (2020), https://inmoov.fr/inmoov-hand/; related Hand i2 page: https://inmoov.fr/hand-i2/; InMoov Download page: https://inmoov.fr/download/.
+La atribución upstream identifica Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0): https://creativecommons.org/licenses/by-nc/3.0/. Se aplica a las mallas indicadas y no otorga licencia sobre el código, esquemáticos, datos ni documentación. No implica aprobación de InMoov.
 
-The upstream InMoov assets are identified by the project as Creative Commons Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0): https://creativecommons.org/licenses/by-nc/3.0/. This notice is limited to the attributed InMoov-derived STL assets and does not license unrelated project code or documentation. It does not imply InMoov endorsement.
+Las notas locales describen una polea SG90 con cavidad circular nominal de 5,10 mm, una rueda principal de transmisión extraída del conjunto dividido i2_WristGearV1 y cuerpos individuales suministrados como archivos separados, además de una variante local reforzada RotaWrist3. No se comparó cada archivo byte a byte con un archivo upstream exacto; no se afirma que coincidan con una versión concreta ni que una pieza esté probada.
 
-The local preparation records describe these changes:
+### Coincidencia con S.A.R.R.A.
 
-- The SG90 pulley file is derived from an SG90 4.8 mm base profile and has a circularized, nominal 5.10 mm inner shaft cavity. The nominal cavity is not a verified fit or torque-transmitting coupling.
-- The main 29 mm transmission gear was extracted from the split i2_WristGearV1 set and translated to the print origin; its recorded dimensions and teeth were not changed.
-- Six i2_WristGearV1 bodies are supplied as separate files. Do not add the old combined seven-body file on top of those splits.
-- The RotaWrist3 file is a pre-existing reinforced local variant. This release did not perform a new strength analysis or physical test.
-- The remaining files are selected as received in the local set. An exact upstream-file byte comparison was not performed, so that statement does not establish byte identity with a specific upstream archive.
+En el commit público e7af02821fb1813cdce1e0e7c977571ef15ef1dc del repositorio fiifidawson/S.A.R.R.A, los hashes Git blob de seis archivos coinciden con copias locales: robpart2V4.stl, robpart3V4.stl, robpart4V4.stl, robpart5V4.stl, RotaWrist1V4.stl y RotaWrist2V3.stl. La coincidencia confirma la presencia de bytes idénticos en ese repositorio, no la ruta de origen ni la autoría original. Su licencia MIT raíz no sustituye las condiciones CC BY-NC 3.0 identificadas para los diseños InMoov. No se implica aprobación de ninguno de los proyectos.
 
-### Secondary repository overlap
+## Preparación y límites
 
-At the `fiifidawson/S.A.R.R.A` public repository revision `e7af02821fb1813cdce1e0e7c977571ef15ef1dc`, six selected files have byte-identical Git blob hashes to files in that repository: `robpart2V4.stl`, `robpart3V4.stl`, `robpart4V4.stl`, `robpart5V4.stl`, `RotaWrist1V4.stl`, and `RotaWrist2V3.stl`. Its README describes the mechanical system as an InMoov hand and forearm. This confirms that identical copies are present there, not which archive supplied the local files or who authored the original meshes. The S.A.R.R.A repository also has a root MIT license; this release does not treat that repository-level license as replacing the InMoov terms for these derived design assets. The local preparation note credits both Gaël Langevin/InMoov and Fiifi Dawson/S.A.R.R.A as source context. See `docs/THIRD_PARTY_NOTICES.md` for the attribution boundary. No endorsement by either project is implied.
-
-## Print preparation
-
-Read cad/stl/PRINTING_GUIDE.md before slicing. This release provides a general workflow, not a printer profile: the printer, slicer, nozzle, filament, verified scale, and G-code were not supplied. Select settings for the actual machine and spool, then record the selected profile. A prior local preparation note is preserved at reference_originals/stl_preparation_2026-12-08/ as unverified historical material; it is not an active print profile. Confirm test fit and retention without power or a person wearing electrodes.
-
-The files and their geometric estimates do not establish printability, strength, tendon routing, joint clearances, or assembly. Do not use the printed mechanism with a person until the electrical and mechanical safety path has been independently reviewed.
+Lee cad/stl/PRINTING_GUIDE.md antes de laminar. El equipo, laminador, boquilla, filamento y escala no se especificaron; selecciona ajustes para la impresora y el filamento reales. Confirma ajuste, poleas, recorrido de tendones y holguras en un banco sin energía.

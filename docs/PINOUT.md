@@ -1,33 +1,24 @@
-# Pin assignments by firmware version
+# Mapa de pines por sketch
 
-Pin assignments below are read from the corresponding source files. They describe software configuration and do not establish the physical wiring of any particular ESP32 or AD8232 breakout.
+Las asignaciones se leen del firmware. Describen el código fuente y no verifican conectores, continuidad ni el cableado de una placa concreta.
 
-## Versioned firmware
+| Implementación | EMG OUT | LO+ | LO− | Servos (pulgar/índice/medio/anular/meñique) | LEDs (reposo/puño/abrir/medio/pulgar) | BOOT | Serie |
+|---|---|---|---|---|---|---:|---:|
+| Modo 1 D3/V3 | GPIO34 / GPIO35 | No leído | No leído | — | — | — | 921600 baud |
+| Modo 1 AD8232 diagnóstico | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | — | — | — | 115200 baud |
+| Modo 1 texto numérico | GPIO34 / GPIO35 | No leído | No leído | — | — | — | 921600 baud |
+| Modo 3 original: ciclo de servos | No leído | No leído | No leído | 23 / 22 / 21 / 19 / 18 | — | — | 115200 baud |
+| Modo 3 actualizado: control EMG multigesto | GPIO34 / GPIO35 | No leído | No leído | 23 / 22 / 21 / 19 / 18 | 32 / 33 / 26 / 27 / 14 | GPIO0 | 115200 baud |
 
-| Firmware | EMG OUT | LO+ channel 1/2 | LO− channel 1/2 | Servo signals (thumb, index, middle, ring, little) | BOOT | Serial |
-|---|---|---|---|---|---|---|
-| Mode 1 D3/V3 | GPIO34 / GPIO35 | Not read | Not read | None | — | 921600 baud |
-| Mode 3 V1 original and historical | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO26 | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | GPIO0 | 115200 baud |
-| Mode 3 V2, V3, V4, V5 | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO27 | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | GPIO0 | 115200 baud |
+## Diferencias eléctricas que requieren atención
 
-V1 uses GPIO26 for LO− channel 2. V2 through V5 use GPIO27. V5 changes angle and sensitivity parameters; it remains a separate candidate. Mode 3 sends collective hand commands, not independent finger commands.
+- No conectes simultáneamente LO+ o LO− a GPIO32/33/26 si se está ejecutando el controlador LED que configura esos pines como salidas digitales. GPIO27 y GPIO14 también están asignados a LEDs en esa versión.
+- El sketch actualizado no detecta la condición de electrodo suelto por LO. La ausencia de un LED de estado no confirma que el electrodo esté bien conectado.
+- La versión original de ciclo no tiene entradas EMG ni señales LO. La utilidad de diagnóstico del Modo 1 sí usa LO en su propio sketch y no debe conectarse simultáneamente con los LEDs del controlador actualizado.
+- Ambos controladores Modo 3 mueven los cinco servos en colectivo; no hay un canal independiente por dedo. El ciclo original usa 0° y 180°, que pueden alcanzar topes mecánicos y requieren comprobar el mecanismo antes de alimentarlo.
+- GPIO0 es el botón BOOT/entrada de control del firmware EMG actualizado. No desconecta la fuente de servos y no es un paro de emergencia eléctrico. El sketch original de ciclo no lee BOOT.
+- El controlador LED usa posiciones de servo diferentes para el pulgar: abierto 150°, cerrado 30°; los otros dedos usan abierto 30°, cerrado 150°. El sentido mecánico no se ha verificado.
 
-## Legacy Windows sketches
+## Alimentación y conectores
 
-| Sketch | EMG OUT | LO+ | LO− | Servo/LED signals | Serial |
-|---|---|---|---|---|---|
-| `emg_grabar` | GPIO34 / GPIO35 | Not read | Not read | None | 921600 baud, three-column line protocol |
-| `emg_ad8232` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | None | 115200 baud |
-| `mano_emg_1servo` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | One servo: GPIO23 | 115200 baud |
-| `mano_emg_servos` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | Five servos: GPIO22 / GPIO27 / GPIO26 / GPIO25 / GPIO21 | 115200 baud |
-| `Mano_EMG_Original_LEDS` | GPIO34 / GPIO35 | Not read | Not read | Servos 23/22/21/19/18; LEDs 32/33/26/27/14 | 115200 baud |
-
-## Electrical interface notes
-
-- Each EMG analog output is assigned to ADC inputs GPIO34 and GPIO35 in the listed firmware. Confirm that the selected board exposes those pins and that the output voltage remains within its ADC input range.
-- Some sketches read the AD8232 lead-off outputs; connect LO+/LO− only to the GPIOs listed for that exact version. Do not use a pin map from another version.
-- The connection notes describe 3.3 V and common ground for the sensor breakouts. Confirm power, SDN behavior, lead labels, and module schematic for the exact breakout before connection.
-- Supply servos from a separate source rated for their stall current. Join grounds only as required by the verified signal design. Never power servos from the ESP32 3V3 output.
-- GPIO0 controls a firmware input/servo-signal behavior; it does not remove actuator power and is not an electrical emergency stop.
-
-See [the architecture diagram](diagrams/system-architecture.md) and [known engineering limitations](KNOWN_ISSUES.md).
+El código no identifica el SKU de la placa ni los breakout AD8232. Confirma serigrafía, rango de OUT, SDN, conectores, límites ADC y fuente antes de conectar. Alimenta servos desde una fuente dimensionada para sus corrientes de arranque/bloqueo; no uses 3V3 del ESP32. `Servo.detach()` cesa la señal PWM, pero no corta la alimentación externa.

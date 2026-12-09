@@ -1,6 +1,7 @@
 import csv
 import contextlib
 import io
+import hashlib
 import json
 import math
 import runpy
@@ -515,21 +516,26 @@ class ArduinoSketchContractTests(unittest.TestCase):
         self.assertLessEqual(frame_bytes, 84)
         self.assertLess(frame_bytes * 10 * 1_000_000 / 921_600, 1_000)
 
-    def test_five_servo_v2_keeps_the_approved_signal_pin_map(self):
-        sketch = PROJECT / "firmware" / "mode3" / "v2" / "mano_abrir_cerrar_v2" / "mano_abrir_cerrar_v2.ino"
-        self.assertTrue(sketch.is_file(), "Debe existir una copia versionada del sketch actualizado")
+    def test_original_collective_controller_matches_local_servo_cycle_source(self):
+        sketch = PROJECT / "firmware" / "mode3" / "collective_open_close_original" / "collective_open_close_original.ino"
+        self.assertTrue(sketch.is_file(), "Debe existir la rutina original de ciclo de servos")
         source = sketch.read_text(encoding="utf-8")
-        self.assertIn("{23, 22, 21, 19, 18}", source)
-        self.assertIn("{34, 35}", source)
-        self.assertIn("{32, 25}", source)
-        self.assertIn("{33, 27}", source)
+        self.assertEqual(
+            hashlib.sha256(sketch.read_bytes()).hexdigest().upper(),
+            "D92EA4445C63B0D4D78013A6A84B2F8A4D3D1E81056D7E66A922F4764E32EA48",
+        )
+        self.assertIn("pulgar.attach(23)", source)
+        self.assertIn("indice.attach(22)", source)
+        self.assertIn("medio.attach(21)", source)
+        self.assertIn("anular.attach(19)", source)
+        self.assertIn("menique.attach(18)", source)
+        self.assertIn("int abierto = 0;", source)
+        self.assertIn("int cerrado = 180;", source)
+        self.assertIn("delay(3000);", source)
+        self.assertNotIn("PIN_EMG", source)
+        self.assertNotIn("PIN_LO", source)
         servo_pins = {23, 22, 21, 19, 18}
-        emg_pins = {34, 35}
-        lead_off_pins = {32, 33, 25, 27}
-        standalone_middle_servo_pin = 26
-        self.assertTrue(servo_pins.isdisjoint(emg_pins | lead_off_pins))
-        self.assertNotIn(standalone_middle_servo_pin, servo_pins | emg_pins | lead_off_pins)
-
+        self.assertEqual(len(servo_pins), 5)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
@@ -683,21 +689,23 @@ class DashboardAndLaunchTests(unittest.TestCase):
         text = readme.read_text(encoding="utf-8").lower()
         for required in (
             "python 3.15.2",
-            "serial port is not fixed",
+            "puerto no está fijado",
+            "gpio34",
+            "gpio35",
+            "921600 baud",
             "emg1_raw",
             "emg1_filtered_mv",
-            "portable",
-            "requirements-mode1",
+            "mode1.txt",
             "causal",
-            "latency",
-            "not verified",
-            "mode 1",
             "filtfilt",
-            "pinout.md",
-            "electrical isolation",
+            "data/raw_csv",
+            "data/processed_results",
+            "latencia física",
+            "no se validaron",
+            "modo 1",
+            "aislamiento eléctrico",
         ):
             self.assertIn(required, text)
-
 
 class Mode1DoctorTests(unittest.TestCase):
     def test_missing_packages_receive_install_guidance_without_opening_serial(self):
@@ -1025,8 +1033,8 @@ class RecorderSafetyTests(unittest.TestCase):
             self.assertIn(required.lower(), status.lower())
 
 
-    def test_mode1_default_output_uses_existing_shared_recordings_folder(self):
-        expected = PROJECT / "software" / "mode1" / "grabaciones" / "raw"
+    def test_mode1_default_output_uses_shared_raw_data_folder(self):
+        expected = PROJECT / "data" / "raw_csv"
         self.assertEqual(Path(require("DEFAULT_OUTPUT")).resolve(), expected.resolve())
 
     def test_owo_entrypoint_uses_v3_recorder_help_without_opening_com(self):

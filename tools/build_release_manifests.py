@@ -141,7 +141,7 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PUBLIC_PACKAGE",
             "Project sEMG measurements; column definitions are documented in data/raw_csv/README.md",
         )
-    if relative.startswith(("firmware/", "software/", "reference_originals/")):
+    if relative.startswith(("firmware/", "software/")):
         return (
             "PROJECT_SOFTWARE_SOURCE",
             "No blanket reuse license stated; see docs/THIRD_PARTY_NOTICES.md",

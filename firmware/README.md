@@ -1,19 +1,36 @@
-# Firmware
+# Firmware ESP32
 
-## Versioned firmware
+El árbol activo contiene el firmware D3/V3 de adquisición, dos utilidades Modo 1 con protocolos previos que aún tienen una función independiente y exactamente dos controladores Modo 3. Los modos Modo 3 son implementaciones distintas; no cargues uno suponiendo que usa el pinout del otro.
 
-Seven sketches form the compile set: one Mode 1 D3/V3 acquisition sketch and six Mode 3 control sources. The two V1 sources are retained as separate historical files. Mode 3 V4 is the reference controller; V5 is a separate sensitivity/angle candidate.
+## Árbol
 
-Run the compile set from the repository root with:
+```text
+firmware/
+├── mode1/
+│   ├── emg_grabar_v3/                  # adquisición principal D3/V3
+│   ├── emg_ad8232_diagnostic/          # lectura/diagnóstico serial con LO
+│   └── emg_grabar_text_protocol/       # líneas numéricas para herramientas de protocolo anterior
+├── mode3/
+│   ├── collective_open_close_original/ # ciclo temporizado de servos, sin EMG
+│   └── multigesture_led_controller/    # controlador principal vigente del Modo 3
+├── CATALOGO_VERSIONES.md
+└── compile_all.ps1
+```
+
+## Compilación
+
+Requisitos: Arduino CLI, plataforma `esp32:esp32` y biblioteca `ESP32Servo` para los dos controladores Modo 3. Ejecuta desde la raíz del repositorio:
 
 ```powershell
+arduino-cli core install esp32:esp32
+arduino-cli lib install ESP32Servo
 powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
 ```
 
-The script compiles the versioned sketches only. It does not upload to a board or verify wiring and physical motion.
+El script compila cinco sketches y no programa la placa. El objetivo `esp32:esp32:esp32` es una selección genérica de Espressif; no verifica que el módulo o la placa física coincidan.
 
-## Legacy Windows sketches
+## Selección del Modo 3
 
-Five additional source sketches are preserved in `legacy_candidates/mode1/` and `legacy_candidates/mode3/`. They use alternate serial framing, lead-off and servo pin maps. Their exact pin settings are listed in `../docs/PINOUT.md`. Select the matching Python script in `../software/legacy_windows/` when using one of these legacy protocols.
+El controlador EMG actualizado `multigesture_led_controller` es la implementación principal del Modo 3. Clasifica dos canales EMG y controla apertura/cierre colectivos, patrones de medio y pulgar y LEDs. `collective_open_close_original` es la fuente local original seleccionada: recorre abierto 0°/cerrado 180° cada tres segundos y no lee EMG ni LO. No lo conectes a una mano montada hasta comprobar límites y topes mecánicos. Consulta [el pinout por sketch](../docs/PINOUT.md), el [estado del proyecto](../docs/PROJECT_STATUS.md) y las notas completas en cada `VERSION.md`.
 
-Do not mix firmware modes or infer wiring from a filename. Verify the actual ESP32 board and sensor breakout before connection. See `CATALOGO_VERSIONES.md` for the versioned sketches and source hashes.
+No hay una red neuronal en los sketches activos. La clasificación se apoya en umbrales y patrones medidos en una calibración temporizada. Ninguna compilación confirma adquisición en placa, cableado, calidad de señal, potencia de servos, ángulos mecánicos o seguridad.

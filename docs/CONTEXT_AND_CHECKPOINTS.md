@@ -1,21 +1,17 @@
-# Project versions and checkpoints
+# Contexto local y checkpoints
 
-Use the Git commit as the immutable checkpoint for each reviewed project state.
+El repositorio público es el checkpoint versionado y reproducible del código liberado. La rama de reconciliación del PR mantiene el árbol activo de sketches, documentación y manifests.
 
-## Version records
+El directorio local `contexto/` pertenece al proyecto privado y está excluido de este repositorio. No se copia ni modifica desde esta publicación. Para el estado científico local, consulta los checkpoints propios de esa carpeta; para la versión pública, consulta `docs/checkpoints/CHECKPOINT_29_RECONCILIATION.md`, `SHA256SUMS.txt` y `docs/PUBLIC_RELEASE_MANIFEST.csv`.
 
-- Firmware version roles and hashes: `firmware/CATALOGO_VERSIONES.md`.
-- Mechanical file inventory and hashes: `cad/stl/MANIFEST.csv`.
-- Public project inventory and hashes: `docs/PUBLIC_RELEASE_MANIFEST.csv` and `SHA256SUMS.txt`.
-- Engineering changes: `CHANGELOG.md`.
-- Python environments: `software/requirements.txt` and `software/mode1/requirements-mode1.txt`.
+## Sincronización para colaboradores
 
-## Creating a release checkpoint
+1. Usa el commit remoto del PR como fuente de código y el hash reflejado en su checkpoint.
+2. Antes de trabajar, ejecuta `git fetch origin`, revisa la rama y `git status`.
+3. Confirma hashes de firmware, CSV y STL contra los manifests.
+4. No reemplaces fuentes locales ni datos originales. Mantén resultados derivados bajo `data/processed_results/`.
+5. Escribe nuevas grabaciones en `data/raw_csv/`; el ignore evita añadirlas automáticamente. Publicarlas requiere autorización documentada.
+6. Registra pruebas con estado PASS/FAIL/BLOCKED/NOT RUN y condiciones concretas. No afirmes validaciones físicas basadas en compilaciones.
+7. Actualiza un checkpoint nuevo en `docs/checkpoints/` después de una modificación funcional y sincroniza PR/README/manifests.
 
-1. Record the firmware and software versions used for the release.
-2. Review staged paths and confirm that only intended project files are included.
-3. Regenerate the release inventory and checksums with `python tools/build_release_manifests.py`.
-4. Confirm the checksum file, commit SHA, and Git tag are recorded together.
-5. Keep the original firmware, data, and CAD sources in their versioned directories; create a new version when behavior or geometry changes.
-
-Use annotated Git tags for reviewed release points. Never rewrite a published tag or a collaborator's commit.
+El ZIP de origen y la carpeta de Windows son inputs locales, no dependencias del repositorio público. Sus hashes y rutas se documentan en `LOCAL_SOURCE_RECONCILIATION.md`.

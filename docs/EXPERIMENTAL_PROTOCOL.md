@@ -1,7 +1,18 @@
-# Experimental protocol status
+# Protocolo experimental
 
-No new human or hardware experiment was run for this migration. The source software documents a Mode 1 protocol configuration with an initial rest phase, seven active labels, eight repetitions by default, and 404 seconds planned duration. Those are application settings, not a completed session or validated clinical protocol.
+## Adquisición D3/V3 y OWO 3.2.0
 
-The previous Mode 3 V4 timing analysis is a source-level calculation. It starts at a filtered-envelope threshold event and ends at the fifth `Servo.write`; it is not a physical sEMG-to-motion measurement. No independent accuracy, F1 score, signal-to-noise ratio, physical sampling rate, angular range, force, or torque result is available in this release.
+La configuración del software es dos canales EMG, baudios 921600, objetivo pareado de 1 kHz. OWO 3.2.0 programa reposo inicial/calibración, reposo por repetición, siete etiquetas activas con ocho repeticiones por defecto y cierre de sesión. Es una configuración del protocolo; no describe una sesión nueva completada ni tasa física observada.
 
-Human acquisition requires separate ethics, consent, electrical safety, privacy, and data-management review. Do not treat an empty or synthetic fixture as participant evidence. See `DATA_AND_MODELS.md`, `ENGINEERING_PILLARS.md`, and `REPRODUCIBILITY.md` for the evidence boundary.
+Firmware D3/V3 transmite secuencia, timestamp, ADC, conversión mV, diferencia temporal entre canales, misses y CRC-16. El grabador conserva archivos parciales ante interrupción y escribe metadatos JSON. No controla servos.
+
+## Protocolo anterior
+
+`grabar_emg_v2.py` usa texto numérico 921600 baud con 6 movimientos × 8 repeticiones, orden aleatorio y 3 s de descanso/movimiento según fuente. `owo_multimovement_gui.py` implementa un flujo gráfico anterior con clases y tiempos propios. Úsalos solo con firmware/protocolo compatible; no reemplazan OWO D3/V3.
+
+## Calibración Modo 3
+
+- Original: no hay protocolo EMG ni calibración; el sketch alterna los cinco servos entre 0° y 180° y espera 3 s entre órdenes. Es una rutina de movimiento, no un controlador de gesto.
+- Multigesto actualizado: 10 s de espera automática; 7 s basal, tres repeticiones de puño, abrir y medio y tres repeticiones de pulgar. Al terminar, se habilita automáticamente. Medio y pulgar tienen comprobaciones internas; no existe una regla general de rechazo basal/puño/abrir.
+
+No se registró una prueba con electrodos/placa durante esta entrega. Para reproducir un estudio, registra lote de electrodos, colocación, operador, descanso, configuración exacta de firmware, participante/sesión, código, filtros, temperatura y motivos de exclusión bajo el procedimiento ético aplicable.

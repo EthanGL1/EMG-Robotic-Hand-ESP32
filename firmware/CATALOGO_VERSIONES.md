@@ -1,16 +1,17 @@
-# Firmware version catalogue
+# Catálogo de firmware mantenido
 
-Each path identifies a versioned source file with its SHA-256 digest. A successful build does not imply firmware upload or physical validation.
+Los hashes corresponden a las fuentes activas publicadas. Compilar no equivale a programar ni validar el hardware.
 
-| Mode | Version | Repository path | SHA-256 | Status |
+| Modo | Propósito | Sketch | SHA-256 | Compatibilidad y estado |
 |---|---|---|---|---|
-| Mode 1 acquisition | D3/V3 | mode1/emg_grabar_v3/emg_grabar_v3.ino | 36A4D3E2FDB2641807E8A18AC8CF8E91E3C6237D14D9F149614E033738DB641E | Two-channel D3 acquisition; target 1 kHz, 921600 baud; no servos; live rate not measured |
-| Mode 3 hand control | V1 originalisimo | mode3/v1_originalisimo/mano_abrir_cerrar/mano_abrir_cerrar.ino | 086AAC1725D0B798AF07A6D24E1892393DE1949D6BFCF5EA687FC471480E5E05 | Distinct historical copy |
-| Mode 3 hand control | V1 historical | mode3/v1_historico/mano_abrir_cerrar/mano_abrir_cerrar.ino | B7EE737D7B31A9CA10C444B510FB795B53D8F9F796B0F5551543D3A70CE6C871 | Different source hash from originalisimo |
-| Mode 3 hand control | V2 | mode3/v2/mano_abrir_cerrar_v2/mano_abrir_cerrar_v2.ino | EF988508244B2370323F549DFF2EBAAF879B0B75FD1EF499BC8A6D37ED800F01 | Historical collective control |
-| Mode 3 hand control | V3 latency | mode3/v3_latency/mano_abrir_cerrar_v3_latency/mano_abrir_cerrar_v3_latency.ino | 61F7733AE8380FA5FA6E885BDC3232CB38C0889941D968EC01490A25CA9B3DE6 | Historical collective control |
-| Mode 3 hand control | V4 baseline | mode3/v4_baseline/mano_abrir_cerrar_v4_latency/mano_abrir_cerrar_v4_latency.ino | A9246D798DBC0802FDB38AC0E4E1BCC9AED943D5510453E47852D8E55979B240 | Manuscript baseline; not physically tested |
-| Mode 3 hand control | V5 candidate | mode3/v5_candidate/mano_abrir_cerrar_v5_sensibilidad_candidato/mano_abrir_cerrar_v5_sensibilidad_candidato.ino | E1F294840BA087D7661712BBB5C4F75A629AE7B5910AA22994B2B543C7093DC7 | Compile-only candidate; not physical baseline |
+| Modo 1 | Adquisición primaria | `mode1/emg_grabar_v3/emg_grabar_v3.ino` | `36A4D3E2FDB2641807E8A18AC8CF8E91E3C6237D14D9F149614E033738DB641E` | D3/V3, objetivo pareado de 1 kHz y 921600 baud; tasa física no medida |
+| Modo 1 | Diagnóstico AD8232 | `mode1/emg_ad8232_diagnostic/emg_ad8232_diagnostic.ino` | `B762B8BE77AACB7DDE1E9F370AD77C390766E18CFC230929523AD9B08A53A092` | Lectura de OUT/LO de dos canales para monitor serial; sin control de servos |
+| Modo 1 | Captura de protocolo numérico | `mode1/emg_grabar_text_protocol/emg_grabar_text_protocol.ino` | `B87BA80C47D4067415960DE6F584F9705FEB9F6EEA703D00A13D0E63B31B4E2F` | 921600 baud; fuente de texto compatible con herramientas experimentales previas |
+| Modo 3 | Ciclo colectivo original de servos | `mode3/collective_open_close_original/collective_open_close_original.ino` | `D92EA4445C63B0D4D78013A6A84B2F8A4D3D1E81056D7E66A922F4764E32EA48` | Copia exacta de la fuente local seleccionada; alterna cinco servos con pausas de 3 s; no lee EMG/LO |
+| Modo 3 | Controlador vigente multigesto con LEDs | `mode3/multigesture_led_controller/multigesture_led_controller.ino` | `ACD37EB52CA19046AD59D1FA261AE743233DFD5E291A5C6068C1469A0E3F8F93` | Derivado del único sketch del ZIP. Hash fuente original `D28C9C476F9070BD906665FD7EC45EDB6613674B817F6B1BDAE92EE1D356D34F`; ZIP `F065696DB87345C3984D6A6153731B6C4AFDE2C45174D493203CBDE133C61925`. Correcciones acotadas de interlock, indicadores y selección interna del modo; sin validación física. |
 
-For Mode 3 V4 results and timing limits, see ../docs/ENGINEERING_PILLARS.md. Do not treat the Mode 1 D3/V3 acquisition sketch as a hand-control firmware.
+## Recuperación del historial
 
+Las versiones Modo 3 V1 histórica, V2, V3-latencia, V4 y V5 candidato, las dos pruebas servo-only y las copias fuente se retiraron del árbol activo según la reconciliación. Son recuperables en la historia de Git anterior a esta consolidación; no se distribuyen como una segunda carpeta de versiones. Los resultados científicos asociados a V4 siguen atribuidos a su firmware/commit original y no al controlador actualizado; consulta `../docs/HISTORICAL_VERSION_TRACEABILITY.md`.
+
+Las utilidades Modo 1 conservadas usan protocolos distintos. `emg_grabar_v3`/OWO 3.2.0 usan D3/V3 a 921600 baud; el monitor de salida analógica y `emg_grabar_text_protocol` son herramientas auxiliares, no sustitutos del grabador D3/V3.

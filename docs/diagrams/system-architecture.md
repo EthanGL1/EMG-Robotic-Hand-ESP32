@@ -1,19 +1,22 @@
 # Arquitectura del sistema
 
-Modo 1 captura señales y las guarda en el ordenador. Modo 3 implementa un controlador colectivo separado. La salida de Modo 1 no gobierna servos en tiempo de ejecución.
+Modo 1 adquiere dos canales sEMG y guarda la sesión en el ordenador. Modo 3 es un controlador autónomo separado, con dos implementaciones colectivas mantenidas. La salida de Modo 1 no gobierna servos en tiempo real.
 
-```mermaid
+~~~mermaid
 flowchart LR
-  A1[AD8232 flexores] -->|OUT GPIO34| E1[ESP32 Modo 1 D3/V3]
-  A2[AD8232 extensores] -->|OUT GPIO35| E1
-  E1 -->|USB/UART 921600 baud, tramas D3/V3| P1[OWO Python]
-  P1 --> C1[CSV/JSON de sesión]
+  flexor[AD8232 flexores] -->|OUT GPIO34| acquisition[ESP32 Modo 1 D3/V3]
+  extensor[AD8232 extensores] -->|OUT GPIO35| acquisition
+  acquisition -->|USB UART 921600 baud| owo[OWO Python 3.2.0]
+  owo --> raw[data raw CSV]
+  raw --> offline[Análisis offline]
+  offline --> processed[Resultados procesados]
 
-  B1[AD8232 canal 1] -->|OUT GPIO34, LO GPIO32/33| E3[ESP32 Modo 3 V4]
-  B2[AD8232 canal 2] -->|OUT GPIO35, LO GPIO25/27| E3
-  E3 -->|GPIO23, 22, 21, 19, 18| S[5 servos, movimiento colectivo]
-  X[Fuente externa de servos] --> S
-  E3 -. USB/UART 115200 baud .-> D[Diagnóstico serie]
-```
+  channel_a[Canal EMG A] -->|OUT GPIO34| hand[ESP32 controlador EMG Modo 3]
+  channel_b[Canal EMG B] -->|OUT GPIO35| hand
+  hand -->|GPIO23 22 21 19 18| servo[Cinco servos colectivos]
+  hand -->|GPIO32 33 26 27 14| indicators[LEDs del firmware actualizado]
+  cycle[Sketch original temporizado, sin EMG] -->|GPIO23 22 21 19 18| servo
+  supply[Alimentación separada] --> servo
+~~~
 
-Los pines se transcriben del sketch V4. Las señales LO, la continuidad, el suministro de servos y el aislamiento requieren verificación en el hardware específico. La alimentación de servos no debe tomarse de la salida 3V3 del ESP32. GPIO0 no desconecta la fuente de los actuadores.
+La tabla de pines de cada sketch aparece en docs/PINOUT.md. El controlador EMG actualizado lee GPIO34/35 y usa GPIO32/33/26/27/14 como LEDs. El sketch original no lee sensores y alterna los servos entre 0° y 180°; verifica los topes mecánicos antes de cualquier uso. No alimentes los servos desde el riel lógico ESP32; GPIO0 y Servo.detach() no cortan la alimentación de los actuadores.

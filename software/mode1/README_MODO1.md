@@ -1,36 +1,39 @@
-# Mode 1 — OWO 3.2.0 and D3/V3 acquisition
+# Modo 1 — adquisición D3/V3 con OWO 3.2.0
 
-This mode acquires two AD8232 output channels through an ESP32 and records D3 frames. It does not classify gestures or control servos. OWO 3.2.0 is the Python application label; D3/V3 is the separate firmware version.
+Modo 1 adquiere dos canales AD8232 mediante ESP32 y registra tramas D3/V3 en CSV. No clasifica gestos ni gobierna servos. OWO 3.2.0 identifica la aplicación de Python; D3/V3 identifica el protocolo y firmware.
 
-## Portable serial setup
+## Puerto serial
 
-The serial port is not fixed to COM4 or another machine-specific name. With no explicit port, the application selects one recognized adapter, asks the user to choose if multiple are present, and exits with a clear status if none is present. Listing ports, help, and version do not open a serial session. Use one serial client at a time.
+El puerto no está fijado a COM4 ni a un dispositivo específico. El programa enumera adaptadores disponibles y permite elegir cuando hay varios. Las opciones de versión, ayuda y listado de puertos no abren una sesión serial. Usa un solo cliente serial a la vez.
 
-## Signals and protocol
+## Señales y protocolo
 
-- Flexor output: GPIO34; extensor output: GPIO35.
-- ADC configuration: 12-bit; sampling target: paired 1 kHz frames; serial target: 921600 baud. These are configured targets, not measured acquisition performance.
-- D3 fields include sequence, device timestamp, raw ADC, voltage conversion, channel skew, missed-sample count, and CRC-16.
-- The application labels the protocol task with rest and seven active labels, eight repetitions by default, and a planned duration of 404 seconds. These are protocol settings, not a completed participant session.
-- OWO filtering is causal: second-order Butterworth bandpass 20–450 Hz, 60 Hz notch, and trailing RMS over 150 samples.
-- CSV fields keep ADC raw and processed channels separate, including emg1_raw, emg2_raw, emg1_filtered_mV, and per-channel RMS fields. Processing is causal and does not use filtfilt.
-- The model_prediction field remains empty; this recorder does not classify or drive the hand.
+- Salida flexores: GPIO34; extensores: GPIO35.
+- ADC de 12 bits; objetivo configurado de captura pareada de 1 kHz y serial a 921600 baud. La tasa real no se midió en este cierre.
+- Las tramas contienen secuencia, timestamp del dispositivo, ADC raw, conversión a mV, skew entre canales, muestras perdidas y CRC-16.
+- El protocolo de tarea etiqueta reposo y siete movimientos activos, con ocho repeticiones por defecto y 404 segundos planificados. Son parámetros del protocolo, no una sesión de participante completada.
+- El filtrado causal en OWO aplica Butterworth pasa-banda de segundo orden 20–450 Hz, notch de 60 Hz y RMS móvil hacia atrás sobre 150 muestras.
+- Las columnas raw y procesadas se separan: emg1_raw, emg2_raw, emg1_filtered_mV y las columnas RMS por canal. El procesamiento es causal y no usa filtfilt; model_prediction queda vacío y no se genera una orden de servos.
+- Las salidas nuevas del grabador usan data/raw_csv/. Los análisis derivados deben guardarse en data/processed_results/.
 
-## Install and run
+## Instalación y ejecución
 
-From the repository root, install the direct requirements in this folder and run the wrapper:
+Desde la raíz del repositorio:
 
-    python -m pip install -r "software/mode1/requirements-mode1.txt"
-    python "software/mode1/doctor.py"
-    python "software/mode1/OWO.py" --version
-    python "software/mode1/OWO.py" --help
-    python "software/mode1/OWO.py" --list-ports
+~~~powershell
+py -3.15 -m venv .venv-mode1
+.\.venv-mode1\Scripts\Activate.ps1
+python -m pip install -r software\requirements\mode1.txt
+python software\mode1\doctor.py
+python software\mode1\OWO.py --version
+python software\mode1\OWO.py --help
+python software\mode1\OWO.py --list-ports
+~~~
 
-Choose a port reported by the local system; do not substitute a fixed COM number from another computer. The current release was tested only in the recorded Windows/Python 3.15.2 environment. Other operating systems were not tested.
+Carga firmware/mode1/emg_grabar_v3/emg_grabar_v3.ino en el ESP32 correspondiente. Selecciona el puerto que enumere el equipo y cierra Arduino Serial Monitor antes de iniciar OWO. La instalación registrada corresponde a Windows x64 y Python 3.15.2; otros sistemas operativos no se validaron aquí.
 
-## Tests and limits
+## Pruebas y límites
 
-The test suite uses synthetic serial frames and offline fixtures. Run it with the command in `docs/REPRODUCIBILITY.md`. These tests do not validate electrodes, sensor wiring, actual sample rate, analog calibration, electrical isolation, physical actuation, or latency. See `docs/PINOUT.md` for the configured pin list; physical wiring is not verified and must be checked on the exact hardware.
+Las pruebas usan tramas seriales sintéticas y fixtures offline. Ejecútalas con los comandos de docs/REPRODUCIBILITY.md. No se validaron electrodos, cableado, tasa física, calibración analógica, aislamiento eléctrico, actuación, latencia física ni seguridad de uso humano.
 
-The local Windows bundle also contains a separate legacy `OWO.py` line-protocol recorder. It is not OWO 3.2.0 and does not parse D3/V3 CRC-framed data. This release recorder also accepts an explicitly marked legacy three-column stream. Keep the package entry point and its versioned tests unless a candidate is ported and passes the protocol, regression, and review gates in docs/SOFTWARE_MODES.md.
-
+Los sketches emg_ad8232_diagnostic y emg_grabar_text_protocol son utilidades independientes. Sus protocolos no son D3/V3 y no sustituyen el grabador principal. El grabador serial histórico de tres columnas tampoco valida CRC ni calidad de una sesión D3/V3.

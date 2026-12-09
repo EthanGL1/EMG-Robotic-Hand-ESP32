@@ -1,15 +1,21 @@
-# Project package contents
+# Alcance del paquete
 
-The repository is organized into firmware, electronics, mechanical assets, software, raw data, processed-result storage and engineering documentation.
+El árbol activo contiene los desarrollos mantenidos del prototipo y documentación necesaria para instalarlos, ejecutarlos y evaluar sus límites.
 
-- `firmware/`: seven versioned sketches plus five preserved Windows variants.
-- `hardware/kicad/`: editable schematic and project sources.
-- `hardware/bom/`: electronics and materials inventory.
-- `cad/stl/`: selected STL meshes, mesh inventory, attribution and general print guidance.
-- `software/`: Mode 1 D3/V3 recorder, legacy Windows scripts, and separate dependency lists.
-- `data/raw_csv/`: five original signal recordings.
-- `data/processed_results/`: location and provenance requirements for derived results.
-- `reference_originals/`: unchanged copies of the source Windows scripts, notes and sketches.
-- `docs/`: system architecture, version mapping, setup, safety, data schema and reproducibility.
+- firmware/mode1/: firmware D3/V3 principal y sketches auxiliares de diagnóstico y protocolo.
+- firmware/mode3/: exactamente dos controladores de mano, uno original colectivo y uno actualizado multigesto con LEDs.
+- software/mode1/: OWO 3.2.0, grabador D3/V3, herramienta de diagnóstico y pruebas automatizadas.
+- software/acquisition/: adquisición serial auxiliar.
+- software/experimental_protocols/: protocolos de experimentación y visualización.
+- software/signal_processing/: revisión de calidad de señal.
+- software/machine_learning/: herramienta histórica de entrenamiento offline, sin modelo publicado ni enlace a firmware.
+- software/requirements/: dependencias separadas por función.
+- hardware/kicad/: fuentes editables disponibles; no hay esquemáticos completos de D3/V3 o de LEDs.
+- hardware/bom/: BOM de electrónica y materiales con estados de verificación.
+- cad/stl/: 23 mallas seleccionadas y documentación mecánica.
+- data/raw_csv/: cinco archivos de origen intactos.
+- data/processed_results/: destino documentado para salidas derivadas.
+- docs/: instalación, arquitectura, seguridad, evidencia y checkpoints.
+- tools/tests/: regresiones de rutas, manifiestos y firmware.
 
-The package does not contain a manufacturing-ready PCB, parametric CAD source, STEP assembly, machine-specific slicer profile, G-code, validated human-use controller or trained gesture-classification model.
+Las versiones de Modo 3 retiradas se recuperan del historial Git; no se duplican dentro del árbol activo. No se incluyen CAD paramétrico, STEP, G-code, perfiles de impresión específicos, modelo entrenado vigente ni validación física del conjunto. contexto/ permanece en su ubicación local y fuera de esta publicación.
