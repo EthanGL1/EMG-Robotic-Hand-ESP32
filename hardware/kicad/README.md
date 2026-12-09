@@ -23,3 +23,9 @@ El usuario reporta que los LED están conectados entre GPIO y GND común, sin re
 ERC todavía señala pines sin conexión, alimentación sin fuente/driver completamente identificados, discrepancias de símbolos de conectores y extremos abiertos asociados a señales LO/SND no usadas. No se añadieron supresiones ni banderas para ocultar las violaciones. ERC no verifica continuidad física, corrientes, aislamiento, seguridad ni movimiento.
 
 La fuente para los servos está representada como 5 V; su modelo, protección y corriente no están definidos. No hay hojas dedicadas para D3/V3 o el ciclo original de servos, y no se incluye PCB enrutada. El controlador no se ha probado en placa. Consulta PINOUT.md y hardware/bom/README.md antes de cualquier montaje.
+
+## Registro de ERC — 2026-12-09
+
+La hoja actual se verificó con KiCad CLI 10.0.7 usando severidad completa. El resultado contiene 44 infracciones: 33 errores (27 `pin_not_connected`, 3 `pin_not_driven`, 3 `power_pin_not_driven`) y 11 advertencias (7 `lib_symbol_mismatch`, 4 `unconnected_wire_endpoint`). El informe enumera cuatro categorías ignoradas: `single_global_label`, `four_way_junction`, `simulation_model_issue` y `footprint_filter`. Por tanto, el ERC no está limpio. Parte de los pines abiertos corresponden a LO+/LO− y SND en ambos conectores de sensor; los avisos de símbolo y extremos abiertos también requieren revisión antes de fabricar.
+
+No existe un `.kicad_pcb` en el repositorio. La hoja fuente local acompaña un archivo PCB vacío de 79 bytes, sin geometría ni pistas; no se generó un resultado DRC válido. El PDF publicado coincide por bytes con el PDF que acompañó la fuente, pero esa igualdad no valida que se haya renderizado desde la hoja en la misma versión. El informe JSON reproducible se conserva en la auditoría privada del corte 2026-12-09; no se publica como artefacto de ejecución.
