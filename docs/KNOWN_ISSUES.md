@@ -19,4 +19,4 @@
 
 ## Datos
 
-Los archivos sEMG humanos originales no se distribuyen mientras no se documente permiso de redistribución. Usa datos autorizados y mantén fuera del paquete público los registros y derivados identificables.
+Los cinco CSV sEMG originales están publicados con autorización de distribución declarada por el propietario, quien afirma contar con permisos de las personas participantes. La revisión no encontró identificadores directos en encabezados o campos categóricos; las señales siguen siendo datos fisiológicos de origen humano. Esta autorización no implica aprobación de un comité de ética. No publiques otros registros o derivados identificables sin autorización.
