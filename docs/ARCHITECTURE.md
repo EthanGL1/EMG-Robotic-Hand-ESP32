@@ -1,32 +1,56 @@
-# Arquitectura del sistema
+# Arquitectura del sistema y modos de software
 
-El proyecto integra tres modos que comparten el contexto de una mano robótica experimental, pero no un flujo de control en tiempo real.
+El proyecto integra adquisición sEMG, análisis offline y control autónomo de una mano experimental. El Modo 1 no transmite señales al controlador de mano en tiempo real; el Modo 3 no carga el modelo PyTorch.
 
-| Modo | Entrada | Procesamiento | Salida | Punto de entrada |
-|---|---|---|---|---|
-| 1 — adquisición | Dos salidas analógicas AD8232 | Firmware D3/V3 y aplicación OWO 3.2.0; herramientas de texto separadas para protocolos anteriores | CSV/JSON y visualización | `firmware/mode1/` y `software/mode1/` |
-| 2 — análisis offline | CSV de `data/raw_csv/` | Filtros, características y entrenamiento exploratorio PyTorch | Tablas/figuras de `data/processed_results/` | `software/signal_processing/`, `software/machine_learning/` |
-| 3 — control de mano | El firmware actualizado lee dos canales EMG; el sketch original no lee sensores | Umbrales y patrones calibrados en el firmware actualizado; ciclo temporizado en el original | Apertura/cierre colectivos y patrones de medio/pulgar en el firmware actualizado; LEDs de estado | `firmware/mode3/` |
+## Modos y protocolos
 
-El Modo 1 no transmite datos al controlador de mano. El Modo 3 funciona de forma autónoma en la placa y no carga el clasificador PyTorch. Sus cinco indicadores tienen ánodos a GPIO y cátodos a GND común; las salidas están activas en HIGH según el cableado reportado. No hay evidencia de una red neuronal entrenada conectada al hardware.
+| Modo | Entrada y procesamiento | Salida | Fuentes mantenidas |
+|---|---|---|---|
+| 1 — adquisición D3/V3 | Dos salidas analógicas AD8232; firmware D3/V3 y OWO 3.2.0. GPIO34/35 y 921600 baud son configuración de código. El objetivo de 1 kHz no es una tasa física medida. OWO enumera puertos y deja seleccionar el COM en tiempo de ejecución. | Visualización y archivos CSV/JSON en `data/raw_csv/`; sin control de servos. | `firmware/mode1/emg_grabar_v3/`, `software/mode1/OWO.py` |
+| 1 — protocolos auxiliares anteriores | El firmware de texto numérico y `grabar_emg_v2.py` usan 921600 baud; el diagnóstico AD8232 lee OUT/LO a 115200 baud. No mezclar framing, baud ni firmware con D3/V3. | Captura o diagnóstico serial, separados de OWO D3/V3. | `firmware/mode1/emg_grabar_text_protocol/`, `software/acquisition/grabar_emg_v2.py`, `firmware/mode1/emg_ad8232_diagnostic/` |
+| 2 — análisis offline | `modelo_emg_torch.py` lee CSV históricos con `etiqueta`/`repeticion` y `mV`, o `flexores_mV`/`extensores_mV`; rechaza directamente el esquema D3/V3. Extrae rasgos por repetición y usa validación cruzada estratificada aleatoria. El preflight exige al menos cuatro repeticiones válidas por clase para cuatro pliegues y que cada ID de repetición corresponda a una sola etiqueta. | Tablas, figuras y modelo experimental local en `data/processed_results/`; no se publica modelo entrenado ni se conecta a firmware. | `software/signal_processing/`, `software/machine_learning/modelo_emg_torch.py` |
+| 3 — ciclo original | No lee EMG, LO ni botón; rutina temporizada de cinco servos, entre 0° y 180° con pausas de 3 s. | Movimiento colectivo de ensayo, sin calibración ni gestos independientes. | `firmware/mode3/collective_open_close_original/` |
+| 3 — controlador multigesto | Lee dos canales EMG en GPIO34/35, sin usar LO. Clasifica con umbrales y patrones calibrados, no con red neuronal. | Apertura/cierre colectivos y patrones calibrados para medio/pulgar; cinco indicadores de estado. | `firmware/mode3/multigesture_led_controller/` |
 
-## Controladores Modo 3 activos
+Las utilidades de texto experimentales `software/experimental_protocols/grabar_abrir_cerrar.py` y `owo_multimovement_gui.py` son auxiliares antiguas. `software/signal_processing/revisar_calidad.py` acompaña flujos de protocolo anteriores; no reemplaza OWO 3.2.0/D3/V3.
 
-- `collective_open_close_original`: copia exacta del sketch original local. Hace un ciclo temporizado de cinco servos entre 0° y 180°; no lee EMG, LO ni botón, y no contiene calibración.
-- `multigesture_led_controller`: único controlador Modo 3 basado en EMG. Clasifica dos canales, controla gestos colectivos y patrones calibrados de dedo medio/pulgar, y actualiza cinco indicadores GPIO. No lee LO.
+El análisis offline usa una fila de características por repetición. Las repeticiones de una persona o sesión pueden caer en particiones distintas; las métricas no prueban generalización entre sujetos o sesiones. El filtrado bidireccional se aplica dentro de cada segmento movimiento/reposo de una repetición.
 
-El controlador multigesto comparte GPIO32/33 con los pines LO usados por la utilidad de diagnóstico Modo 1; son programas y cableados independientes. El sketch original de ciclo solo usa los pines de servo. Consulta `PINOUT.md` antes de cualquier conexión.
+## Diagrama del sistema
 
-## Estructura del proyecto
+~~~mermaid
+flowchart LR
+  flexor[AD8232 flexores] -->|OUT GPIO34| acquisition[ESP32 Modo 1 D3/V3]
+  extensor[AD8232 extensores] -->|OUT GPIO35| acquisition
+  acquisition -->|USB UART 921600 baud| owo[OWO Python 3.2.0]
+  owo --> raw[data raw CSV]
+  raw --> offline[Análisis offline]
+  offline --> processed[Resultados procesados]
 
-- `firmware/`: sketches mantenidos, catálogo y compilación.
-- `software/`: grabación, protocolos, procesamiento, modelos exploratorios y dependencias.
-- `data/raw_csv/`: cinco CSV originales del paquete.
-- `data/processed_results/`: destino de tablas, modelos y figuras derivados.
-- `hardware/kicad/`: hojas históricas y fuente reciente reconciliada para el Modo 3 multigesto; su estado y límites están en `hardware/kicad/README.md`.
-- `hardware/bom/`: inventario de componentes, cantidades conocidas y datos pendientes.
-- `cad/stl/`: selección incompleta de 23 mallas y guías generales de impresión.
-- `docs/`: procedimientos, evidencia y límites del estado publicado.
-- `tools/`: compilación de manifiestos y pruebas de contratos de fuente.
+  channel_a[Canal EMG A] -->|OUT GPIO34| hand[ESP32 controlador EMG Modo 3]
+  channel_b[Canal EMG B] -->|OUT GPIO35| hand
+  hand -->|GPIO23 22 21 19 18| servo[Cinco servos]
+  hand -->|GPIO32 33 26 27 14| indicators[Indicadores de estado]
+  cycle[Sketch original temporizado, sin EMG] -->|GPIO23 22 21 19 18| servo
+  supply[Alimentación separada] --> servo
+~~~
 
-No se incluyen registros privados de `contexto/` ni el manuscrito interno. El árbol sí contiene una hoja KiCad editable para el controlador Modo 3 multigesto, junto con dos hojas históricas. No contiene hojas dedicadas a la adquisición D3/V3 ni al ciclo original de cinco servos; sus pinouts se documentan a partir del firmware y esperan esquemáticos funcionales propios.
+## Control Modo 3 y límites
+
+Los dos sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. GPIO0/BOOT y `Servo.detach()` no desconectan la alimentación de los actuadores ni son un paro de emergencia. Usa fuente de servos separada y revisa topes y movimiento sin carga antes de cualquier ensayo.
+
+GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa herramienta y el Modo 3 corresponden a programas y conexiones independientes. Consulta [PINOUT.md](PINOUT.md) antes de cablear.
+
+## Organización
+
+- `firmware/`: sketches activos, catálogo y compilación.
+- `software/`: adquisición, protocolos, análisis y dependencias separadas.
+- `data/raw_csv/`: cinco CSV originales; las capturas nuevas permanecen ignoradas por Git.
+- `data/processed_results/`: destino local de datos derivados.
+- `hardware/kicad/`: un proyecto editable actual del Modo 3; las hojas históricas se recuperan del historial Git.
+- `hardware/bom/`: componentes, materiales, cantidades conocidas y datos pendientes.
+- `cad/stl/`: selección incompleta de 23 mallas y guías FDM generales.
+- `docs/`: arquitectura, procedimientos, evidencia y límites.
+- `tools/`: manifiestos y pruebas estáticas.
+
+La carpeta privada `contexto/` y el manuscrito interno no forman parte del paquete público. No hay esquemáticos dedicados al grabador D3/V3 ni al ciclo original de servos; sus pinouts se describen desde el firmware.

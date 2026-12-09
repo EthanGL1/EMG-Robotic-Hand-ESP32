@@ -13,29 +13,12 @@ No es un dispositivo médico, una prótesis validada ni una certificación de se
 | Modo 3 — ciclo original de servos | Abre y cierra cinco servos en secuencia temporizada, sin entrada EMG | Copia exacta de la fuente local, verificada por SHA-256; compilación sin prueba física |
 | Modo 3 — controlador EMG actualizado | Control multigesto con LEDs, derivado del sketch incluido en Mano_EMG_Original_LEDS.zip | PWM se conecta después de 20 decisiones consecutivas de reposo; calibración manual y LEDs revisados con regresiones; sin carga ni ensayo físico |
 | Datos | Cinco CSV de origen en data/raw_csv/ | Archivos preservados sin cambios; no se añadieron capturas nuevas |
-| Hardware | Dos hojas KiCad históricas y un proyecto reciente del Modo 3 con fuente editable y PDF | La hoja recibida se conserva sin modificar y coincide con el pinout del firmware; ERC y revisión eléctrica/física siguen pendientes |
+| Hardware | Un proyecto KiCad editable y PDF del controlador Modo 3 multigesto | Las hojas antiguas se conservan en el historial Git; ERC y revisión eléctrica/física siguen pendientes |
 | Mecánica | 23 mallas STL seleccionadas | Conjunto incompleto; sin impresión ni validación de ensamble |
 
 ## Arquitectura
 
-~~~mermaid
-flowchart LR
-  flexor[AD8232 flexores] -->|GPIO34| mode1[ESP32 D3/V3]
-  extensor[AD8232 extensores] -->|GPIO35| mode1
-  mode1 -->|USB UART 921600 baud| owo[OWO Python 3.2.0]
-  owo --> raw[data/raw_csv]
-  raw --> analysis[Procesamiento offline]
-  analysis --> results[data/processed_results]
-
-  emg_a[Canal EMG A] -->|GPIO34| hand[ESP32 controlador EMG Modo 3]
-  emg_b[Canal EMG B] -->|GPIO35| hand
-  hand -->|PWM GPIO23 22 21 19 18| servos[Cinco servos: gestos colectivos y patrones medio pulgar]
-  hand -->|LED GPIO32 33 26 27 14| leds[Indicadores de estado]
-  cycle[Sketch original de ciclo] -->|PWM GPIO23 22 21 19 18| servos
-  supply[Fuente de servos separada] --> servos
-~~~
-
-La adquisición Modo 1 no controla la mano en tiempo real. Los dos controladores Modo 3 son firmware independientes y no se cargan simultáneamente. Consulta [arquitectura](docs/ARCHITECTURE.md), [pinout](docs/PINOUT.md) y [modos de software](docs/SOFTWARE_MODES.md).
+La adquisición Modo 1 no controla la mano en tiempo real. Los dos controladores Modo 3 son firmware independientes y no se cargan simultáneamente. Consulta la [arquitectura y diagrama del sistema](docs/ARCHITECTURE.md) y el [pinout](docs/PINOUT.md).
 
 ## Estructura
 
@@ -53,14 +36,14 @@ software/
   machine_learning/              Entrenamiento y evaluación offline
   requirements/                  Dependencias separadas por entorno
 hardware/
-  kicad/                         Dos hojas históricas; esquemático y PDF actual multigesto
+  kicad/                         Esquemático y PDF actuales del controlador multigesto
   bom/                           Electrónica, materiales y datos desconocidos
 cad/stl/                          Inventario mecánico seleccionado
 data/
   raw_csv/                        Cinco CSV originales
   processed_results/              Destino de resultados derivados
 docs/
-  diagrams/                       Arquitectura Mermaid
+  ARCHITECTURE.md                 Modos de software y diagrama Mermaid canónico
 tools/
   tests/                           Pruebas de rutas, manifiestos y firmware
 ~~~
@@ -127,7 +110,7 @@ Revisa [reproducibilidad](docs/REPRODUCIBILITY.md), [estado científico](docs/SC
 
 ## Electrónica y mecánica
 
-hardware/kicad/ incluye dos hojas históricas y el proyecto editable más reciente del controlador Modo 3 multigesto, acompañado por su PDF de referencia. La hoja actual representa ánodos LED en GPIO32/33/26/27/14 y cátodos a GND común, activos en HIGH; colores reportados: verde reposo, azul puño, rojo abrir, blanco medio, amarillo pulgar. No se reportan resistencias externas de 330 ohmios y no se verificó limitación interna de corriente; no energices LED desnudos. La hoja sigue sin validación ERC/eléctrica completa y la fuente de servos está sin especificar. No hay hojas dedicadas al protocolo D3/V3 ni al ciclo original de servos.
+hardware/kicad/ contiene el proyecto editable vigente del controlador Modo 3 multigesto y su PDF de referencia. Las hojas antiguas pueden recuperarse del historial Git, según `hardware/kicad/README.md`. La hoja actual representa ánodos LED en GPIO32/33/26/27/14 y cátodos a GND común, activos en HIGH; colores reportados: verde reposo, azul puño, rojo abrir, blanco medio, amarillo pulgar. No se reportan resistencias externas de 330 ohmios y no se verificó limitación interna de corriente; no energices LED desnudos. La hoja sigue sin validación ERC/eléctrica completa y la fuente de servos está sin especificar. No hay hojas dedicadas al protocolo D3/V3 ni al ciclo original de servos.
 
 cad/stl/ contiene 23 mallas seleccionadas, no un kit completo validado. No se suministran CAD paramétrico, STEP, escala confirmada, perfil de laminado específico ni G-code. Selecciona los ajustes a partir de la impresora y el filamento reales, revisa cada pieza en el laminador y comprueba ajuste y tendones en un banco sin energía antes de montar.
 

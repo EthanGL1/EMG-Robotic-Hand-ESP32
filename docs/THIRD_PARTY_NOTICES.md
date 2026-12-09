@@ -15,3 +15,7 @@ En fiifidawson/S.A.R.R.A, commit e7af02821fb1813cdce1e0e7c977571ef15ef1dc, los G
 ## Dependencias
 
 Arduino ESP32, ESP32Servo y los paquetes Python son dependencias externas. Sus licencias continúan aplicando; consulta los manifiestos de software/requirements/. Las referencias técnicas y científicas están listadas en docs/REFERENCES.md. No se redistribuyen PDFs de terceros.
+
+## Código, esquemas, datos y documentación del proyecto
+
+La visibilidad pública de este repositorio no concede por sí sola una licencia general de reutilización para el firmware, Python, esquemáticos, mediciones sEMG o documentación. No se añadió una licencia general del proyecto. Los derechos sobre los materiales de terceros y las dependencias mantienen sus propios términos; consulta esta página, `cad/stl/README.md` y los archivos `software/requirements/`.

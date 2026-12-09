@@ -4,7 +4,7 @@ Esta guía documenta una secuencia adaptable a impresoras FDM. No proporciona un
 
 El conjunto seleccionado incluye 23 archivos STL binarios, 48 cuerpos geométricos y cinco categorías de inventario. Es incompleto y no constituye una mano validada. Consulta cad/stl/MANIFEST.csv y los inventarios de cad/stl/STL_derecha/Documentacion/. STL no declara unidades: confirma dimensiones en el laminador respecto de una referencia conocida antes de imprimir.
 
-Las estimaciones de material se basan en supuestos y no son consumo medido ni salida del laminador. No se adoptan como configuración activa los valores de preparación local que no tienen impresora, laminador ni filamento verificables.
+Las estimaciones de material se basan en supuestos y no son consumo medido ni salida del laminador. `cad/stl/README.md` conserva como referencia histórica una propuesta numérica anterior; no es configuración activa ni se ha validado con una impresora, laminador o bobina identificados. No uses esos valores como perfil por defecto.
 
 ## Configura la máquina real
 
@@ -27,6 +27,10 @@ No existe un juego numérico que sirva para todas las impresoras. Calibra según
 5. Revisa capas, paredes delgadas, soportes, retención y límites del volumen de construcción. Usa el consumo estimado por el laminador para las placas y parámetros seleccionados.
 6. Guarda el proyecto de laminado y los perfiles de máquina/material. Para reproducibilidad, registra el SHA-256 del G-code.
 7. Verifica guiado de tendones, retención de poleas y holguras en un banco sin alimentación. Los STL no prueban compatibilidad de servo, transmisión de par, resistencia ni seguridad mecánica.
+
+## Registro para repetir una impresión
+
+Guarda impresora y firmware, laminador y versión, perfiles de máquina/material, boquilla y superficie, material/marca/lote y diámetro medido del filamento, escala, orientación y cada parámetro de impresión utilizado (temperaturas, velocidad, altura de capa, ancho, perímetros, relleno, soportes y adhesión). Conserva el proyecto del laminador, la masa calculada por ese laminador, el SHA-256 del G-code y el resultado de impresión. Distingue esos valores medidos/configurados de las estimaciones del inventario.
 
 ## Ensamblaje y límites
 

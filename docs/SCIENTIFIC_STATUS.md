@@ -11,7 +11,13 @@ El proyecto es un prototipo de ingeniería para adquirir sEMG y controlar una ma
 
 ## Resultados históricos
 
-Los resultados del borrador de artículo asociados al controlador V4 siguen atribuibles al código V4 y commit histórico señalados en `HISTORICAL_VERSION_TRACEABILITY.md`. La consolidación, los cambios de LED/interlock y las pruebas de software no revalidan ni reproducen esos resultados. El borrador interno no se incluye en el repositorio público.
+Los resultados del borrador local de artículo asociados al controlador V4 siguen atribuibles únicamente al código V4 que los produjo:
+
+- Commit histórico: `2936ed0d1b4000f90744262fc04abe9a587568ee`.
+- Ruta en ese commit: `firmware/mode3/v4_baseline/mano_abrir_cerrar_v4_latency/mano_abrir_cerrar_v4_latency.ino`.
+- SHA-256 del sketch: `7DDE591F814926AF29CE57D8F5196C8C031A27801D86DD025995982FABC8EBF7`.
+
+El borrador no forma parte del repositorio público y sus resultados no se recalcularon aquí. La consolidación, las regresiones de software y los cambios de LED/interlock no los reproducen ni los validan. Ninguno de los sketches Modo 3 activos hereda esas métricas. Para inspeccionar el archivo histórico, usa `git show <commit>:<ruta>` o un worktree separado según `REPRODUCIBILITY.md`; no restaures V4 como variante activa sin un objetivo y revisión independientes.
 
 ## Límites de inferencia
 
