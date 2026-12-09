@@ -28,6 +28,6 @@ At the `fiifidawson/S.A.R.R.A` public repository revision `e7af02821fb1813cdce1e
 
 ## Print preparation
 
-Read cad/stl/PRINTING_GUIDE.md before slicing. It separates the selected local reference profile from upstream Hand i2 settings and machine-specific parameters. Print and check a small calibration piece and one pulley before committing material to the full set. Test fit and retention without power, force, or a person wearing electrodes.
+Read cad/stl/PRINTING_GUIDE.md before slicing. This release provides a general workflow, not a printer profile: the printer, slicer, nozzle, filament, verified scale, and G-code were not supplied. Select settings for the actual machine and spool, then record the selected profile. A prior local preparation note is preserved at reference_originals/stl_preparation_2026-12-08/ as unverified historical material; it is not an active print profile. Confirm test fit and retention without power or a person wearing electrodes.
 
 The files and their geometric estimates do not establish printability, strength, tendon routing, joint clearances, or assembly. Do not use the printed mechanism with a person until the electrical and mechanical safety path has been independently reviewed.

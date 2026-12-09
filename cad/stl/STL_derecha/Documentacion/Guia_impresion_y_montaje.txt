@@ -1,43 +1,43 @@
-# Guía de impresión y montaje — i2Hand derecha / SG90
+# Guía general de preparación para impresión FDM
 
-Perfil vigente: PLA, 20 % de relleno en todas las piezas. Material: PLA. Unidades: milímetros. Escala XYZ: 100 %. Boquilla de referencia: 0,4 mm; ancho de línea estimado 0,42 mm. Filamento nominal 1,75 mm. Valores iniciales de impresión, no una certificación mecánica.
+## Alcance y archivos disponibles
 
-## Perfil de impresión recomendado
+Esta guía ofrece un procedimiento adaptable a distintas impresoras FDM. No es un perfil universal de laminado. Para esta versión no se especificaron el modelo de impresora, laminador, boquilla, marca y bobina de filamento, diámetro medido, volumen útil ni superficie de impresión. No se incluyen un perfil verificado de impresora, un material confirmado, una escala validada ni G-code.
 
-| Grupo | Capa (mm) | Perímetros | Relleno | Superior/inferior |
-|---|---:|---:|---:|---|
-| Mano, dedos y cubiertas | 0,20 | 4 | 20 % giroide | >=0,8 mm |
-| Adaptador 1109MG | 0,20 | 5 | 20 % giroide | >=0,8 mm |
-| 5 poleas SG90 y piezas de transmisión i2 | 0,16 | 5 | 20 % giroide | >=0,8 mm |
-| Carcasa antebrazo V4 | 0,20 | 4 | 20 % giroide | >=0,8 mm |
-| RotaWrist1/2/3 reforzada | 0,16 | 5 | 20 % giroide | >=0,8 mm |
+El conjunto contiene 23 archivos STL binarios y 48 cuerpos geométricos distribuidos en cuatro carpetas principales y cinco categorías del inventario. Es un conjunto incompleto, no un kit de mano validado mecánicamente. Revisa el manifiesto y el inventario español antes de elegir las piezas. Los STL no declaran unidades; confirma las dimensiones que muestra el laminador con una referencia conocida.
 
-El 20 % es el perfil solicitado para todas las piezas, no una certificación de resistencia. En poleas, engranajes, pernos y orejetas, comprobar ajuste, retención y resistencia sin carga. Si se necesita refuerzo sólido local o más relleno, recalcular masa en laminador y volver a ensayar. Orientar RotaWrist3 para evitar apertura interlaminar. Temperatura de boquilla inicial 200–215 °C y cama 50–60 °C, ajustar a fabricante y calibración. Velocidad inicial moderada (30–50 mm/s; paredes externas y piezas de precisión más lentas según impresora). Usar soportes solo donde sea necesario y no llenar sin revisar los alojamientos, dientes, agujeros y pestañas. Revisar pre-soportes integrados de las piezas originales antes de retirar. Verificar primera capa, flujo, expansión horizontal y contracción con prueba dimensional. No cambiar escala para compensar agujeros.
+El inventario contiene estimaciones de material basadas en supuestos. No son estimaciones del laminador, consumo medido ni prueba de que se usara un perfil específico. La nota local de preparación anterior se conserva como referencia histórica sin verificar en reference_originals/stl_preparation_2026-12-08/Guia_impresion_y_montaje_original_unverified.txt. Sus valores numéricos no son un perfil vigente ni una recomendación aplicable a cualquier impresora.
 
-## Orden de impresión y montaje
+## Configura la impresora real
 
-1. Dividir en objetos en el laminador el STL final de cinco poleas circulares de 5,1 mm. Imprimir UNA de las cinco y comprobar que acopla, retiene y transmite par sin deslizamiento. Sólo entonces imprimir las cuatro restantes. La circular no tiene estriado; no utilizarla sin mecanismo de transmisión de par probado.
-2. Imprimir RotaWrist3 reforzada y el engranaje i2 principal si falta. Probar unión con la palma i2 existente y el perno M8 sin forzar. Verificar acceso de tornillo, espesor y holgura de la muñeca. El M8 y M3 × 12 mm son referencias de manual; medir profundidad y fijaciones físicas. No se suministra tornillería metálica.
-3. Preparar la mano: imprimir palma estructural, cubierta, conjunto de dedos, puntas y cubiertas de dedos. Los archivos multicuerpo son juegos; imprimir una vez por archivo y no multiplicar por cinco. Retirar únicamente pre-soportes indicados por fabricante. Instalar los SG90 y sus poleas sin bloquear articulaciones. Enrutar los tendones de nylon y el cableado evitando roces. Probar sin carga, calibrar posiciones y límites antes de alimentar.
-4. Preparar transmisión: imprimir una sola vez el engranaje principal y los seis cuerpos restantes de 02. Los cuerpos adicionales están preservados del conjunto i2, aunque algunos pueden no requerirse en una muñeca pasiva. Consultar manual i2 para identificar su función, retención y orientación. No asumir que la variante SG90 proporciona giro de muñeca motorizado.
-5. Ensamblar las mitades de carcasa: RobPart2 + RobPart5, RobPart3 + RobPart4. Presentar RobCap3. Retirar el pre-soporte original de RotaWrist1. Presentar RotaWrist1 sobre extremo distal del antebrazo y verificar cierre y orificios antes de pegar. Mantener tapa y acceso de mantenimiento desmontables.
-6. Presentar RotaWrist2 y el engranaje principal i2; conectar a RotaWrist3 según guía original (fijación M3 × 12 mm). Alinear orejetas de la palma con la RotaWrist3 reforzada y usar perno M8/retención compatible. Comprobar retención axial, libertad de flexión y paso de cables. Si la muñeca no es motorizada, verificar bloqueo o retención adecuados para impedir giro libre bajo carga. No se añade motor adicional.
-7. Ensayo en banco: ajuste en seco, comprobación de cada dedo sin alimentación, giro de servos sin carga, después ensayos graduales con fuente externa y límites de corriente. No usar en personas ni bajo carga antes de verificar resistencia, holguras y retención. En caso de que un SG90 zumbe, se atasque o caliente, detener alimentación y revisar acople y tendones.
+Parte del perfil de máquina del fabricante y de la ficha de la bobina exacta. Confirma para la máquina y el material que usarás:
 
-## Cómo confirmar consumo en el laminador
+- Modelo y firmware de impresora, volumen útil, superficie de impresión y diámetro de boquilla instalado.
+- Nombre y versión del laminador, perfil de máquina y perfil de material seleccionados.
+- Material, marca, bobina o lote del filamento y diámetro medido.
+- Temperaturas, velocidades, enfriamiento, flujo y retracción respaldados por el fabricante de la impresora y del filamento.
+- Altura de capa, ancho de línea, perímetros, relleno, soportes, adhesión y orientación apropiados para cada pieza.
 
-- Crear proyecto nuevo con impresora y PLA reales. Importar las carpetas 01 a 04 únicamente. Eliminar las partes que ya están impresas si sólo se quieren repuestos.
-- Usar únicamente el juego de cinco poleas circulares de 5,1 mm incluido y los siete STL de transmisión de 02. No importar piezas de otras versiones.
-- Aplicar perfil de impresión y orientación/soportes adecuados. Dividir entre placas según volumen disponible y comprobar colisiones entre objetos.
-- Laminar todas las placas y sumar gramos, incluyendo soportes y adherencia. Registrar filamento, densidad, temperatura, relleno, perfiles de pared, versiones y número de placa.
-- Comparar con 580 g declarados por el usuario y con la estimación geométrica actual del README de 632.25 g al 20 % (sin soportes añadidos ni purgas). El cálculo definitivo del filamento depende de este laminado.
+No existe un único conjunto de valores numéricos válido para todas las impresoras y filamentos. Sigue las recomendaciones del fabricante y del laminador, calibra la máquina conforme a sus instrucciones y registra los valores que realmente uses. No exportes G-code hasta seleccionar el perfil exacto de impresora y material.
 
-## Referencia visual
+## Procedimiento
 
-`Inventario_visual_STL.png` muestra todas las mallas de impresión en su forma real, no posiciones de ensamblaje verificadas. Los pesos del render corresponden al perfil del 20 %. No utilizar el render como plano dimensional ni como prueba de encaje mecánico.
+1. Relaciona cada STL con el inventario y confirma la variante que corresponde al ensamblaje previsto. Un archivo puede contener varios cuerpos; no supongas que cada cuerpo es una pieza independiente ni multipliques las unidades sin revisar las instrucciones de montaje.
+2. Inspecciona la malla en el laminador. Confirma dimensiones y escala con una referencia conocida; no apliques una corrección automática basándote solo en la etiqueta de unidades.
+3. Elige orientación según la geometría y la vista previa por capas. Añade soportes solo cuando la orientación y la vista previa los requieran. Revisa agujeros, pasos de tendones, articulaciones, poleas, paredes delgadas y acceso para retirar soportes.
+4. Ejecuta la calibración indicada por el fabricante e imprime primero una pieza de calibración pequeña. Después imprime una pieza representativa de bajo costo y verifica dimensiones y ajuste antes de preparar el resto.
+5. Revisa cada capa, interfaz de soporte, pared, detalle delgado y límite del volumen útil en la vista previa. Calcula el filamento con las placas laminadas y los parámetros reales; incluye soportes, adhesión, purgas, calibraciones y margen para fallos.
+6. Guarda por separado el proyecto del laminador y los perfiles seleccionados. Registra el hash SHA-256 del G-code si necesitas reproducir el trabajo.
+7. Comprueba sin alimentación el recorrido de tendones, la retención de poleas, las holguras y el ensamblaje. Los STL por sí solos no verifican compatibilidad del servo, transmisión de par, resistencia ni seguridad mecánica.
 
-## Resumen de material
+## Ensamblaje y límites
 
-PLA estimado al 20 %: 632.25 g; mano y transmisión 291.09 g; antebrazo y muñeca 341.15 g. Con reserva del 10–15 %: 695.47–727.08 g. Se aconseja una bobina de 1 kg. Los valores son estimaciones geométricas, no resultados de laminado.
+El conjunto de 23 archivos está incompleto. Antes de imprimir toda la mano, verifica que estén presentes las piezas estructurales, articulaciones, tendones, muñeca y elementos de retención necesarios. Comprueba holguras y retención en un banco sin alimentación. Detente si una pieza se atasca, se agrieta o no retiene un tendón o fijación. No pruebes la mano puesta ni la uses en una persona.
 
-Consultar las reglas de seguridad, medidas y limitaciones de la Fase III resumidas en README.txt. El único perfil vigente es PLA al 20 %.
+Esta versión no documenta un ensamblaje completo, una prueba de ajuste, una prueba de resistencia ni un resultado de impresión. La guía y las estimaciones del inventario no acreditan seguridad mecánica.
+
+## Registro reproducible
+
+Para cada impresión registra modelo y firmware de impresora, laminador y versión, perfiles de máquina y material, boquilla, superficie, material, marca y lote del filamento, diámetro medido, temperaturas, velocidades, altura de capa, ancho de línea, perímetros, relleno, soportes, adhesión, orientación, escala, masa estimada por el laminador, SHA-256 del G-code y resultado de la impresión.
+
+Para la atribución del diseño y el alcance de su licencia, consulta cad/stl/README.md y docs/THIRD_PARTY_NOTICES.md. Revisa la guía oficial de InMoov que corresponda a cada pieza; sus ajustes tampoco quedan verificados para una impresora distinta.
