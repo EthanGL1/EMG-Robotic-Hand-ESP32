@@ -72,7 +72,7 @@ dist/
 *.png
 !cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png
 
-# Datos tabulares y científicos locales; publicar solo inventarios autorizados
+# Datos tabulares y científicos locales; publicar solo las excepciones autorizadas
 *.csv
 !cad/stl/MANIFEST.csv
 !cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
@@ -82,6 +82,11 @@ dist/
 
 # Mantener fuera del repositorio los datos crudos de personas
 /data/raw_csv/*.csv
+!/data/raw_csv/emg_20261124_095357.csv
+!/data/raw_csv/emg_20261124_095444.csv
+!/data/raw_csv/emg_20261124_134402.csv
+!/data/raw_csv/emg_20261124_163514.csv
+!/data/raw_csv/emg_dual_20261124_174114.csv
 /data/processed_results/*
 !/data/processed_results/README.md
 **/grabaciones/

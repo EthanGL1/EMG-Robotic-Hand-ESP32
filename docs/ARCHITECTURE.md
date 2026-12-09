@@ -45,7 +45,7 @@ GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa h
 
 - `firmware/`: sketches activos, catálogo y compilación.
 - `software/`: adquisición, protocolos, análisis y dependencias separadas.
-- `data/raw_csv/`: ubicación local ignorada por Git; los datos humanos no se distribuyen sin permiso documentado.
+- `data/raw_csv/`: contiene cinco CSV sEMG originales publicados con autorización de distribución declarada por el propietario; el resto de los CSV de esta ruta continúa ignorado por Git.
 - `data/processed_results/`: destino local de datos derivados.
 - `hardware/kicad/`: un proyecto editable actual del Modo 3; las hojas históricas se recuperan del historial Git.
 - `hardware/bom/`: componentes, materiales, cantidades conocidas y datos pendientes.

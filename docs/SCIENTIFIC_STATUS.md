@@ -14,4 +14,4 @@ El análisis estadístico del material experimental local no demuestra generaliz
 
 ## Datos y publicación
 
-Los CSV de origen humano se conservan fuera del repositorio público mientras no se acredite su autorización de redistribución. La continuidad de datos en filas o repeticiones no equivale a una muestra de participantes independientes. Consulta [datos y modelos](DATA_AND_MODELS.md) y [limitaciones técnicas](KNOWN_ISSUES.md) antes de interpretar resultados.
+Cinco CSV originales de origen humano están disponibles en [`data/raw_csv/`](../data/raw_csv/). El propietario y administrador declaró el 9 de diciembre de 2026 que cuenta con los permisos de las personas participantes para su distribución pública. No se afirma aprobación de un comité de ética. La continuidad de filas y repeticiones no equivale a una muestra de participantes independientes ni demuestra generalización. Consulta [datos y modelos](DATA_AND_MODELS.md) y [limitaciones técnicas](KNOWN_ISSUES.md) antes de interpretar resultados.

@@ -33,7 +33,7 @@ Consulta la [guía de uso](docs/USER_GUIDE.md) para preparar los entornos de Pyt
 
 ## Datos experimentales
 
-Los CSV humanos originales no se distribuyen en esta versión mientras no exista autorización de redistribución documentada. `data/raw_csv/` conserva solo una guía; Git ignora los CSV colocados allí. Para análisis local, utiliza una copia autorizada y conserva intactos sus encabezados y bytes. Consulta [datos y modelos](docs/DATA_AND_MODELS.md).
+Cinco registros sEMG originales están publicados en [`data/raw_csv/`](data/raw_csv/). La autorización de distribución fue declarada por el propietario del repositorio; el inventario, los esquemas y la procedencia se describen en [datos y modelos](docs/DATA_AND_MODELS.md).
 
 ## Materiales y costos
 
