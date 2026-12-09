@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import csv
 import hashlib
-from pathlib import Path
+import os
+import subprocess
+from pathlib import Path, PurePosixPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,96 @@ MANIFEST_COLUMNS = (
     "destination",
     "notes",
 )
+PUBLIC_INVENTORY_CSVS = frozenset(
+    {
+        "cad_stl/MANIFEST.csv",
+        "cad_stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv",
+        "cad_stl/STL_derecha/Documentacion/Inventario_STL.csv",
+        "docs/BOM.csv",
+        "docs/EXCLUDED_FILES.csv",
+        "hardware/bom/BOM.csv",
+    }
+)
+PUBLIC_MEDIA_FILES = frozenset({"cad_stl/STL_derecha/Documentacion/Inventario_visual_STL.png"})
+BLOCKED_DIRECTORY_NAMES = frozenset(
+    {
+        ".git",
+        ".venv",
+        "venv",
+        "env",
+        "contexto",
+        "raw",
+        "recordings",
+        "grabaciones",
+        "__pycache__",
+        ".ipynb_checkpoints",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".cache",
+        ".tox",
+        ".nox",
+        "build",
+        "dist",
+        "node_modules",
+        "site-packages",
+    }
+)
+PRIVATE_OR_GENERATED_SUFFIXES = frozenset(
+    {
+        ".json",
+        ".jsonl",
+        ".zip",
+        ".pdf",
+        ".pyc",
+        ".pyo",
+        ".tmp",
+        ".temp",
+        ".bak",
+        ".npy",
+        ".npz",
+        ".mat",
+        ".parquet",
+        ".pkl",
+        ".pickle",
+        ".h5",
+        ".hdf5",
+        ".doc",
+        ".docx",
+        ".pptx",
+        ".xls",
+        ".xlsx",
+        ".db",
+        ".sqlite",
+        ".sqlite3",
+        ".rds",
+        ".rda",
+        ".sav",
+        ".sas7bdat",
+        ".fits",
+        ".feather",
+        ".onnx",
+        ".pt",
+        ".pth",
+        ".keras",
+        ".pem",
+        ".key",
+        ".p12",
+        ".pfx",
+        ".crt",
+        ".bin",
+        ".elf",
+        ".hex",
+        ".o",
+        ".a",
+        ".wav",
+        ".mp3",
+        ".mp4",
+        ".mov",
+        ".heic",
+    }
+)
+SENSITIVE_FILENAME_MARKERS = ("participant", "consent", "recording", "partial")
 
 
 def digest(path: Path) -> str:
@@ -70,17 +162,49 @@ def classify(relative: str) -> tuple[str, str, str, str]:
     )
 
 
+def is_public_release_path(relative: str) -> bool:
+    normalized = PurePosixPath(relative).as_posix()
+    parts = PurePosixPath(normalized).parts
+    folded_parts = {part.casefold() for part in parts}
+    name = PurePosixPath(normalized).name.casefold()
+    suffix = PurePosixPath(normalized).suffix.casefold()
+    if folded_parts & BLOCKED_DIRECTORY_NAMES:
+        return False
+    if name in {"desktop.ini", "thumbs.db"} or any(marker in name for marker in SENSITIVE_FILENAME_MARKERS):
+        return False
+    if suffix in PRIVATE_OR_GENERATED_SUFFIXES:
+        return False
+    if suffix == ".csv":
+        return normalized.casefold() in {path.casefold() for path in PUBLIC_INVENTORY_CSVS}
+    if suffix in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".tif", ".tiff"}:
+        return normalized.casefold() in {path.casefold() for path in PUBLIC_MEDIA_FILES}
+    return True
+
+
 def content_files() -> list[Path]:
-    return sorted(
-        (
-            path
-            for path in ROOT.rglob("*")
-            if path.is_file()
-            and path.resolve() != MANIFEST.resolve()
-            and path.resolve() != CHECKSUMS.resolve()
-        ),
-        key=lambda path: path.relative_to(ROOT).as_posix().casefold(),
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--cached", "-z"],
+        check=True,
+        capture_output=True,
     )
+    root = ROOT.resolve()
+    excluded = {MANIFEST.resolve(), CHECKSUMS.resolve()}
+    files: list[Path] = []
+    for entry in result.stdout.split(b"\0"):
+        if not entry:
+            continue
+        path = ROOT / os.fsdecode(entry)
+        try:
+            resolved = path.resolve(strict=True)
+        except FileNotFoundError:
+            # A staged deletion may still appear in the index until committed.
+            continue
+        if not path.is_file() or not resolved.is_relative_to(root) or resolved in excluded:
+            continue
+        if not is_public_release_path(path.relative_to(ROOT).as_posix()):
+            continue
+        files.append(path)
+    return sorted(files, key=lambda path: path.relative_to(ROOT).as_posix().casefold())
 
 
 def write_manifest(files: list[Path]) -> None:
@@ -94,13 +218,16 @@ def write_manifest(files: list[Path]) -> None:
             writer.writerow((relative, path.stat().st_size, digest(path), classification, rights, destination, notes))
 
 
-def write_checksums() -> None:
-    files = sorted(
-        (path for path in ROOT.rglob("*") if path.is_file() and path.resolve() != CHECKSUMS.resolve()),
+def write_checksums(files: list[Path]) -> None:
+    checksum_files = [*files]
+    if MANIFEST.is_file() and MANIFEST.resolve() not in {path.resolve() for path in checksum_files}:
+        checksum_files.append(MANIFEST)
+    checksum_files = sorted(
+        (path for path in checksum_files if path.is_file() and path.resolve() != CHECKSUMS.resolve()),
         key=lambda path: path.relative_to(ROOT).as_posix().casefold(),
     )
     CHECKSUMS.write_text(
-        "".join(f"{digest(path)}  {path.relative_to(ROOT).as_posix()}\n" for path in files),
+        "".join(f"{digest(path)}  {path.relative_to(ROOT).as_posix()}\n" for path in checksum_files),
         encoding="utf-8",
         newline="",
     )
@@ -109,7 +236,7 @@ def write_checksums() -> None:
 def main() -> None:
     files = content_files()
     write_manifest(files)
-    write_checksums()
+    write_checksums(files)
     print(f"Indexed {len(files)} content files; SHA256SUMS covers {len(files) + 1} files including the manifest.")
 
 

@@ -30,5 +30,7 @@ Choose a port reported by the local system; do not substitute a fixed COM number
 
 ## Tests and limits
 
-The test suite uses synthetic serial frames and offline fixtures. Run it with the command in docs/REPRODUCIBILITY.md. The closeout recorded 61/61 tests passing, but those tests do not validate electrodes, sensor wiring, actual sample rate, analog calibration, electrical isolation, physical actuation, or latency. User-reported successful connected operation was not independently repeated in this migration. See docs/PINOUT.md for the configured pin list; physical wiring is not verified.
+The test suite uses synthetic serial frames and offline fixtures. Run it with the command in docs/REPRODUCIBILITY.md. The 61/61 recorder tests passed again during this reconciliation, but those tests do not validate electrodes, sensor wiring, actual sample rate, analog calibration, electrical isolation, physical actuation, or latency. User-reported successful connected operation was not independently repeated. See docs/PINOUT.md for the configured pin list; physical wiring is not verified.
+
+The local Windows bundle also contains a separate legacy `OWO.py` line-protocol recorder. It is not OWO 3.2.0 and does not parse D3/V3 CRC-framed data. This release recorder also accepts an explicitly marked legacy three-column stream. Keep the package entry point and its versioned tests unless a candidate is ported and passes the protocol, regression, and review gates in docs/LOCAL_SOURCE_RECONCILIATION.md.
 

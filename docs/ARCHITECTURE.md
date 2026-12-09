@@ -13,9 +13,11 @@
 |---|---|---|---|
 | Mode 1 D3/V3 firmware | ADC1 GPIO34 and GPIO35 | Sequenced and timestamped D3 serial frames with raw ADC, conversion fields, and CRC | Build records exist; physical rate and analog calibration were not measured in this release |
 | OWO Python 3.2.0 | D3 frames and pseudonymous session configuration | CSV/JSON and display | Prior synthetic/offline results are in the test report; no connected acquisition was independently verified |
-| Mode 3 firmware | Two configured analog inputs | Five servo signal outputs | Seven versioned sketches are preserved; no physical motion test is claimed here |
+| Mode 3 firmware | Two configured analog inputs | Five servo signal outputs | Six versioned Mode 3 sketches are preserved; the seventh sketch in the repository is the separate Mode 1 acquisition firmware. No physical motion test is claimed here. |
 | KiCad records | Two editable schematic variants | Source design records | ERC findings remain; exported electrical diagrams are intentionally absent from this public snapshot |
 | STL assets | 23 selected InMoov-derived binary STL files | 48 geometric mesh bodies in four top-level folders and five inventory categories | No complete validated kit, parametric source, or physical fit/assembly result |
 | Electronics BOM | Project records and configured values | Reported, unknown, and required items separated | Exact variants, vendor, costs, power capacity, and wiring are not fully verified |
 
 See docs/PINOUT.md for software-configured pins, hardware/bom/README.md for material inventory and scope, cad_stl/PRINTING_GUIDE.md for printer-adaptable steps, and docs/KNOWN_ISSUES.md for unresolved validation.
+
+The unversioned Windows source bundle reviewed during the December 2026 reconciliation uses legacy serial framing and is not part of the active architecture. Its disposition is documented in docs/LOCAL_SOURCE_RECONCILIATION.md.

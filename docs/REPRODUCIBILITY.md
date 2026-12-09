@@ -14,12 +14,13 @@ From the repository root:
     python "software_emg/mode1/OWO.py" --help
     python "software_emg/mode1/OWO.py" --list-ports
     python -B -m unittest discover -s "software_emg/mode1/grabacion_emg_v3/tests" -p "test_grabador_emg_v3.py" -v
+    python -B -m unittest discover -s "tools/tests" -v
 
-The `doctor.py` preflight reports missing direct dependencies with an installation command and lists available adapters without opening a port. Its missing-package path was exercised with Python's `-S` mode. The release migration reruns the test suite using synthetic/offline fixtures. Port listing does not open a serial session. A connected board, sampling rate, analog conversion, and sensor quality were not verified. Windows was the only operating system tested; Linux and macOS portability remains unverified.
+The `doctor.py` preflight reports missing direct dependencies with an installation command and lists available adapters without opening a port. Its missing-package path was exercised with Python's `-S` mode. On 8 December 2026, 61 recorder tests and three release-manifest tests passed with synthetic/offline fixtures. The manifest tests verify that untracked data and blocked tracked paths do not enter the public inventory. `OWO.py --version` and `--help` passed without opening a serial port. No port enumeration, connected acquisition, board rate, analog conversion, or sensor-quality validation was performed. Windows was the only operating system tested; Linux and macOS portability remains unverified.
 
 ### Arduino firmware
 
-The seven sketches are versioned under firmware/. The source tree records Arduino CLI compilation against esp32:esp32:esp32 with ESP32 platform 4.0.0 and ESP32Servo 6.0.0 for the control firmware. A new compile from the packaged paths is recorded in the private handoff. Compilation is not firmware upload or hardware validation.
+The seven sketches are versioned under firmware/. All seven compiled in this reconciliation with Arduino CLI 1.6.0, ESP32 platform 4.0.0, ESP32Servo 6.0.0, and target `esp32:esp32:esp32`. See `docs/ENVIRONMENT.md` for the validation record. Compilation is not firmware upload or hardware validation.
 
 Example compile command, if the board platform and library are already installed:
 

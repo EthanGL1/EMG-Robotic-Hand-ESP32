@@ -32,6 +32,7 @@ The latest project wiring note records two AD8232 breakouts powered from 3.3 V a
 | Ring servo signal | GPIO19 | Software assignment. |
 | Little-finger servo signal | GPIO18 | Software assignment. |
 | BOOT input | GPIO0 | Toggles servo signal attach/detach; not a power-cut E-stop. |
+| Serial diagnostics | USB/UART | V4 target is 115200 baud. |
 
 Mode 1 and Mode 3 are different firmware modes. Do not combine the pin tables or assume the schematic proves the wiring. Servo power must use a separate, appropriately rated supply and must not be taken from ESP32 logic rails.
 
