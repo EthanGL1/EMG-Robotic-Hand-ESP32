@@ -9,10 +9,10 @@
 # Si el CSV tiene dos canales (columnas mV = flexores y mV_ext = extensores), usa los rasgos de los dos.
 #
 # Que hace, paso a paso:
-#   1) Lee el CSV y filtra la senal: banda 20-150 Hz y quita el ruido de la red (60 y 120 Hz).
-#   2) Corta cada intento (de 0.5 a 3.0 s despues del aviso) y calcula 15 rasgos (numeros que resumen la senal).
-#   3) Entrena un modelo de PyTorch con validacion cruzada: entrena con unos intentos y evalua con otros
-#      que el modelo nunca vio. Asi se mide si el modelo aprende de verdad o solo memoriza.
+#   1) Aísla las filas de reposo y movimiento de cada repetición antes de filtrar.
+#   2) Filtra cada segmento aislado y calcula 15 rasgos de movimiento entre 0.5 y 3.0 s después del aviso.
+#   3) Entrena un modelo de PyTorch con validacion cruzada sobre vectores por intento.
+#      Los pliegues no separan personas ni sesiones independientes.
 #   4) Muestra la exactitud frente al azar, la matriz de confusion y la curva de perdida,
 #      y guarda el modelo final entrenado con todos los datos.
 
@@ -20,7 +20,6 @@ import sys, os
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy import signal
 import torch
 import torch.nn as nn
 from sklearn.model_selection import RepeatedStratifiedKFold
@@ -32,6 +31,7 @@ SOFTWARE_DIR = REPOSITORY_ROOT / "software"
 if str(SOFTWARE_DIR) not in sys.path:
     sys.path.insert(0, str(SOFTWARE_DIR))
 from project_paths import PROCESSED_RESULTS_DIR, RAW_DATA_DIR
+from emg_features import extraer_rasgos_repeticion
 
 # ----------------------------- Configuracion (cambia y experimenta) -----------------------------
 MODELO = "lineal"        # "lineal" = regresion logistica | "mlp" = red neuronal con una capa oculta
@@ -46,7 +46,7 @@ VENTANA = (0.5, 3.0)     # segundos despues del aviso que se usan de cada intent
 SEMILLA = 0              # para que los resultados se puedan repetir
 FS = 1000                # muestras por segundo
 
-# ----------------------------- 1) Leer y filtrar -----------------------------
+# ----------------------------- 1) Leer -----------------------------
 if len(sys.argv) > 1:
     archivo = str(Path(sys.argv[1]).expanduser().resolve())
 else:
@@ -64,49 +64,7 @@ if "mV_ext" in df.columns and df.mV_ext.notna().all():
     CANALES["mV_ext"] = "ext_"                     # segundo sensor (extensores)
 print("Canales:", ", ".join({"mV": "flexores", "mV_ext": "extensores"}[c] for c in CANALES))
 
-def preparar(x):
-    # Pasabanda 20-150 Hz: deja la parte de la senal donde esta la actividad muscular
-    b, a = signal.butter(4, [20, 150], btype="band", fs=FS)
-    y = signal.filtfilt(b, a, x)
-    # Filtros notch: quitan la interferencia de la red electrica (60 Hz en Ecuador) y su armonico
-    for f0 in (60, 120):
-        bn, an = signal.iirnotch(f0, 30, fs=FS)
-        y = signal.filtfilt(bn, an, y)
-    # Banda baja 0.5-5 Hz: movimientos lentos del electrodo y del tendon (tambien aportan informacion)
-    bl, al = signal.butter(2, [0.5, 5], btype="band", fs=FS)
-    lf = signal.filtfilt(bl, al, x)
-    # Envolvente: valor RMS movil de 100 ms (cuanta actividad hay en cada momento)
-    env = np.sqrt(signal.filtfilt(np.ones(100) / 100, [1], y ** 2))
-    return y, lf, env
-
-senales = {c: preparar(df[c].to_numpy(float)) for c in CANALES}
-
 # ----------------------------- 2) Rasgos por intento -----------------------------
-def rasgos(seg, seg_lf, seg_env, rms_reposo):
-    d1 = np.diff(seg); d2 = np.diff(d1)
-    umbral = 0.1 * np.std(seg)
-    rms = np.sqrt(np.mean(seg ** 2))
-    movilidad = np.sqrt(np.var(d1) / np.var(seg))
-    f, p = signal.welch(seg, fs=FS, nperseg=256)
-    m = (f >= 20) & (f <= 150)
-    acum = np.cumsum(p[m])
-    bandas = np.array([np.sum(p[(f >= lo) & (f < hi)]) for lo, hi in ((20, 40), (40, 55), (65, 100), (100, 150))])
-    bandas = bandas / bandas.sum()
-    return [
-        np.log(rms),                                   # amplitud (log del RMS)
-        np.log(rms / rms_reposo),                      # amplitud relativa al reposo previo
-        np.log(np.mean(np.abs(d1))),                   # longitud de onda: cuanto "se mueve" la senal
-        np.mean((seg[:-1] * seg[1:] < 0) & (np.abs(seg[:-1] - seg[1:]) > umbral)),   # cruces por cero
-        np.mean((d1[:-1] * d1[1:] < 0) & ((np.abs(d1[:-1]) > umbral * 0.1) | (np.abs(d1[1:]) > umbral * 0.1))),  # cambios de pendiente
-        movilidad,                                     # Hjorth: frecuencia "promedio"
-        np.sqrt(np.var(d2) / np.var(d1)) / movilidad,  # Hjorth: complejidad de la forma
-        np.sum(f[m] * p[m]) / np.sum(p[m]),            # frecuencia media
-        f[m][np.searchsorted(acum, acum[-1] / 2)],     # frecuencia mediana
-        *bandas,                                       # reparto de la potencia en 4 bandas
-        np.log(np.max(seg_env) / rms_reposo),          # pico de la envolvente
-        np.log(np.sqrt(np.mean(seg_lf ** 2))),         # energia de la banda baja
-    ]
-
 RASGOS_CANAL = ["log_rms", "log_rms_rel", "log_wl", "cruces_cero", "cambios_pend", "movilidad", "complejidad",
                 "frec_media", "frec_mediana", "banda_20_40", "banda_40_55", "banda_65_100", "banda_100_150",
                 "pico_envolvente", "banda_baja"]
@@ -117,17 +75,17 @@ es_mov = ~pd.Series(etiquetas).str.startswith("reposo").to_numpy()
 for r in sorted(set(repeticiones[es_mov])):
     idx = np.where((repeticiones == r) & es_mov)[0]
     ridx = np.where((repeticiones == r) & ~es_mov)[0]
-    if len(ridx) < 1000:
+    if len(ridx) < 1000 or len(idx) < int(VENTANA[1] * FS):
         continue
-    i0 = idx[0]
-    w = slice(i0 + int(VENTANA[0] * FS), i0 + int(VENTANA[1] * FS))
     fila = []
-    for c in CANALES:                                  # rasgos de cada canal, uno detras de otro
-        y, lf, env = senales[c]
-        rms_reposo = np.sqrt(np.mean(y[ridx[0] + 500:ridx[-1]] ** 2))
-        fila += rasgos(y[w], lf[w], env[w], rms_reposo)
+    try:
+        for c in CANALES:
+            fila.extend(extraer_rasgos_repeticion(df[c].to_numpy(float), idx, ridx, VENTANA, FS))
+    except ValueError as exc:
+        print(f"Se omite la repetición {r}: {exc}")
+        continue
     X.append(fila)
-    Y.append(etiquetas[i0])
+    Y.append(etiquetas[idx[0]])
 X = np.array(X, dtype=np.float32)
 clases = sorted(set(Y))
 y_num = np.array([clases.index(c) for c in Y])    # PyTorch trabaja con numeros: 0, 1, 2...

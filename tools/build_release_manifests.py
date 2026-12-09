@@ -27,7 +27,6 @@ PUBLIC_INVENTORY_CSVS = frozenset(
         "cad/stl/MANIFEST.csv",
         "cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv",
         "cad/stl/STL_derecha/Documentacion/Inventario_STL.csv",
-        "docs/BOM.csv",
         "hardware/bom/BOM.csv",
         "data/raw_csv/emg_20261124_095357.csv",
         "data/raw_csv/emg_20261124_095444.csv",
@@ -37,6 +36,9 @@ PUBLIC_INVENTORY_CSVS = frozenset(
     }
 )
 PUBLIC_MEDIA_FILES = frozenset({"cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png"})
+PUBLIC_PDF_FILES = frozenset({"hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf"})
+PUBLIC_PDF_PATHS = frozenset(path.casefold() for path in PUBLIC_PDF_FILES)
+PUBLIC_STATIC_DOCUMENTATION_PATHS = frozenset({"data/processed_results/README.md"})
 BLOCKED_DIRECTORY_NAMES = frozenset(
     {
         ".git",
@@ -59,6 +61,11 @@ BLOCKED_DIRECTORY_NAMES = frozenset(
         "dist",
         "node_modules",
         "site-packages",
+        "processed_results",
+        "results",
+        "reports",
+        "checkpoints",
+        "test-results",
     }
 )
 PRIVATE_OR_GENERATED_SUFFIXES = frozenset(
@@ -94,6 +101,10 @@ PRIVATE_OR_GENERATED_SUFFIXES = frozenset(
         ".sas7bdat",
         ".fits",
         ".feather",
+        ".erc",
+        ".rpt",
+        ".junit",
+        ".log",
         ".onnx",
         ".pt",
         ".pth",
@@ -115,7 +126,11 @@ PRIVATE_OR_GENERATED_SUFFIXES = frozenset(
         ".heic",
     }
 )
-SENSITIVE_FILENAME_MARKERS = ("participant", "consent", "recording", "partial")
+SENSITIVE_FILENAME_MARKERS = (
+    "participant", "consent", "recording", "partial", "checkpoint",
+    "resultados_pruebas", "test_results", "test-results", "test_report",
+    "execution_report", "coverage",
+)
 
 
 def digest(path: Path) -> str:
@@ -163,7 +178,7 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PROJECT_DOCUMENTATION_OR_DATA_INVENTORY",
             "No blanket reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
             "PUBLIC_PACKAGE",
-            "Engineering documentation, processed results, or inventory",
+            "Engineering documentation or inventory",
         )
     return (
         "PROJECT_CONFIGURATION",
@@ -179,11 +194,17 @@ def is_public_release_path(relative: str) -> bool:
     folded_parts = {part.casefold() for part in parts}
     name = PurePosixPath(normalized).name.casefold()
     suffix = PurePosixPath(normalized).suffix.casefold()
-    if folded_parts & BLOCKED_DIRECTORY_NAMES:
+    if (
+        folded_parts & BLOCKED_DIRECTORY_NAMES
+        and normalized.casefold() not in {path.casefold() for path in PUBLIC_STATIC_DOCUMENTATION_PATHS}
+    ):
         return False
     if name in {"desktop.ini", "thumbs.db"} or any(marker in name for marker in SENSITIVE_FILENAME_MARKERS):
         return False
-    if suffix in PRIVATE_OR_GENERATED_SUFFIXES:
+    if (
+        suffix in PRIVATE_OR_GENERATED_SUFFIXES
+        and normalized.casefold() not in PUBLIC_PDF_PATHS
+    ):
         return False
     if suffix == ".csv":
         return normalized.casefold() in {path.casefold() for path in PUBLIC_INVENTORY_CSVS}

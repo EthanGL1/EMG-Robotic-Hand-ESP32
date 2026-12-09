@@ -13,6 +13,7 @@ const uint32_t ESPERA_INICIAL_MS=10000;
 uint32_t inicioEspera=0;
 bool inicioAutomatico=true;
 void indicadoresLED(int activo, bool todos=false){
+  // Anodo al GPIO y catodo a GND comun; el estado activo es HIGH.
   for(int i=0;i<5;i++) digitalWrite(PIN_LEDS[i],(todos || i==activo)?HIGH:LOW);
 }
 const float FRAC_CIERRE=0.25f, FRAC_APERTURA=0.30f, K_REPOSO=2.0f;
@@ -59,10 +60,15 @@ void mover(){
 void habilitar(){
   if(!listo || calibrando) return;
   pose=ABRIR; armado=false; reposoCuenta=0; cuenta=0;
+  // Primero requiere reposo sostenido; no inicia PWM al aceptar A o terminar calibracion.
+  conectado=false; parada=false; ultimoCambio=ultimoServo=millis();
+}
+void conectarServos(){
+  if(!listo || parada || !armado || conectado) return;
   for(int i=0;i<5;i++){
     servos[i].setPeriodHertz(50); servos[i].attach(PIN_SERVO[i],500,2400); ultimo[i]=-1;
   }
-  conectado=true; parada=false; ultimoCambio=ultimoServo=millis();
+  conectado=true;
 }
 void boton(){
   static int crudo=HIGH, estable=HIGH;
@@ -271,8 +277,9 @@ void loop(){
   pred=clasificar();
   if(parada) return;
   indicadoresLED(pred);
-  if(pred==RELAX){if(reposoCuenta<20) reposoCuenta++; if(reposoCuenta>=20) armado=true;}
+  if(pred==RELAX){if(reposoCuenta<20) reposoCuenta++;}
   else reposoCuenta=0;
+  if(reposoCuenta>=20 && !armado){armado=true; conectarServos();}
   if(!armado) return;
   mover();
   if(pred!=candidato){candidato=pred; cuenta=0;}

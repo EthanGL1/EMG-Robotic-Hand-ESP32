@@ -1,24 +1,25 @@
 # Fuentes de KiCad
 
-Las hojas son fuentes editables heredadas; no son diseños eléctricos completos de los sketches activos del Modo 3 ni del firmware D3/V3.
+El árbol contiene dos hojas históricas y una hoja reciente del controlador Modo 3 multigesto. Ninguna fuente equivale a un diseño fabricable ni a validación eléctrica.
 
-| Variante | Fuente | SHA-256 | Relación verificada |
-|---|---|---|---|
-| Baseline con LO | `baseline/hand_control.kicad_sch` | `7C9B3740C02A50D9370E7E7D3318095371910BC564DA085CFDAC3C2FC6647B95` | Hoja histórica del controlador; incluye las etiquetas LO del baseline |
-| Alternativa sin etiquetas LO | `alternate_no_lo/hand_control_no_lo.kicad_sch` | `C2B6E3F29E7B67F166E9390DCA217D015E2BEC7764F629648761B27F7D946924` | Variante textual; no añade LEDs ni documenta el pinout actual de todos los modos |
-| Ajustes de proyecto | `baseline/hand_control.kicad_pro` | `969B3A1CA2541D079CA1C9ADCD73D752287C581EB466B2A1E41CA7B85F26C5A4` | Configuración KiCad asociada al baseline |
+| Alcance | Archivo | Procedencia y relación |
+|---|---|---|
+| Modo 3 multigesto actual | current_multigesture/esquematico de la mano.kicad_sch | Copia byte a byte de la hoja local recibida el 9 de diciembre de 2026. SHA-256 de entrada y copia versionada: 714E744926506725A23F4C184B53D8C454C9A674C75A012F871ED7ABA6D7CED3. |
+| Ajustes del proyecto actual | current_multigesture/esquematico de la mano.kicad_pro | Copia sin cambios; SHA-256 0A286811933E5B6E081E85A9502E0ACD5AA9F1A4A2FF419069D63491AA257812. |
+| Render de referencia del proyecto actual | current_multigesture/esquematico_de_la_mano.pdf | Copia byte a byte del PDF que acompaña a la hoja recibida; SHA-256 `6309C0CECBDFCF1B60ECBDAC7F9C3491518B944C6C9A092CBE887C800F611750`. Es una vista de lectura, no la fuente editable. |
+| Baseline histórico | baseline/hand_control.kicad_sch | Hoja heredada con señales LO; SHA-256 7C9B3740C02A50D9370E7E7D3318095371910BC564DA085CFDAC3C2FC6647B95. |
+| Alternativa histórica sin LO | alternate_no_lo/hand_control_no_lo.kicad_sch | Hoja heredada; SHA-256 C2B6E3F29E7B67F166E9390DCA217D015E2BEC7764F629648761B27F7D946924. |
 
-No hay hoja KiCad de Modo 1 D3/V3 ni del controlador LED. La rutina original de ciclo solo asigna los cinco pines de servo (GPIO23/22/21/19/18), sin EMG ni LO. El controlador EMG actualizado ocupa GPIO32/33/26/27/14 como salidas LED. La herramienta separada de diagnóstico AD8232 usa LO en GPIO32/33/18/19; confirma cada conexión y no combines configuraciones de sketches distintos. Faltan definir físicamente LEDs, resistencias, retornos, conectores y los circuitos del controlador actualizado.
+## Correspondencia con el firmware
 
-## Revisión ERC
+La hoja actual representa el controlador Modo 3 multigesto: EMG flexor OUT a GPIO34 y extensor OUT a GPIO35; servos pulgar/índice/medio/anular/meñique a GPIO23/22/21/19/18; botón a GPIO0 y GND. Los ánodos de los cinco LED van a GPIO32/33/26/27/14 y los cátodos a GND común; el firmware activa cada salida en HIGH. Los colores reportados son verde reposo, azul puño, rojo relajar/abrir, blanco medio y amarillo pulgar. La copia versionada coincide byte a byte con la hoja local de entrada.
 
-En KiCad CLI 10.0.7 se observaron los siguientes resultados de fuente:
+La hoja fuente recibida ya etiqueta GPIO14 como DEDOPULGAR. El esquemático y el firmware conservan la polaridad mostrada en la hoja: ánodo a GPIO y cátodo a GND común. La netlist separa el LED amarillo del pulgar de OUT_EXT. El PDF es el render recibido junto con la versión actual de la hoja; el archivo `.kicad_sch` sigue siendo la fuente editable. Esta hoja corresponde al controlador Modo 3 y no representa la comunicación serie D3/V3 del PC.
 
-| Hoja | Errores | Avisos |
-|---|---:|---:|
-| `baseline/hand_control.kicad_sch` | 31 | 7 |
-| `alternate_no_lo/hand_control_no_lo.kicad_sch` | 39 | 9 |
+## Límites de diseño y verificación
 
-Los reportes incluyen pines sin conectar/no conducidos, alimentación sin conducir y mismatch de símbolos; la variante sin LO además muestra extremos de cable sin conexión. Revisa el reporte detallado con el CLI o KiCad GUI antes de alterar cada pin/No-Connect. No se silencian errores que dependan de especificaciones/cableado ausentes. ERC no prueba continuidad, aislamiento, corrientes, seguridad ni funcionamiento.
+El usuario reporta que los LED están conectados entre GPIO y GND común, sin resistencias externas de 330 ohmios. No se identificó el modelo de LED ni se comprobó si cada módulo integra limitación de corriente. Si son diodos LED desnudos, no los conectes ni energices así: hace falta limitar la corriente según las características reales del componente y los límites del ESP32. No se ha seleccionado ni inferido un valor.
 
-No se incluye PCB enrutada ni diagrama exportado como si fuera diseño final. La BOM es un inventario separado del esquemático y conserva los valores desconocidos explícitamente.
+ERC todavía señala pines sin conexión, alimentación sin fuente/driver completamente identificados, discrepancias de símbolos de conectores y extremos abiertos asociados a señales LO/SND no usadas. No se añadieron supresiones ni banderas para ocultar las violaciones. ERC no verifica continuidad física, corrientes, aislamiento, seguridad ni movimiento.
+
+La fuente para los servos está representada como 5 V; su modelo, protección y corriente no están definidos. No hay hojas dedicadas para D3/V3 o el ciclo original de servos, y no se incluye PCB enrutada. El controlador no se ha probado en placa. Consulta PINOUT.md y hardware/bom/README.md antes de cualquier montaje.

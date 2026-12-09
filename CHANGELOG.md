@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-09 — Reconciliación de KiCad y LED
+
+- Se incorporó la hoja fuente más reciente del controlador Modo 3, con GPIO14 asignado al LED amarillo del pulgar y los cátodos LED conectados a GND común.
+- Se mantuvieron las salidas LED activas en HIGH y el estado apagado en LOW para corresponder al cableado reportado: ánodos a GPIO y cátodos a GND.
+- Se registraron los colores de LED indicados y se dejó pendiente verificar la limitación de corriente integrada; no se inventó un valor de resistencia.
+
+
 ## 2026-12-08 — Consolidación del repositorio
 
 - Se redujo el Modo 3 a dos implementaciones: el controlador original colectivo y el controlador actualizado multigesto con LEDs.

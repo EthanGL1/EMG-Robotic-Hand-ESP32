@@ -15,6 +15,6 @@ Los resultados del borrador de artículo asociados al controlador V4 siguen atri
 
 ## Límites de inferencia
 
-El modelo PyTorch usa validación aleatoria por filas/ensayos de registros ya observados. No hay partición agrupada independiente por sujeto o sesión para evaluar generalización. No se ha medido desempeño del controlador con señales nuevas, uso humano, latencia física o comparación equiparada con literatura. No se afirma novedad científica basada en solo dos canales.
+El modelo PyTorch extrae un vector de rasgos por repetición y usa partición estratificada aleatoria dentro de los registros disponibles. No existe una partición independiente por sujeto o sesión. El filtro de fase cero se ejecuta sobre segmentos de movimiento/reposo aislados por repetición; la prueba sintética comprueba que alterar una repetición vecina no cambia los rasgos del ensayo evaluado. Esto no elimina la correlación entre ensayos de una misma sesión ni demuestra generalización. No se ha medido desempeño del controlador con señales nuevas, uso humano, latencia física o comparación equiparada con literatura. No se afirma novedad científica basada en solo dos canales.
 
 No hay resultados físicos de servos, tasa de muestreo, filtrado real, seguridad eléctrica, impresión, ensamblaje o adaptación mecánica en este release. Consulta `DATA_AND_MODELS.md`, `EXPERIMENTAL_PROTOCOL.md` y `KNOWN_ISSUES.md`.

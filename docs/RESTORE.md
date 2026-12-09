@@ -1,22 +1,21 @@
 # Restauración y recuperación
 
-## Recuperar una versión retirada
+## Recuperar un firmware histórico
 
-Las versiones de Modo 3 que salieron del árbol activo siguen recuperables en el historial del repositorio. Consulta `docs/HISTORICAL_VERSION_TRACEABILITY.md` y el commit `2936ed0d1b4000f90744262fc04abe9a587568ee` para identificar el snapshot de referencia. Trabaja en un branch o un worktree limpio; no copies archivos encima del controlador vigente.
+Las versiones de Modo 3 retiradas del árbol activo siguen en el historial Git. Consulta docs/HISTORICAL_VERSION_TRACEABILITY.md y firmware/CATALOGO_VERSIONES.md para identificar la versión y el commit. Usa una rama o worktree limpio; no copies archivos históricos encima del firmware vigente.
 
-```powershell
-git fetch origin
-git show 2936ed0d1b4000f90744262fc04abe9a587568ee:firmware/mode3/v4_baseline/mano_abrir_cerrar_v4_latency/mano_abrir_cerrar_v4_latency.ino
-```
+    git fetch origin
+    git log --all --oneline -- firmware/mode3
+    git show <commit>:<ruta/versionada/al/sketch.ino>
 
-Las rutas del snapshot anterior se muestran solo como coordenadas para lectura histórica.
+Verifica SHA-256 con SHA256SUMS.txt cuando el archivo forme parte de un lanzamiento. Los nombres históricos de ruta solo sirven para localizar fuentes dentro del historial.
 
-## Restaurar un lanzamiento completo
+## Recuperar un lanzamiento
 
-1. Clona el repositorio y selecciona el commit de la publicación anotado en `docs/checkpoints/CHECKPOINT_29_RECONCILIATION.md`.
-2. Verifica SHA-256 desde `SHA256SUMS.txt` y revisa `docs/PUBLIC_RELEASE_MANIFEST.csv`.
-3. Instala dependencias del manifest pertinente en un entorno nuevo.
-4. Ejecuta tests/compilación sin conectar ni programar hardware.
-5. Para una recuperación experimental, utiliza un branch de trabajo y conserva el controlador publicado.
+1. Clona el repositorio y selecciona la rama o commit publicado.
+2. Comprueba SHA256SUMS.txt y docs/PUBLIC_RELEASE_MANIFEST.csv.
+3. Instala las dependencias del entorno que corresponda.
+4. Ejecuta las verificaciones reproducibles sin programar ni activar hardware.
+5. Para una recuperación experimental, usa una rama aislada y conserva intacta la versión vigente.
 
-El ZIP original del firmware permanece en la ruta local del usuario y no forma parte del repositorio. Su hash y su miembro se registran en `firmware/mode3/multigesture_led_controller/VERSION.md`.
+El archivo ZIP de origen del firmware no se distribuye en el repositorio. Su hash, el hash del sketch incluido y las modificaciones versionadas están en firmware/mode3/multigesture_led_controller/VERSION.md. Los archivos de contexto y experimentación locales se conservan fuera del repositorio público.
