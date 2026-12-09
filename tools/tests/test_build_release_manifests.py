@@ -19,13 +19,15 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.manifest = self.root / "docs" / "PUBLIC_RELEASE_MANIFEST.csv"
         self.checksums = self.root / "SHA256SUMS.txt"
         (self.root / "docs").mkdir()
+        (self.root / "data" / "raw_csv").mkdir(parents=True)
         (self.root / "tracked.txt").write_text("public content\n", encoding="utf-8")
         (self.root / "docs" / "known.md").write_text("tracked document\n", encoding="utf-8")
+        (self.root / "data" / "raw_csv" / "emg_20261124_095357.csv").write_text("t_ms,mV\n", encoding="utf-8")
         (self.root / "private.csv").write_text("private recording\n", encoding="utf-8")
         (self.root / "recording.json").write_text("private metadata\n", encoding="utf-8")
         (self.root / "untracked.txt").write_text("not in the index\n", encoding="utf-8")
         (self.root / ".git").write_text("gitdir: private\n", encoding="utf-8")
-        self.git_output = b".git\0docs/known.md\0private.csv\0recording.json\0tracked.txt\0"
+        self.git_output = b".git\0data/raw_csv/emg_20261124_095357.csv\0docs/known.md\0private.csv\0recording.json\0tracked.txt\0"
         self.root_patch = patch.object(builder, "ROOT", self.root)
         self.manifest_patch = patch.object(builder, "MANIFEST", self.manifest)
         self.checksums_patch = patch.object(builder, "CHECKSUMS", self.checksums)
@@ -44,7 +46,7 @@ class TrackedFileInventoryTests(unittest.TestCase):
 
         self.assertEqual(
             [path.relative_to(self.root).as_posix() for path in files],
-            ["docs/known.md", "tracked.txt"],
+            ["data/raw_csv/emg_20261124_095357.csv", "docs/known.md", "tracked.txt"],
         )
         run.assert_called_once()
         self.assertIn("ls-files", run.call_args.args[0])
@@ -62,16 +64,22 @@ class TrackedFileInventoryTests(unittest.TestCase):
         checksum_paths = [line.split("  ", 1)[1] for line in self.checksums.read_text(encoding="utf-8").splitlines()]
         self.assertIn("docs/known.md", manifest)
         self.assertIn("tracked.txt", manifest)
+        self.assertIn("data/raw_csv/emg_20261124_095357.csv", manifest)
         self.assertNotIn("private.csv", manifest)
         self.assertNotIn("recording.json", manifest)
         self.assertNotIn("untracked.txt", manifest)
         self.assertNotIn(".git", manifest)
-        self.assertEqual(checksum_paths, ["docs/known.md", "docs/PUBLIC_RELEASE_MANIFEST.csv", "tracked.txt"])
+        self.assertEqual(
+            checksum_paths,
+            ["data/raw_csv/emg_20261124_095357.csv", "docs/known.md", "docs/PUBLIC_RELEASE_MANIFEST.csv", "tracked.txt"],
+        )
 
     def test_release_path_filter_allows_only_listed_inventory_csv_and_media(self) -> None:
         self.assertTrue(builder.is_public_release_path("docs/BOM.csv"))
-        self.assertTrue(builder.is_public_release_path("cad_stl/STL_derecha/Documentacion/Inventario_visual_STL.png"))
+        self.assertTrue(builder.is_public_release_path("data/raw_csv/emg_20261124_095357.csv"))
+        self.assertTrue(builder.is_public_release_path("cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png"))
         self.assertFalse(builder.is_public_release_path("sessions/session.csv"))
+        self.assertFalse(builder.is_public_release_path("data/raw_csv/unlisted.csv"))
         self.assertFalse(builder.is_public_release_path("private/photo.jpg"))
 
 

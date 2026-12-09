@@ -1,12 +1,14 @@
-# Known issues and open engineering work
+# Known engineering limitations
 
-- Physical Mode 1 acquisition was not available during release validation; host-side port listing found no device.
-- Linux and macOS behavior has not been tested. No universal hardware driver guarantee is made.
-- A historical KiCad ERC audit of the baseline schematic recorded 31 errors and 7 warnings. This reconciliation did not rerun KiCad, so these are historical findings, not a fresh result or a claim about an exported image. See the schematic source and preserve the detailed audit record with any new run. A 79-byte PCB placeholder remains excluded.
-- `kicad-cli` is not installed in the current environment, so the historical ERC result could not be independently refreshed in this reconciliation.
-- No dedicated servo supply capacity, stall current, rail sag, common-ground wiring, isolation barrier, input-current limit, or E-stop has been physically verified.
-- Robot joint-level DoF/RoM, print settings, tendon friction, load capacity, torque and repeatability remain unmeasured. The provided meshes are not a complete parametric CAD package.
-- Participant consent, ethics approval and redistribution permissions for raw/partial records were not established; such records are excluded.
-- No blanket license is included for the project code, schematics or documentation. Only the attributed upstream InMoov STL meshes have a scoped CC BY-NC 3.0 notice.
-- Direct Python dependencies are listed but no full transitive lockfile is included.
-- The unversioned Windows source bundle contains legacy serial framing, alternate servo pins, and unpinned dependencies. It was not substituted into the tested release; see docs/LOCAL_SOURCE_RECONCILIATION.md.
+| Area | Current limit | Next engineering check |
+|---|---|---|
+| Mode 1 sampling | Firmware targets paired 1 kHz frames; actual rate, channel skew and sample loss have not been measured on hardware | Capture a hardware timer/logic-analyzer trace and compare sequence counters |
+| EMG scaling | ADC conversion and breakout gain vary with board and module | Verify the exact ADC range and calibrate against an appropriate signal source |
+| Mode 3 control | Thresholds are fixed during runtime; all five servo commands act collectively | Tune with safe mechanical stops and measure response with synchronized timestamps |
+| Servo power | Actuator current, source capacity and ground routing depend on the selected servos | Measure stall and transient current; verify supply and wiring before motion |
+| KiCad | The baseline schematic has a prior ERC record of 31 errors and 7 warnings; no current ERC report is included | Run ERC in the installed KiCad version and review each finding against the exact source |
+| Mechanical fit | The 23 STL files are an incomplete set; no complete assembly or fit check is supplied | Confirm scale, tendon path, pulley clearance and joints in an unpowered bench setup |
+| Printing | Printer, slicer, nozzle and filament are not specified | Select and validate machine-specific settings in the slicer |
+| Data evaluation | CSVs contain session repetitions, not a held-out participant cohort | Define independent sessions/participants and a leakage-resistant evaluation split |
+
+Pin assignments describe code configuration. They are not a checked wiring harness or safety certification.

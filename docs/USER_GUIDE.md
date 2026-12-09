@@ -2,7 +2,7 @@
 
 ## Mode 1 acquisition
 
-Use the matching Mode 1 D3/V3 firmware and the OWO Python 3.2.0 entry point. Install the direct dependencies with the command in `REPRODUCIBILITY.md`, run `software_emg/mode1/doctor.py` for a non-invasive environment/port check, then run `software_emg/mode1/OWO.py`. With no `--port` argument, the application discovers serial adapters at runtime, chooses a single recognized adapter, asks when more than one is available, and exits with a clear status if none is found. `--help`, `--version`, and `--list-ports` do not open a recording session. Close any other serial monitor before acquisition.
+Use the matching Mode 1 D3/V3 firmware and the OWO Python 3.2.0 entry point. Install the direct dependencies with the command in `REPRODUCIBILITY.md`, run `software/mode1/doctor.py` for a non-invasive environment/port check, then run `software/mode1/OWO.py`. With no `--port` argument, the application discovers serial adapters at runtime, chooses a single recognized adapter, asks when more than one is available, and exits with a clear status if none is found. `--help`, `--version`, and `--list-ports` do not open a recording session. Close any other serial monitor before acquisition.
 
 The recorder uses pseudonymous participant IDs and writes new session files without overwriting an existing session. Its test fixtures are synthetic. Physical electrodes, channel polarity, wiring, sample rate, and electrical safety are not verified by these commands.
 

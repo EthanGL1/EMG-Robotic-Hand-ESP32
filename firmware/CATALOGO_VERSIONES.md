@@ -1,6 +1,6 @@
 # Firmware version catalogue
 
-All paths below contain the exact versioned source copied from the private workspace and identified by SHA-256. Buildability does not imply upload or physical validation.
+Each path identifies a versioned source file with its SHA-256 digest. A successful build does not imply firmware upload or physical validation.
 
 | Mode | Version | Repository path | SHA-256 | Status |
 |---|---|---|---|---|
