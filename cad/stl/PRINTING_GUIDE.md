@@ -1,49 +1,43 @@
-# General FDM printing guide for the selected STL set
+# General FDM print preparation guide
 
-This guide is a transferable starting workflow. It is not a universal slicer profile. The printer model, slicer, nozzle, build volume, filament brand, actual filament diameter, and bed surface were not provided, so this release contains no machine-specific profile or G-code.
+## Scope and supplied files
 
-## Files and expected material
+This guide describes a workflow that can be adapted to different FDM printers. It is not a universal slicer profile. The printer, slicer, nozzle, filament brand and spool, measured filament diameter, build volume, and bed surface for this release were not specified. No printer profile, material choice, verified scale, or G-code is supplied.
 
-The selected set has 23 binary STL files and 48 geometric mesh bodies across four top-level folders and five inventory categories. It is not a complete, mechanically validated hand kit. Check cad/stl/MANIFEST.csv and the Spanish inventory inside cad/stl/STL_derecha/Documentacion before slicing.
+The selected mesh set contains 23 binary STL files and 48 geometric mesh bodies across four top-level folders and five inventory categories. It is incomplete and is not a mechanically validated hand kit. Review cad/stl/MANIFEST.csv and the Spanish inventory in cad/stl/STL_derecha/Documentacion/ before selecting parts. STL does not store a unit declaration; confirm dimensions in the slicer against a known reference before printing.
 
-The grouped local inventory estimates 632.246 g of PLA for the selected geometry at its recorded profile. Rounded per-file rows sum to 632.244 g, a 0.002 g difference from the aggregate caused by rounding; the grouped total is used here. A 10–15% allowance gives approximately 695–727 g. One 1 kg spool is a practical purchase size, not a measured consumption record. The estimate does not include extra slicer supports, brims, purge, failed prints, or calibration pieces and is not a G-code estimate.
+The inventory includes material and mass estimates based on assumptions. They are not slicer estimates, measured filament consumption, or evidence that a particular profile was used. A prior local preparation note is preserved at reference_originals/stl_preparation_2026-12-08/Guia_impresion_y_montaje_original_unverified.txt for traceability. Its numerical settings are unverified and are not adopted as a current profile.
 
-## Local profile recorded with this file set
+## Select settings for the actual printer
 
-These values describe the local preparation estimate. They are not validated settings for a particular printer and do not prove that the photographed prototype was printed this way.
+Start with the machine manufacturer's slicer profile and the specifications for the exact filament spool. Confirm the following for the printer and material in use:
 
-| Setting | Local reference |
-|---|---|
-| Material | PLA; brand and actual spool not recorded |
-| Scale | 100% on X, Y, and Z after confirming slicer dimensions |
-| Infill | 20%, gyroid |
-| Layer height | 0.20 mm for hand, adapter, covers, and forearm; 0.16 mm for pulleys, transmission, and wrist |
-| Walls/perimeters | 4 for hand, covers, and forearm; 5 for adapter, pulley, transmission, and wrist |
-| Top and bottom | At least 0.8 mm combined thickness as a starting target |
-| Nozzle and filament reference | 0.4 mm nozzle, 1.75 mm filament, 0.42 mm line width |
-| Temperature reference | Nozzle 200–215 °C; bed 50–60 °C |
-| Initial speed reference | 30–50 mm/s |
+- Printer model, firmware, usable build volume, build surface, and installed nozzle diameter.
+- Slicer name and version, selected machine profile, and material profile.
+- Filament material, brand, spool or lot, and measured diameter.
+- Temperature, speed, cooling, flow, and retraction settings supported by the printer and filament documentation.
+- Layer height, line width, wall count, infill, supports, adhesion aids, and part orientation for each selected piece.
 
-Use values supported by the printer manufacturer, slicer machine preset, and filament spool first. Set the actual nozzle diameter and filament size. Check flow, bed level, adhesion, temperature, and dimensions with the manufacturer's calibration procedure. If a listed value conflicts with the specific hardware or material, follow that hardware and material specification and record the change.
+There is no single numerical profile that works for every printer and filament. Follow the manufacturer's and slicer's recommendations, calibrate the machine as instructed, and record the values actually used. Do not export G-code until the exact printer and material profiles have been selected.
 
-## Adaptable workflow
+## Workflow
 
-1. Inspect each STL and confirm the slicer reports the expected approximate scale. STL files do not carry units. Do not use a scale multiplier just because the slicer labels the file differently.
-2. Select the correct printer, nozzle, build plate, filament diameter, and filament profile. Do not export G-code for a printer until its exact profile has been selected.
-3. Start with a calibration object and one low-cost part. Check the first layer, dimensional scale, holes, and surface quality before slicing the remaining files.
-4. Use the orientation shown by the upstream part guidance when it is available. The local set does not include a verified orientation plan. Add support only where the part and slicer preview require it; the upstream Hand i2 guidance identifies support for some covers and tips.
-5. Inspect every sliced layer, support interface, wall count, thin feature, and build-volume boundary in preview. Save the slicer project and its machine/material profile separately from the STL.
-6. Print the SG90 pulley as an isolated fit check. Its circular cavity is nominally 5.10 mm and was adapted from a 4.8 mm SG90 base model. Check the actual servo shaft and a mechanical retention feature on an unpowered bench. The dimension does not guarantee fit or torque transfer.
-7. Assemble and check clearances by hand without power. Confirm tendon routing, friction, and retention before any powered test. Do not attach it to a person.
+1. Match each STL to the inventory and confirm that the selected version belongs to the intended assembly. A file may contain multiple mesh bodies; do not assume one mesh body is one separate part or multiply a part without checking the assembly instructions.
+2. Inspect the mesh in the slicer. Confirm its displayed dimensions and scale against a known reference; do not apply an automatic scale correction based only on a units label.
+3. Select an orientation based on the part geometry and the slicer's layer preview. Add supports only where the selected orientation and preview require them. Check holes, tendon paths, joints, pulley features, thin walls, and support removal access.
+4. Use the printer manufacturer's calibration procedure and print a small calibration object first. Then print one low-cost representative part and measure its dimensions and fit before preparing the rest of the set.
+5. Review every layer, support interface, wall, thin feature, and build-volume boundary in the slicer preview. Calculate filament use from the actual sliced plates and settings; include supports, adhesion material, purge, and expected calibration or failed prints.
+6. Save the slicer project and selected machine/material profiles separately from the STL files. Record the G-code hash for each print job when reproducibility is required.
+7. Check tendon routing, pulley retention, clearances, and assembly without power. The STL set alone does not verify servo fit, torque transfer, strength, or mechanical safety.
 
-## Keep upstream guidance separate
+## Assembly and limits
 
-The official InMoov Hand i2 page recommends printing a calibration piece first and gives its own upstream recommendations, including up to 0.25 mm resolution, 30% infill, 2 mm wall thickness, and support for some parts. Those settings are not the local 20% gyroid estimate above and should not be silently combined. Check the official pages for the source design and current guidance: https://inmoov.fr/hand-i2/ and https://inmoov.fr/inmoov-hand/.
+The 23-file set is incomplete. Verify that every required structural, joint, tendon, wrist, and retention part is present before printing a full assembly. Confirm clearances and retention in an unpowered bench setup. Stop if a part binds, cracks, or does not retain its fastener or tendon. Do not wear-test the mechanism or use it on a person.
 
-## Machine and workshop safety
-
-Follow the printer manufacturer’s operating and ventilation instructions. Keep hands clear of the hotend and heated bed. Remove supports with appropriate hand tools and eye protection. Control plastic dust during sanding and clean the work area. Do not use solvents or post-processing chemicals unless their safety instructions and ventilation are understood.
+No completed assembly, fit test, strength test, or print outcome is documented for this release. Printing instructions and inventory estimates do not establish mechanical safety.
 
 ## Reproducibility record
 
-Record the printer model and firmware, slicer and version, nozzle size, filament brand and measured diameter, material and spool lot, bed surface, temperatures, layer height, walls, infill pattern/density, orientation, support and adhesion settings, scale, estimated mass, G-code hash, and outcome. No values for a specific machine were supplied for this release; no machine-specific G-code was generated.
+For each print, record the printer model and firmware, slicer and version, machine and material profile, nozzle, bed surface, filament material/brand/lot and measured diameter, temperatures, speeds, layer height, line width, wall count, infill, supports, adhesion settings, orientation, scale, estimated mass from the slicer, G-code SHA-256, and print outcome.
+
+For source-design attribution and the applicable license scope, see cad/stl/README.md and docs/THIRD_PARTY_NOTICES.md. Consult the official InMoov guidance for the identified part version; do not treat upstream settings as verified settings for a different printer.
