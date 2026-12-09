@@ -1,10 +1,22 @@
-# Known issues and open engineering work
+# Limitaciones técnicas
 
-- Physical Mode 1 acquisition was not available during release validation; host-side port listing found no device.
-- Linux and macOS behavior has not been tested. No universal hardware driver guarantee is made.
-- The KiCad schematic export has 31 ERC errors and 7 warnings. A 79-byte PCB placeholder was excluded.
-- No dedicated servo supply capacity, stall current, rail sag, common-ground wiring, isolation barrier, input-current limit, or E-stop has been physically verified.
-- Robot joint-level DoF/RoM, print settings, tendon friction, load capacity, torque and repeatability remain unmeasured. The provided meshes are not a complete parametric CAD package.
-- Participant consent, ethics approval and redistribution permissions for raw/partial records were not established; such records are excluded.
-- No blanket license is included for the project code, schematics or documentation. Only the attributed upstream InMoov STL meshes have a scoped CC BY-NC 3.0 notice.
-- Direct Python dependencies are listed but no full transitive lockfile is included.
+## Señal y control
+
+- El Modo 1 registra dos canales D3/V3; el objetivo de frecuencia configurado no equivale a una tasa física medida.
+- El controlador multigesto no lee las salidas LO del AD8232 ni detecta un electrodo suelto. Las clases dependen de umbrales y patrones calibrados.
+- El análisis exploratorio no separa de forma independiente a personas o sesiones. Sus métricas no establecen generalización ni eficacia clínica.
+
+## Seguridad eléctrica y mecánica
+
+- No se identificó la limitación de corriente de los LED representados con ánodos a GPIO y cátodos a GND común. No energices LED desnudos sin un circuito de limitación adecuado.
+- La fuente real de servos, su capacidad, protección y conexión común de tierra no están especificadas. `Servo.detach()` y GPIO0/BOOT no desconectan la alimentación ni son un paro de emergencia.
+- Los ángulos del código no son topes mecánicos verificados. El sketch de ciclo original ordena 0° y 180° a cinco servos; verifica topes y montaje antes de energizar.
+
+## Fabricación
+
+- Las 23 mallas forman una selección incompleta. No se suministra un CAD paramétrico, STEP, escala validada, perfil universal de laminado ni G-code.
+- Ajuste de adaptadores, recorrido de tendones, holguras, carga y ensamble requieren una comprobación de banco sin energía y pruebas físicas apropiadas.
+
+## Datos
+
+Los archivos sEMG humanos originales no se distribuyen mientras no se documente permiso de redistribución. Usa datos autorizados y mantén fuera del paquete público los registros y derivados identificables.

@@ -1,8 +1,39 @@
-# Firmware
+# Firmware ESP32
 
-The catalogue lists seven distinct sketches: one Mode 1 D3/V3 acquisition firmware and six Mode 3 hand-control sources, including two V1 copies with different hashes. Each sketch has its own directory. Mode 3 V4 is the manuscript baseline; V5 is a separate compile-only candidate.
+El árbol activo contiene el firmware D3/V3 de adquisición, dos utilidades Modo 1 con protocolos previos que aún tienen una función independiente y exactamente dos controladores Modo 3. Los modos Modo 3 son implementaciones distintas; no cargues uno suponiendo que usa el pinout del otro.
 
-The control firmware depends on Arduino ESP32 platform 4.0.0 and ESP32Servo 6.0.0 in the recorded environment. No sketch was uploaded to a board in this migration. Check the exact board variant and pinout before compiling or wiring.
+## Árbol
 
-The BOOT input in V4 calls Servo.detach(); it does not disconnect actuator power. The five servos receive collective open/close commands. Do not describe this behavior as independent finger control or as a verified emergency stop.
+```text
+firmware/
+├── mode1/
+│   ├── emg_grabar_v3/                  # adquisición principal D3/V3
+│   ├── emg_ad8232_diagnostic/          # lectura/diagnóstico serial con LO
+│   └── emg_grabar_text_protocol/       # líneas numéricas para herramientas de protocolo anterior
+├── mode3/
+│   ├── collective_open_close_original/ # ciclo temporizado de servos, sin EMG
+│   └── multigesture_led_controller/    # controlador principal vigente del Modo 3
+├── CATALOGO_VERSIONES.md
+└── compile_all.ps1
+```
 
+## Compilación
+
+Requisitos: Arduino CLI, plataforma `esp32:esp32` y biblioteca `ESP32Servo` para los dos controladores Modo 3. Ejecuta desde la raíz del repositorio:
+
+```powershell
+arduino-cli core install esp32:esp32
+arduino-cli lib install ESP32Servo
+powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
+```
+
+El script compila cinco sketches y no programa la placa. El objetivo `esp32:esp32:esp32` es una selección genérica de Espressif; no verifica que el módulo o la placa física coincidan.
+
+## Selección del Modo 3
+
+El controlador EMG actualizado `multigesture_led_controller` es la implementación principal del Modo 3. Clasifica dos canales EMG y controla apertura/cierre colectivos, patrones de medio y pulgar y LEDs. `collective_open_close_original` es la fuente local original seleccionada: recorre abierto 0°/cerrado 180° cada tres segundos y no lee EMG ni LO. No lo conectes a una mano montada hasta comprobar límites y topes mecánicos. Consulta [el pinout por sketch](../docs/PINOUT.md), el [estado y límites actuales](../docs/KNOWN_ISSUES.md) y las notas completas en cada `VERSION.md`.
+
+El controlador multigesto espera 20 decisiones consecutivas de reposo antes de llamar a `Servo.attach()`. Es un interlock de software y no garantiza inmovilidad física ni desconecta la alimentación de servos.
+
+No hay una red neuronal en los sketches activos. La clasificación se apoya en umbrales y patrones medidos en una calibración temporizada. Ninguna compilación confirma adquisición en placa, cableado, calidad de señal, potencia de servos, ángulos mecánicos o seguridad.
+La hoja actual y el firmware usan cinco LED con ánodos en GPIO32/33/26/27/14 y cátodos a GND común; las salidas están activas en HIGH, conforme a la conexión reportada. Colores: verde reposo, azul puño, rojo abrir, blanco medio, amarillo pulgar. El tipo de LED y la limitación de corriente interna no se verificaron; no energices diodos desnudos en conexión directa.

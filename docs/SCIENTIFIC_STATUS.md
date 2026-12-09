@@ -1,7 +1,17 @@
-# Scientific status
+# Alcance científico y evidencia
 
-This repository is an engineering snapshot, not a scientific validation package. It includes firmware, acquisition software and synthetic tests, a schematic, upstream mechanical meshes, and documentation. It excludes source participant records and the internal article.
+El repositorio documenta un prototipo de ingeniería para adquirir señales sEMG y accionar una mano mecánica. Sus fuentes y configuraciones permiten describir el diseño; no prueban funcionamiento físico ni desempeño clínico.
 
-The Mode 3 V4 implementation uses threshold-based collective open/close commands. The V5 sketch is a separate sensitivity candidate compiled from source; it has not been uploaded or physically evaluated. Existing manuscript results refer to V4. The 129 ms threshold-to-fifth-`Servo.write` interval is derived from configured/source timing and must not be described as measured physical latency.
+## Resultados y versiones
 
-The robotic hand's joint-level degrees of freedom, range of motion, tendon force, torque, servo stall current, sampling performance, electrical isolation, repeatability, and human-use safety have not been measured in the verified release evidence. Human anatomical ranges in `ENGINEERING_PILLARS.md` are literature comparators, not device results. Reuse requires independent review of the original references and hardware.
+Los resultados del manuscrito local corresponden a la implementación V4 histórica y no deben atribuirse a los controladores activos. La fuente V4 permanece recuperable en Git:
+
+- Commit: `2936ed0d1b4000f90744262fc04abe9a587568ee`.
+- Ruta en ese commit: `firmware/mode3/v4_baseline/mano_abrir_cerrar_v4_latency/mano_abrir_cerrar_v4_latency.ino`.
+- SHA-256 del sketch: `7DDE591F814926AF29CE57D8F5196C8C031A27801D86DD025995982FABC8EBF7`.
+
+El análisis estadístico del material experimental local no demuestra generalización entre participantes o sesiones. No se midieron latencia física, éxito de movimiento, precisión angular, seguridad eléctrica, resistencia o desempeño con electrodos nuevos. El Modo 3 activo usa umbrales y patrones calibrados, no una red neuronal.
+
+## Datos y publicación
+
+Los CSV de origen humano se conservan fuera del repositorio público mientras no se acredite su autorización de redistribución. La continuidad de datos en filas o repeticiones no equivale a una muestra de participantes independientes. Consulta [datos y modelos](DATA_AND_MODELS.md) y [limitaciones técnicas](KNOWN_ISSUES.md) antes de interpretar resultados.

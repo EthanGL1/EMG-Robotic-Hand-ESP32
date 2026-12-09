@@ -1,10 +1,9 @@
-# Release guide
+# Publicación de versiones
 
-1. Work from a clean, versioned copy and preserve existing originals.
-2. Review MIGRATION_SCOPE.md, DATA_AND_MODELS.md, THIRD_PARTY_NOTICES.md, and the current checkpoint before adding assets.
-3. Keep human recordings, partial captures, internal manuscript material, local contexts, KiCad history/locks, and generated binaries out of a public package unless separately authorized and rights-reviewed.
-4. Run the Python synthetic test command in `REPRODUCIBILITY.md` and `firmware/compile_all.ps1`; record platform and complete output. Do not convert software checks into physical validation claims.
-5. Run `python tools/build_release_manifests.py` from the repository root. It deterministically regenerates `docs/PUBLIC_RELEASE_MANIFEST.csv` and `SHA256SUMS.txt`. The release manifest indexes content files and the checksum file covers all files except itself. Review paths, hashes, links, licenses, and excluded files.
-6. Obtain explicit authorization for the exact repository and branch before writing remotely. Use a non-force update based on the current branch head, then re-read the remote tree and commit.
+1. Confirma el estado y la procedencia de los archivos que cambiarán. Conserva las contribuciones existentes y no reescribas el historial.
+2. Excluye datos humanos, metadatos privados y derivados cuya redistribución no esté autorizada de forma verificable.
+3. Actualiza la documentación técnica, el inventario de publicación y los SHA-256 de los archivos distribuidos.
+4. Integra en `main` los cambios autorizados mediante un merge normal. No dejes el cierre publicado únicamente en una rama temporal y no uses `force push`.
+5. Describe los límites de la versión con precisión. Las pruebas de software o una compilación no confirman conexiones, seguridad, adquisición o movimiento físico.
 
-The project-owner authorization for the 8 December 2026 migration applies to the named GitHub repository and `main` branch for the listed release snapshot. It does not establish a general reuse license for project files.
+La atribución de las mallas InMoov no concede una licencia general para el firmware, el software, los datos ni los esquemáticos. Consulta `THIRD_PARTY_NOTICES.md` antes de redistribuir material de terceros.

@@ -1,11 +1,16 @@
-# Troubleshooting
+# Diagnóstico
 
-| Symptom | Supported check | Interpretation |
-|---|---|---|
-| No serial device appears | Run `python software_emg/mode1/OWO.py --list-ports`; inspect adapter, cable, driver and host enumeration | This command lists detected ports and does not open one. No device was connected during this closeout. |
-| Port is busy | Close Arduino Serial Monitor and other terminal/recorder sessions, then retry | Only one serial client can hold a port. This migration did not test acquisition on a connected board. |
-| CLI starts with a missing package error | Run `python software_emg/mode1/doctor.py`, activate the intended Python environment, and install `requirements-mode1.txt` | The preflight reports missing direct packages without opening serial; only the recorded Windows/Python environment is validated here. |
-| Firmware compile fails | Read the complete `arduino-cli` output and confirm the ESP32 board platform/library versions | A compile result says nothing about upload, pins, safety, or motion. |
-| KiCad ERC issues appear | Review the schematic report and source before changing wiring | The source audit recorded 31 ERC errors and 7 warnings; do not dismiss them as benign without circuit-level evidence. |
+| Síntoma | Revisión |
+|---|---|
+| No aparece puerto serial | Comprueba cable de datos, driver y Administrador de dispositivos; ejecuta `software/mode1/OWO.py --list-ports`. La enumeración no abre el puerto. |
+| Puerto ocupado | Cierra Monitor Serie, Plotter y otras aplicaciones antes de ejecutar solo un cliente. |
+| Error de parser D3 | Confirma firmware Modo 1 D3/V3 y baudios 921600; no uses el monitor de diagnóstico o protocolo numérico anterior. |
+| Faltan módulos Python | Activa el entorno correspondiente e instala `software/requirements/mode1.txt` o `research-analysis.txt`. Ejecuta `pip check` en el mismo intérprete. |
+| Falla la dependencia `revisar_calidad` | Asegura que existe `software/signal_processing/` y están instaladas las dependencias del entorno de análisis; el script informa si la comprobación opcional no se cargó. |
+| Modelo no encuentra CSV | Pasa ruta completa/relativa a un CSV del esquema anterior esperado; búsqueda automática solo usa `data/raw_csv/emg_*.csv`. |
+| Resultados aparecen junto a código | Actualiza la versión del script; los activos importan `software/project_paths.py`. Los datos derivados deben ir en `data/processed_results/`. |
+| LED/servo se comporta distinto por versión | Comprueba docs/PINOUT.md: el controlador actualizado usa ánodos LED a GPIO y cátodos a GND común, activos en HIGH según lo reportado. Verifica el tipo y la limitación interna de corriente de los LED antes de energizar; la rutina original ordena 0°/180°. |
+| Compilación ESP32 falla | Verifica FQBN, plataforma ESP32, ESP32Servo y el nombre de carpeta/`.ino`; `compile_all.ps1` compila cinco sketches y no los carga. |
+| KiCad informa problemas eléctricos | Abre la hoja vigente y revisa cada conexión; ERC no valida cableado, seguridad ni movimiento físico. |
 
-No hardware-specific error traceback was available for this migration. User-reported successful operation with the serial device connected remains a report, not an independently repeated result.
+El BOOT y `Servo.detach()` no cortan alimentación de actuadores. No diagnostiques movimiento con la mano puesta ni electrodos conectados sin revisión de seguridad independiente.
