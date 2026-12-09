@@ -70,25 +70,25 @@ dist/
 *.tif
 *.tiff
 *.png
-!cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png
+!diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png
 
 # Datos tabulares y científicos locales; publicar solo las excepciones autorizadas
 *.csv
-!cad/stl/MANIFEST.csv
-!cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
-!cad/stl/STL_derecha/Documentacion/Inventario_STL.csv
-!docs/PUBLIC_RELEASE_MANIFEST.csv
-!hardware/bom/BOM.csv
+!diseno_3d/MANIFEST.csv
+!diseno_3d/mano_derecha/documentacion/Consumo_PLA_por_grupo.csv
+!diseno_3d/mano_derecha/documentacion/Inventario_STL.csv
+!documentacion/MANIFIESTO_DE_PUBLICACION.csv
+!electronica/materiales_y_costos/BOM.csv
 
-# Mantener fuera del repositorio los datos crudos de personas
-/data/raw_csv/*.csv
-!/data/raw_csv/emg_20261124_095357.csv
-!/data/raw_csv/emg_20261124_095444.csv
-!/data/raw_csv/emg_20261124_134402.csv
-!/data/raw_csv/emg_20261124_163514.csv
-!/data/raw_csv/emg_dual_20261124_174114.csv
-/data/processed_results/*
-!/data/processed_results/README.md
+# Ignorar capturas nuevas; incluir únicamente los cinco CSV originales autorizados
+/datos/datos_originales/*.csv
+!/datos/datos_originales/emg_20261124_095357.csv
+!/datos/datos_originales/emg_20261124_095444.csv
+!/datos/datos_originales/emg_20261124_134402.csv
+!/datos/datos_originales/emg_20261124_163514.csv
+!/datos/datos_originales/emg_dual_20261124_174114.csv
+/datos/resultados/*
+!/datos/resultados/README.md
 **/grabaciones/
 **/recordings/
 
@@ -111,7 +111,7 @@ SKILL.md
 *.json
 *.jsonl
 *.pdf
-!hardware/kicad/current_multigesture/esquematico_de_la_mano.pdf
+!electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf
 *.doc
 *.docx
 *.pptx

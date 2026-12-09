@@ -5,11 +5,11 @@ param(
 $ErrorActionPreference = "Stop"
 $firmwareRoot = $PSScriptRoot
 $sketches = @(
-    "mode1/emg_grabar_v3",
-    "mode1/emg_ad8232_diagnostic",
-    "mode1/emg_grabar_text_protocol",
-    "mode3/collective_open_close_original",
-    "mode3/multigesture_led_controller"
+    "modo_1/emg_grabar_v3",
+    "modo_1/emg_ad8232_diagnostic",
+    "modo_1/emg_grabar_text_protocol",
+    "modo_3/apertura_cierre_original",
+    "modo_3/control_multigesto"
 )
 
 foreach ($relative in $sketches) {

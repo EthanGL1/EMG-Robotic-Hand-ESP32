@@ -1,8 +1,8 @@
-"""Shared repository data locations for source and analysis tools."""
+"""Rutas compartidas para datos originales y resultados del análisis."""
 
 from pathlib import Path
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-RAW_DATA_DIR = REPOSITORY_ROOT / "data" / "raw_csv"
-PROCESSED_RESULTS_DIR = REPOSITORY_ROOT / "data" / "processed_results"
+RAW_DATA_DIR = REPOSITORY_ROOT / "datos" / "datos_originales"
+PROCESSED_RESULTS_DIR = REPOSITORY_ROOT / "datos" / "resultados"
