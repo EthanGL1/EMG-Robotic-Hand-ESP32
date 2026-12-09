@@ -12,6 +12,6 @@ Los hashes corresponden a las fuentes activas publicadas. Compilar no equivale a
 
 ## Recuperación del historial
 
-Las versiones Modo 3 V1 histórica, V2, V3-latencia, V4 y V5 candidato, las dos pruebas servo-only y las copias fuente se retiraron del árbol activo según la reconciliación. Son recuperables en la historia de Git anterior a esta consolidación; no se distribuyen como una segunda carpeta de versiones. Los resultados científicos asociados a V4 siguen atribuidos a su firmware/commit original y no al controlador actualizado; consulta `../docs/SCIENTIFIC_STATUS.md`.
+Las versiones Modo 3 V1 histórica, V2, V3-latencia, V4 y V5 candidato, las pruebas servo-only y las copias fuente no están en el árbol activo. Sus archivos anteriores siguen recuperables mediante el historial de Git; no se distribuyen carpetas duplicadas de versiones. Los resultados científicos asociados a V4 siguen atribuidos a su firmware/commit original y no al controlador actualizado; consulta `../docs/SCIENTIFIC_STATUS.md`.
 
 Las utilidades Modo 1 conservadas usan protocolos distintos. `emg_grabar_v3`/OWO 3.2.0 usan D3/V3 a 921600 baud; el monitor de salida analógica y `emg_grabar_text_protocol` son herramientas auxiliares, no sustitutos del grabador D3/V3.

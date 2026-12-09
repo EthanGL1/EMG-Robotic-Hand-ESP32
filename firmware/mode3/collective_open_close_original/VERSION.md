@@ -1,21 +1,20 @@
 # Modo 3 — rutina original de ciclo colectivo
 
-## Procedencia e identidad
+## Identidad
 
-- Fuente seleccionada: `mano abrir cerrar windows/mano abrir cerrar originalisimo/mano_abrir_cerrar/mano_abrir_cerrar.ino`, entregada en la carpeta local de reconciliación.
-- La copia de este repositorio coincide byte por byte con la fuente local. SHA-256: `D92EA4445C63B0D4D78013A6A84B2F8A4D3D1E81056D7E66A922F4764E32EA48`.
-- El archivo homónimo EMG de 12 390 bytes que estaba en la rama antes de esta reconciliación era una versión distinta; se conserva en el historial Git y no se presenta como esta fuente.
-- Nombre de sketch compatible con Arduino IDE/CLI: `collective_open_close_original.ino`.
+- Archivo activo: `collective_open_close_original.ino`, de 903 bytes.
+- SHA-256: `D92EA4445C63B0D4D78013A6A84B2F8A4D3D1E81056D7E66A922F4764E32EA48`.
+- Función: ciclo temporizado original de apertura y cierre colectivos; no es un controlador EMG.
 
-## Función implementada
+## Funcionamiento
 
-- Controla cinco servos mediante `ESP32Servo`; pines en orden pulgar, índice, medio, anular y meñique: GPIO 23, 22, 21, 19 y 18.
-- Configura 50 Hz y ordena todos los servos a 0° como posición `abierto` y luego a 180° como posición `cerrado`.
-- Alterna apertura y cierre con `delay(3000)` entre órdenes e imprime el estado por Serial a 115200 baud.
-- No lee GPIO34/35 ni entradas LO; no realiza filtrado EMG, calibración, clasificación, detección de electrodo suelto ni parada por botón.
+- Controla cinco servos con la biblioteca `ESP32Servo`. Pines en orden pulgar, índice, medio, anular y meñique: GPIO 23, 22, 21, 19 y 18.
+- Configura 50 Hz y ordena 0° para abrir y 180° para cerrar.
+- Alterna las posiciones con `delay(3000)` e informa el estado por Serial a 115200 baudios.
+- No lee GPIO34/35, entradas LO ni botón; tampoco filtra EMG, calibra, clasifica o detecta electrodos sueltos.
 
 ## Consideraciones de uso
 
-Esta rutina demuestra un ciclo de señal para cinco servos. Los ángulos 0° y 180° pueden llevar un servo hasta un tope, sobrecargar tendones o forzar una articulación. No la ejecutes con la mano ensamblada y alimentada hasta comprobar por separado recorrido, montaje, corriente, fuente y límites mecánicos. El retardo bloqueante no ofrece parada sensible a entrada durante el ciclo. No es el controlador EMG vigente; consulta `../multigesture_led_controller/VERSION.md` para esa implementación.
+Los ángulos de 0° y 180° pueden llegar a topes, sobrecargar tendones o forzar articulaciones. Comprueba el recorrido, el montaje, la corriente, la fuente y los límites mecánicos antes de energizar una mano. El retardo bloqueante no permite una respuesta inmediata a una orden externa. Para el controlador EMG alternativo, consulta `../multigesture_led_controller/VERSION.md`.
 
-La compilación confirma solo que el sketch puede construirse con el core ESP32 y `ESP32Servo`. No se cargó a una placa ni se probó el movimiento físico.
+La compilación solo comprueba que el código puede construirse; no demuestra el funcionamiento físico ni la seguridad del montaje.

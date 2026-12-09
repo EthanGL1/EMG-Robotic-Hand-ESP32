@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the public release manifest and SHA256SUMS deterministically."""
+"""Regenera el manifiesto público y SHA256SUMS de forma determinista."""
 
 from __future__ import annotations
 
@@ -28,11 +28,6 @@ PUBLIC_INVENTORY_CSVS = frozenset(
         "cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv",
         "cad/stl/STL_derecha/Documentacion/Inventario_STL.csv",
         "hardware/bom/BOM.csv",
-        "data/raw_csv/emg_20261124_095357.csv",
-        "data/raw_csv/emg_20261124_095444.csv",
-        "data/raw_csv/emg_20261124_134402.csv",
-        "data/raw_csv/emg_20261124_163514.csv",
-        "data/raw_csv/emg_dual_20261124_174114.csv",
     }
 )
 PUBLIC_MEDIA_FILES = frozenset({"cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png"})
@@ -152,12 +147,12 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PUBLIC_PACKAGE",
             "See cad/stl/README.md; local changes and physical-fit limits are disclosed",
         )
-    if relative.startswith("data/raw_csv/"):
+    if relative == "data/raw_csv/README.md":
         return (
-            "PROJECT_RAW_SIGNAL_DATA",
+            "PROJECT_DATA_USAGE_DOCUMENTATION",
             "No blanket data reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
             "PUBLIC_PACKAGE",
-            "Project sEMG measurements; column definitions are documented in data/raw_csv/README.md",
+            "Instructions only; human-origin recordings are excluded pending documented redistribution permission",
         )
     if relative.startswith(("firmware/", "software/")):
         return (
@@ -232,7 +227,7 @@ def content_files() -> list[Path]:
         try:
             resolved = path.resolve(strict=True)
         except FileNotFoundError:
-            # A staged deletion may still appear in the index until committed.
+            # Una eliminación preparada puede seguir apareciendo en el índice hasta confirmar el commit.
             continue
         if not path.is_file() or not resolved.is_relative_to(root) or resolved in excluded:
             continue

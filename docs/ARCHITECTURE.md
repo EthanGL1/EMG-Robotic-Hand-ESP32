@@ -23,16 +23,16 @@ flowchart LR
   flexor[AD8232 flexores] -->|OUT GPIO34| acquisition[ESP32 Modo 1 D3/V3]
   extensor[AD8232 extensores] -->|OUT GPIO35| acquisition
   acquisition -->|USB UART 921600 baud| owo[OWO Python 3.2.0]
-  owo --> raw[data raw CSV]
+  owo --> raw[CSV local]
   raw --> offline[Análisis offline]
-  offline --> processed[Resultados procesados]
+  offline --> processed[Resultados locales]
 
   channel_a[Canal EMG A] -->|OUT GPIO34| hand[ESP32 controlador EMG Modo 3]
   channel_b[Canal EMG B] -->|OUT GPIO35| hand
   hand -->|GPIO23 22 21 19 18| servo[Cinco servos]
-  hand -->|GPIO32 33 26 27 14| indicators[Indicadores de estado]
+  hand -->|GPIO32 33 26 27 14| indicators[LED de estado]
   cycle[Sketch original temporizado, sin EMG] -->|GPIO23 22 21 19 18| servo
-  supply[Alimentación separada] --> servo
+  supply[Fuente separada para servos] --> servo
 ~~~
 
 ## Control Modo 3 y límites
@@ -45,12 +45,12 @@ GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa h
 
 - `firmware/`: sketches activos, catálogo y compilación.
 - `software/`: adquisición, protocolos, análisis y dependencias separadas.
-- `data/raw_csv/`: cinco CSV originales; las capturas nuevas permanecen ignoradas por Git.
+- `data/raw_csv/`: ubicación local ignorada por Git; los datos humanos no se distribuyen sin permiso documentado.
 - `data/processed_results/`: destino local de datos derivados.
 - `hardware/kicad/`: un proyecto editable actual del Modo 3; las hojas históricas se recuperan del historial Git.
 - `hardware/bom/`: componentes, materiales, cantidades conocidas y datos pendientes.
 - `cad/stl/`: selección incompleta de 23 mallas y guías FDM generales.
-- `docs/`: arquitectura, procedimientos, evidencia y límites.
-- `tools/`: manifiestos y pruebas estáticas.
+- `docs/`: arquitectura, instrucciones de uso y límites técnicos.
+- `tools/`: generación de manifiestos y utilidades de mantenimiento.
 
-La carpeta privada `contexto/` y el manuscrito interno no forman parte del paquete público. No hay esquemáticos dedicados al grabador D3/V3 ni al ciclo original de servos; sus pinouts se describen desde el firmware.
+No hay esquemáticos dedicados al grabador D3/V3 ni al ciclo original de servos; sus pinouts se describen desde el firmware.

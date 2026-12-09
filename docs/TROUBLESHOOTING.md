@@ -11,6 +11,6 @@
 | Resultados aparecen junto a código | Actualiza la versión del script; los activos importan `software/project_paths.py`. Los datos derivados deben ir en `data/processed_results/`. |
 | LED/servo se comporta distinto por versión | Comprueba docs/PINOUT.md: el controlador actualizado usa ánodos LED a GPIO y cátodos a GND común, activos en HIGH según lo reportado. Verifica el tipo y la limitación interna de corriente de los LED antes de energizar; la rutina original ordena 0°/180°. |
 | Compilación ESP32 falla | Verifica FQBN, plataforma ESP32, ESP32Servo y el nombre de carpeta/`.ino`; `compile_all.ps1` compila cinco sketches y no los carga. |
-| ERC encuentra errores | Abre exactamente la hoja y revisa cada violación; el reporte temporal debe permanecer fuera del repositorio. ERC no valida cableado, seguridad ni movimiento físico. |
+| KiCad informa problemas eléctricos | Abre la hoja vigente y revisa cada conexión; ERC no valida cableado, seguridad ni movimiento físico. |
 
 El BOOT y `Servo.detach()` no cortan alimentación de actuadores. No diagnostiques movimiento con la mano puesta ni electrodos conectados sin revisión de seguridad independiente.
