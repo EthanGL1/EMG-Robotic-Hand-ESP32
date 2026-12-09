@@ -41,6 +41,18 @@ La compilación genera binarios locales y no programa la placa. Las pruebas auto
 - Aceptación: cada comando termina con código de salida cero y la suite informa cero fallos. Un resultado satisfactorio solo cubre el alcance sintético o estático indicado arriba.
 - `compile_all.ps1` debe completar los cinco sketches mantenidos sin cargar código. La verificación física, serial, eléctrica y mecánica queda fuera de estas pruebas.
 
+## Integridad y reglas de cambio
+
+- Compara identidad de firmware, CSV y STL con SHA-256 antes de cambiar o distribuirlos. Las fuentes retiradas permanecen recuperables en commits Git anteriores; no sobrescribas ni confundas una copia histórica con la activa.
+- Mantén separados D3/V3, protocolos seriales anteriores, análisis offline y control Modo 3. Registra baud, pines, modo y calibración para la versión concreta; un objetivo configurado no equivale a una medida física.
+- Capturas nuevas van a `data/raw_csv/` y resultados derivados a `data/processed_results/`. El ignore no los agrega automáticamente. Antes de publicar datos humanos, confirma consentimiento y autorización; los cinco CSV versionados son el conjunto de origen de este release.
+- Conserva atribución, alcance de licencia y hashes de CAD. No derives un perfil de laminado o G-code para impresoras no identificadas; calibra en la máquina y con el filamento reales.
+- Distingue prueba sintética, sintaxis, compilación, análisis KiCad y validación física. Ninguna de las primeras demuestra conexiones, aislamiento, seguridad, adquisición, movimiento, ajuste o resistencia.
+- Alimenta servos desde una fuente dimensionada aparte. GPIO0/BOOT y `Servo.detach()` no son corte de potencia ni paro de emergencia.
+- Publica en la rama de trabajo revisada; nunca uses `--force` para actualizarla y no fusiones automáticamente a `main`. Mantén los commits del colaborador y revisa cambios remotos antes de publicar.
+
+El repositorio es público, pero no declara una licencia general de reutilización para el código, los datos, KiCad o los documentos. Consulta `THIRD_PARTY_NOTICES.md` antes de reutilizar materiales.
+
 ## KiCad y mallas
 
     kicad-cli sch erc --severity-all --format json --output "$env:TEMP/emg-mode3-erc.json" "hardware/kicad/current_multigesture/esquematico de la mano.kicad_sch"
@@ -65,4 +77,13 @@ Los nuevos CSV de grabación, metadatos privados, modelos .pt/.pth, resultados d
 
 ## Recuperación de versiones
 
-Selecciona el commit o rama con git log, docs/HISTORICAL_VERSION_TRACEABILITY.md y firmware/CATALOGO_VERSIONES.md. Verifica SHA256SUMS.txt antes de usar una copia histórica y trabaja en un branch separado; no copies versiones retiradas encima de las activas.
+Usa `SCIENTIFIC_STATUS.md` para identificar la procedencia de V4 y `../firmware/CATALOGO_VERSIONES.md` para el inventario de sketches. Las hojas KiCad históricas también se retiraron del árbol activo y sus rutas y hashes constan en `../hardware/kicad/README.md`.
+
+```powershell
+git fetch origin
+git log --all --oneline -- firmware/mode3 hardware/kicad/baseline hardware/kicad/alternate_no_lo
+git show 2936ed0d1b4000f90744262fc04abe9a587568ee:firmware/mode3/v4_baseline/mano_abrir_cerrar_v4_latency/mano_abrir_cerrar_v4_latency.ino
+git show 1c4d2f5b1e874b439b95e684389cd0a9bb2f3b9c:hardware/kicad/baseline/hand_control.kicad_sch
+```
+
+Para V4, el commit histórico es `2936ed0d1b4000f90744262fc04abe9a587568ee`; su ruta y SHA-256 aparecen en `SCIENTIFIC_STATUS.md`. Verifica `SHA256SUMS.txt` cuando corresponda y trabaja en un branch o worktree aislado. No copies archivos recuperados sobre una versión activa. El ZIP de origen del firmware y los documentos privados de contexto no se distribuyen en el repositorio.
