@@ -11,19 +11,15 @@ REQUIRED_DISTRIBUTIONS = ("numpy", "scipy", "matplotlib", "pyserial")
 
 
 def requirements_path_from_project_root() -> str:
-    """Return a portable requirements path for the source or release layout."""
+    """Return the dependency manifest relative to the repository root."""
     script = Path(__file__).resolve()
     for root in script.parents:
         if not (root / "README.md").is_file():
             continue
-        for candidate in (
-            root / "software" / "mode1" / "requirements-mode1.txt",
-            root / "scripts de python" / "requirements-mode1.txt",
-        ):
-            if candidate.is_file():
-                return candidate.relative_to(root).as_posix()
-    return "requirements-mode1.txt"
-
+        candidate = root / "software" / "requirements" / "mode1.txt"
+        if candidate.is_file():
+            return candidate.relative_to(root).as_posix()
+    return "software/requirements/mode1.txt"
 
 def main() -> int:
     """Report missing direct packages and list adapters without opening one."""

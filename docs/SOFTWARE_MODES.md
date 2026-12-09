@@ -1,15 +1,23 @@
-# Software and serial protocol modes
+# Modos de operación y software
 
-## Versioned Mode 1
+## Modo 1 — adquisición principal
 
-`software/mode1/OWO.py` is the recorder for the ESP32 D3/V3 firmware in `firmware/mode1/`. The firmware reads the two configured analog channels on GPIO34 and GPIO35 and emits sequenced D3/V3 frames at 921600 baud. The recorder supports the D3/V3 framing and an explicit legacy three-column line input. It does not control the servos.
+`firmware/mode1/emg_grabar_v3/` transmite tramas D3/V3 de dos canales. `software/mode1/OWO.py` inicia el grabador OWO 3.2.0, valida la trama, visualiza la señal y escribe CSV/JSON en `data/raw_csv/`. No se fija COM; se enumeran puertos y se puede especificar uno en tiempo de ejecución. No conecta a servos.
 
-## Versioned Mode 3
+## Modo 1 — utilidades de protocolo anterior
 
-Mode 3 sketches in `firmware/mode3/` read threshold features from GPIO34 and GPIO35 and drive five servo outputs as one collective action. They use serial diagnostics at 115200 baud. The V1 copies use GPIO26 for lead-off channel 2; V2 through V5 use GPIO27. The exact mapping is in `PINOUT.md`.
+- `firmware/mode1/emg_grabar_text_protocol/` y `software/acquisition/grabar_emg_v2.py` usan protocolo de texto numérico a 921600 baud y guardan CSV raw.
+- `firmware/mode1/emg_ad8232_diagnostic/` permite inspeccionar OUT y LO con monitor serial a 115200 baud.
+- `software/experimental_protocols/grabar_abrir_cerrar.py` organiza una sesión experimental con protocolo de texto.
+- `software/experimental_protocols/owo_multimovement_gui.py` es una GUI de adquisición con protocolo anterior; no sustituye OWO 3.2.0/D3/V3.
+- `software/signal_processing/revisar_calidad.py` es una comprobación de señal anterior que se importa desde los programas de protocolo cuando sus dependencias están instaladas.
 
-## Legacy Windows files
+No combines tasas, serial framing ni firmware entre el D3/V3 y el protocolo numérico.
 
-Python tools under `software/legacy_windows/` and matching sketches under `firmware/legacy_candidates/` preserve earlier line-oriented and control variants. The sketches differ in serial baud, lead-off wiring and servo pin assignments. Use matching firmware and Python versions together. Their source copies are in `reference_originals/windows_source_2026-12-08/`.
+## Modo 2 — procesamiento y modelos
 
-Do not combine the D3/V3 921600-baud protocol with a text diagnostic sketch or a different pin map. A serial monitor and recorder cannot own the same COM port simultaneously.
+`revisar_calidad.py` procesa mediciones de protocolo anterior. `software/machine_learning/modelo_emg_torch.py` acepta una ruta CSV opcional, usa `data/raw_csv/*.csv` como búsqueda por defecto y guarda PNG/PT en `data/processed_results/`. Su validación por filas mezcla intentos del mismo archivo/sujeto; sus resultados no demuestran generalización entre sesiones ni usuarios y no deben presentarse como métrica independiente.
+
+## Modo 3 — controlador autónomo
+
+`collective_open_close_original` es una rutina original de prueba que alterna cinco servos entre 0° y 180° con pausas de 3 s; no lee EMG, LO ni controla individualmente cada dedo. `multigesture_led_controller` es el único firmware de Modo 3 gobernado por EMG: detecta apertura/cierre colectivo, patrones de medio y pulgar, y actualiza LEDs. Ninguno se comunica con OWO ni usa el modelo Torch. Revisa topes y movimiento mecánico antes de alimentar servos, en especial la rutina original de 0°/180°.

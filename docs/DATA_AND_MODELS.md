@@ -1,13 +1,20 @@
-# Data and model availability
+# Datos y modelos
 
-## Raw measurements
+## Grabaciones crudas
 
-Five project CSV recordings are stored under `data/raw_csv/`. Four contain one analog signal channel; one contains flexor and extensor channels. All include timestamps and task labels. Column definitions and row counts are listed in `data/raw_csv/README.md`.
+Los cinco CSV originales se conservan byte a byte en `data/raw_csv/` con hashes y columnas descritos en `data/raw_csv/README.md`. Cuatro usan `t_ms,mV,etiqueta,repeticion`; uno dual usa `t_ms,flexores_mV,extensores_mV,etiqueta,clase_id,repeticion,fase,tiempo_fase_ms`.
 
-The files contain recorded signal samples. They do not by themselves establish electrode placement, sensor calibration, participant-independent performance, a valid clinical measurement, or a model's generalization.
+Los archivos contienen series de EMG con etiquetas de tarea. Sus repeticiones temporales no son sujetos independientes. El dueño del repositorio pidió que este conjunto existente se mantuviera; no se añadieron grabaciones en esta publicación. Los metadatos de consentimiento/ética y la identidad de la persona no se determinan mediante hashes o cabeceras. Revisa autorización antes de publicar cualquier sesión nueva.
 
-## Processed results and models
+## Procesamiento y productos derivados
 
-`data/processed_results/` is the destination for derived tables and figures. A result should identify its source files, software version, processing parameters, units, and evaluation split. No processed metrics or trained model weights are included in the current data package.
+- OWO 3.2.0 captura D3/V3, visualiza y guarda CSV/JSON en `data/raw_csv/`.
+- Las utilidades de texto anteriores guardan datos de adquisición en la misma ubicación mediante `software/project_paths.py`.
+- El modelo Torch toma ruta explícita o busca `emg_*.csv` en `data/raw_csv/`; sus artefactos se guardan en `data/processed_results/`.
+- El directorio de resultados está vacío salvo su README. No se publica modelo entrenado ni métricas nuevas.
 
-The OWO Mode 1 application records and displays EMG data; it does not infer gestures or control the servos. The Mode 3 firmware uses fixed signal thresholds and sends collective open/close commands.
+## Modelo offline
+
+La implementación usa PyTorch para regresión logística o MLP configurable y características por ensayo. `RepeatedStratifiedKFold` divide filas, no grupos de participante/sesión. El filtrado offline bidireccional y la correlación temporal del mismo registro pueden influir en la métrica. Cualquier número histórico de exactitud requiere repetir el análisis con grupos independientes antes de interpretarlo como generalización.
+
+El artefacto `.pt` de entrenamiento no se consume en el firmware. El modo de mano no es un sistema de inferencia Torch.

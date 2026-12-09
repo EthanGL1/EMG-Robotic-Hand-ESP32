@@ -1,10 +1,13 @@
-# Release procedure
+# Revisión de lanzamiento
 
-1. Keep source versions in the existing mode/version directories. Add a new version directory when behavior, pins or protocol change.
-2. Review `git status --short` and stage only release files.
-3. The five approved EMG recordings are explicitly listed in `tools/build_release_manifests.py`. Other CSV files remain excluded unless deliberately added to the release allowlist.
-4. Regenerate `docs/PUBLIC_RELEASE_MANIFEST.csv` and `SHA256SUMS.txt` with `python tools/build_release_manifests.py` after staging the intended files.
-5. Review manifest entries and checksums, commit the release, and record the commit SHA and version tag.
-6. Preserve source originals and previous versions; do not rewrite published Git history.
+1. Ejecuta `git fetch origin` y confirma que el branch del PR sigue siendo el destino.
+2. Revisa `git status`, árbol, cambios y contribuciones desde el último commit. No uses force push/reset.
+3. Comprueba el ZIP y los sketches fuente; coteja hashes y pinout por versión.
+4. Ejecuta tests Python, sintaxis, `pip check` por entorno, compile-all, diagnósticos sin abrir COM, meshes, BOM, KiCad ERC y enlaces internos. Etiqueta cada resultado PASS/FAIL/BLOCKED/NOT RUN con alcance.
+5. Revisa privacidad/licencias, mallas permitidas y exclusiones. Solo los cinco CSV enumerados están aprobados en este índice. Nuevas grabaciones personales no se publican sin autorización.
+6. Prepara el índice Git selectivamente. El generador lee archivos staged; actualiza `docs/PUBLIC_RELEASE_MANIFEST.csv` y `SHA256SUMS.txt`, vuelve a hacer stage y comprueba hashes.
+7. Revisa el diff staged, nombres, secretos, artefactos temporales y conteo de sketches.
+8. Crea un commit con mensaje claro, empuja al branch del PR existente y verifica que el SHA remoto coincide. Mantén el PR abierto y no hagas merge automático.
+9. Actualiza `docs/checkpoints/` y el README local si cambia la versión publicada.
 
-Release manifests describe content and hashes. They do not establish data consent, asset identity, physical validation or regulatory suitability.
+La publicación registra archivos y bytes. No prueba la seguridad, consentimiento, autoría de hardware ni validación física.

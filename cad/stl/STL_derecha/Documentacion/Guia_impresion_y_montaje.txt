@@ -6,7 +6,7 @@ Esta guía ofrece un procedimiento adaptable a distintas impresoras FDM. No es u
 
 El conjunto contiene 23 archivos STL binarios y 48 cuerpos geométricos distribuidos en cuatro carpetas principales y cinco categorías del inventario. Es un conjunto incompleto, no un kit de mano validado mecánicamente. Revisa el manifiesto y el inventario español antes de elegir las piezas. Los STL no declaran unidades; confirma las dimensiones que muestra el laminador con una referencia conocida.
 
-El inventario contiene estimaciones de material basadas en supuestos. No son estimaciones del laminador, consumo medido ni prueba de que se usara un perfil específico. La nota local de preparación anterior se conserva como referencia histórica sin verificar en reference_originals/stl_preparation_2026-12-08/Guia_impresion_y_montaje_original_unverified.txt. Sus valores numéricos no son un perfil vigente ni una recomendación aplicable a cualquier impresora.
+El inventario contiene estimaciones de material basadas en supuestos. No son estimaciones del laminador, consumo medido ni prueba de que se usara un perfil específico. No se adopta ningún perfil numérico local porque no se identificaron impresora, laminador, boquilla instalada ni bobina de filamento verificables. Selecciona los parámetros según la máquina y el material reales.
 
 ## Configura la impresora real
 

@@ -1,8 +1,7 @@
-# Code availability
+# Disponibilidad de código
 
-This repository includes the versioned Arduino sketches and the OWO Mode 1 Python recorder and its synthetic/offline tests. It does not include human recording data, model weights, or a trained classifier.
+El firmware ESP32, los programas Python, los archivos KiCad disponibles, los inventarios y la documentación están organizados en este repositorio. Las dependencias se fijan en software/requirements/.
 
-The project owner explicitly requested publication of these source files to this repository. No general license has been selected for project-authored firmware, Python code, schematics, or documentation. Public visibility alone should not be treated as an open-source grant. The InMoov CC BY-NC 3.0 terms apply only to the meshes identified in cad/stl/README.md. Dependencies must be obtained and used under their own licenses.
+La visibilidad pública no establece por sí sola una licencia general de reutilización del código o de los datos. No se añadió una licencia general del proyecto; consulta docs/THIRD_PARTY_NOTICES.md y cad/stl/README.md para los alcances identificados.
 
-No binary firmware upload, live serial capture, or physical hand test is represented as completed by this release.
-
+Las versiones retiradas de Modo 3 se recuperan desde el historial Git. El controlador original y el controlador multigesto con LEDs son las únicas dos implementaciones Modo 3 del árbol activo. El ZIP original del controlador se mantiene localmente y su hash de origen está documentado en firmware/mode3/multigesture_led_controller/VERSION.md.

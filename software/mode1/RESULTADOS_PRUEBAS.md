@@ -1,14 +1,24 @@
-# Results of the Mode 1 software checks
+# Resultados de verificación del Modo 1
 
-**Recorded:** 8 December 2026 · **Environment:** Windows x64, Python 3.15.2
+**Fecha:** 8 de diciembre de 2026 · **Plataforma:** Windows x64 · **Python principal:** 3.15.2
 
-| Check | Result | Evidence boundary |
+| Verificación | Resultado | Alcance |
 |---|---|---|
-| Python unit suite | 61/61 PASS | Synthetic serial frames and offline fixtures; no participant recording |
-| `doctor.py` with installed direct requirements | PASS | Reported Python/package versions; no serial port detected; no session opened |
-| Missing-dependency path | PASS | `python -S doctor.py` returned exit code 2 and displayed the requirements install command |
-| OWO `--version`, `--help`, `--list-ports` | PASS | Port enumeration found no device; no serial session opened |
-| Firmware compile | 7/7 PASS | Arduino CLI / ESP32 toolchain; no firmware uploaded |
-| Legacy candidate compile | 5/5 PASS | Five local Arduino sketches built with the ESP32 toolchain; no firmware uploaded |
+| Suite automatizada del grabador D3/V3 | PASS — 61/61 | Marcos seriales sintéticos, parsers, exportación y manejo de errores; sin señal ni participantes |
+| Pruebas de herramientas del repositorio | PASS — 9/9 | Manifiestos, contrato estático de Modo 3 y rutas de datos |
+| Sintaxis Python | PASS — 15/15 archivos | Análisis AST de los archivos del proyecto; se excluyeron entornos virtuales y cachés |
+| Compilación de firmware mantenido | PASS — 5/5 | ESP32 core y ESP32Servo disponibles; ninguno fue cargado a una placa |
+| OWO 3.2.0 `--version`, `--help`, `--list-ports` | PASS | Enumeración sin dispositivo; ningún puerto fue abierto |
+| `doctor.py` | PASS | Dependencias directas detectadas: NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2 y pyserial 3.5 |
+| `pip check` del Python base y `.venv-mode1` | PASS | No se detectaron dependencias rotas |
+| `pip check` del entorno de análisis | PASS | CPython 3.12.16, 29 dependencias fijadas; NumPy 2.2.6, pandas 2.2.3, SciPy 1.15.3, scikit-learn 1.7.2, Matplotlib 3.10.3 y PyTorch 2.7.1 |
+| Verificación de las 23 mallas STL | PASS | 48 cuerpos geométricos, 449 048 triángulos binarios y 22 454 332 bytes |
+| Ancho de columnas de BOM | PASS | 18 filas de componentes, 10 columnas consistentes |
+| ERC KiCad — esquemático base | FAIL | 38 violaciones registradas; requiere resolución eléctrica y de símbolos |
+| ERC KiCad — variante sin LO | FAIL | 48 violaciones registradas; requiere resolución eléctrica y de símbolos |
+| Adquisición con AD8232 / electrodos | NOT RUN | No se conectó hardware durante este cierre |
+| Movimiento de servos, impresión y validación mecánica | NOT RUN | No se accionaron actuadores ni se imprimieron piezas |
 
-These checks do not test a connected AD8232, electrode contact, physical sample rate, analog calibration, signal quality, servos, hand motion, electrical isolation, actuator power, physical latency, or human-use safety. Linux and macOS were not tested. Use the commands in `../../docs/REPRODUCIBILITY.md` and review `../../docs/ENGINEERING_PILLARS.md` for limitations.
+Las pruebas automatizadas verifican lógica de software bajo fixtures sintéticos. No validan la señal analógica, tasa de muestreo física, calidad de contacto, seguridad eléctrica, fuerza, precisión angular, latencia extremo a extremo ni uso humano. Consulta [reproducibilidad](../../docs/REPRODUCIBILITY.md), [estado científico](../../docs/SCIENTIFIC_STATUS.md) y [problemas conocidos](../../docs/KNOWN_ISSUES.md).
+
+El repositorio mantiene cinco sketches: tres utilidades/adquisición del Modo 1 y dos controladores independientes del Modo 3. Las versiones retiradas se recuperan desde el historial Git; no se compilaron como parte de este conjunto activo.

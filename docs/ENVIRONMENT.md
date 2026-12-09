@@ -1,17 +1,22 @@
-# Development environment
+# Entorno y dependencias
+
+## Firmware
+
+- Arduino CLI y plataforma `esp32:esp32`; los sketches Modo 3 requieren ESP32Servo.
+- `firmware/compile_all.ps1` compila los cinco sketches mantenidos con el FQBN `esp32:esp32:esp32` por defecto. La compilación no identifica la variante física de la placa ni carga el binario.
+- KiCad CLI se usa para la revisión ERC. Registra versión y resultados por archivo; ERC no equivale a validación del circuito físico.
 
 ## Python
 
-Mode 1 uses CPython 3.15.2 on Windows with direct dependencies listed in `software/mode1/requirements-mode1.txt`. The recorded package versions are NumPy 2.5.4, SciPy 1.18.1, Matplotlib 3.11.2, and pyserial 3.5. This file is a direct dependency list, not a transitive lock.
+Las dependencias se separan por función:
 
-The Windows legacy acquisition and analysis scripts target CPython 3.12 x64. Install their pinned packages from `software/requirements.txt` in a separate environment because the dependency sets and supported Python versions differ.
+- Modo 1: `software/requirements/mode1.txt` (NumPy, SciPy, Matplotlib, pyserial).
+- Herramientas de análisis/modelo anterior: `software/requirements/legacy-research.txt` (pandas, scikit-learn, PyTorch y herramientas de señal/gráficas).
 
-## Arduino
+Usa un entorno virtual por manifest. Los pinning y versiones exactas se encuentran en esos archivos. Los comandos de Windows están documentados en `USER_GUIDE.md`; no existe una carpeta de software separada por sistema operativo.
 
-The versioned firmware compile target uses Arduino CLI 1.6.0, Espressif ESP32 platform 4.0.0, board FQBN `esp32:esp32:esp32`, and ESP32Servo 6.0.0. Run `firmware/compile_all.ps1` to compile the seven versioned sketches. The five legacy sketches are not included in that compile command.
+## Salidas y puertos
 
-Compilation checks source/build compatibility only. It does not upload firmware or verify the physical board, sensor wiring, sampling rate, servo power, or motion.
+Las rutas centrales se definen en `software/project_paths.py`. Cada aplicación de adquisición selecciona el puerto en ejecución o permite especificarlo; la enumeración de puertos no implica apertura. Cierra Monitor Serie antes de iniciar un programa que adquiera datos.
 
-## KiCad and mechanics
-
-Editable schematic/project sources are in `hardware/kicad/`. Use a KiCad version that can open the source files and record it with any generated reports. The STL files are in `cad/stl/`; the print guide describes a general FDM workflow. Printer-specific settings must be selected in the slicer for the actual machine, nozzle and filament.
+La versión comprobada de Python y los resultados de `pip check`, tests y compilación se registran en `docs/checkpoints/CHECKPOINT_29_RECONCILIATION.md`. No instales versiones de paquetes en el entorno del usuario como parte de esta guía sin revisar el manifest correspondiente.
