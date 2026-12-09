@@ -9,7 +9,7 @@
 
 ## Datos, hardware y licencias
 
-- No publiques CSV humanos, metadatos reidentificables ni resultados a nivel de participante sin permiso verificable de redistribución. Los CSV dentro de `data/raw_csv/` se ignoran por Git.
+- No publiques CSV humanos, metadatos reidentificables ni resultados a nivel de participante sin permiso verificable de redistribución. Solo los cinco archivos originales autorizados están incluidos; las nuevas capturas en `datos/datos_originales/` se ignoran por Git.
 - Conserva las atribuciones de terceros y declara el alcance de las licencias. No atribuyas una licencia a datos, código o esquemáticos si no está documentada.
 - Antes de energizar, revisa la limitación de corriente de los LEDs, la alimentación de los servos y el paro físico. Una revisión de archivos no confirma seguridad eléctrica ni mecánica.
 
