@@ -1,7 +1,9 @@
-# Scientific status
+# Scientific and engineering scope
 
-This repository is an engineering snapshot, not a scientific validation package. It includes firmware, acquisition software and synthetic tests, a schematic, upstream mechanical meshes, and documentation. It excludes source participant records and the internal article.
+The repository describes an experimental EMG robotic-hand implementation. The available evidence supports software configuration, offline processing examples and firmware build information. It does not establish clinical validity or participant-independent gesture recognition.
 
-The Mode 3 V4 implementation uses threshold-based collective open/close commands. The V5 sketch is a separate sensitivity candidate compiled from source; it has not been uploaded or physically evaluated. Existing manuscript results refer to V4. The 129 ms threshold-to-fifth-`Servo.write` interval is derived from configured/source timing and must not be described as measured physical latency.
+Mode 3 V4 applies fixed thresholds to two EMG channels and commands five servos collectively. V5 is a separate parameter candidate. The approximately 129 ms threshold-to-final-servo-command interval derived from V4 source timing is not a measured signal-to-motion latency.
 
-The robotic hand's joint-level degrees of freedom, range of motion, tendon force, torque, servo stall current, sampling performance, electrical isolation, repeatability, and human-use safety have not been measured in the verified release evidence. Human anatomical ranges in `ENGINEERING_PILLARS.md` are literature comparators, not device results. Reuse requires independent review of the original references and hardware.
+The CSV recordings in `data/raw_csv/` are repeated samples from recorded sessions. They do not provide an independent test cohort. No model weights or held-out participant evaluation are packaged here.
+
+The system has not been validated for medical use, prosthetic use, electrical isolation, electrode safety, physical latency, force, torque, or repeated mechanical loading.

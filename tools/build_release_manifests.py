@@ -24,15 +24,19 @@ MANIFEST_COLUMNS = (
 )
 PUBLIC_INVENTORY_CSVS = frozenset(
     {
-        "cad_stl/MANIFEST.csv",
-        "cad_stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv",
-        "cad_stl/STL_derecha/Documentacion/Inventario_STL.csv",
+        "cad/stl/MANIFEST.csv",
+        "cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv",
+        "cad/stl/STL_derecha/Documentacion/Inventario_STL.csv",
         "docs/BOM.csv",
-        "docs/EXCLUDED_FILES.csv",
         "hardware/bom/BOM.csv",
+        "data/raw_csv/emg_20261124_095357.csv",
+        "data/raw_csv/emg_20261124_095444.csv",
+        "data/raw_csv/emg_20261124_134402.csv",
+        "data/raw_csv/emg_20261124_163514.csv",
+        "data/raw_csv/emg_dual_20261124_174114.csv",
     }
 )
-PUBLIC_MEDIA_FILES = frozenset({"cad_stl/STL_derecha/Documentacion/Inventario_visual_STL.png"})
+PUBLIC_MEDIA_FILES = frozenset({"cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png"})
 BLOCKED_DIRECTORY_NAMES = frozenset(
     {
         ".git",
@@ -123,28 +127,35 @@ def digest(path: Path) -> str:
 
 
 def classify(relative: str) -> tuple[str, str, str, str]:
-    if relative.startswith("cad_stl/STL_derecha/") and relative.lower().endswith(".stl"):
+    if relative.startswith("cad/stl/STL_derecha/") and relative.lower().endswith(".stl"):
         return (
             "THIRD_PARTY_CAD_MESH",
             "CC BY-NC 3.0 scoped to attributed InMoov-derived meshes",
             "PUBLIC_PACKAGE",
-            "See cad_stl/README.md; local changes and physical-fit limits are disclosed",
+            "See cad/stl/README.md; local changes and physical-fit limits are disclosed",
         )
-    if relative.startswith(("firmware/", "software_emg/")):
+    if relative.startswith("data/raw_csv/"):
+        return (
+            "PROJECT_RAW_SIGNAL_DATA",
+            "No blanket data reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
+            "PUBLIC_PACKAGE",
+            "Project sEMG measurements; column definitions are documented in data/raw_csv/README.md",
+        )
+    if relative.startswith(("firmware/", "software/", "reference_originals/")):
         return (
             "PROJECT_SOFTWARE_SOURCE",
             "No blanket reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
             "PUBLIC_PACKAGE",
-            "Source snapshot; do not infer a license from repository visibility",
+            "Project source; do not infer a license from repository visibility",
         )
-    if relative.startswith("hardware/kicad_schematic/"):
+    if relative.startswith("hardware/kicad/"):
         return (
             "PROJECT_EDITABLE_SCHEMATIC_SOURCE",
             "No blanket reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
             "PUBLIC_PACKAGE",
-            "Editable source only; diagram exports omitted and physical wiring unverified",
+            "Editable KiCad source; physical wiring unverified",
         )
-    if relative.startswith(("docs/", "cad_stl/", "hardware/", "experimental_data/", "tools/")) or relative in {
+    if relative.startswith(("docs/", "cad/", "hardware/", "data/", "tools/")) or relative in {
         "README.md",
         "CHANGELOG.md",
     }:
@@ -152,7 +163,7 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PROJECT_DOCUMENTATION_OR_DATA_INVENTORY",
             "No blanket reuse license stated; see docs/THIRD_PARTY_NOTICES.md",
             "PUBLIC_PACKAGE",
-            "Documentation or non-participant inventory; no raw participant files included",
+            "Engineering documentation, processed results, or inventory",
         )
     return (
         "PROJECT_CONFIGURATION",

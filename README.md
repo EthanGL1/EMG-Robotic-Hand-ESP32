@@ -1,79 +1,126 @@
 # EMG Robotic Hand ESP32
 
-This repository is a versioned engineering handoff for a two-channel surface electromyography (sEMG) robotic-hand prototype. It contains the recorded Mode 1 acquisition software, Mode 3 collective control versions, editable KiCad schematic sources, a selected InMoov-derived mechanical set, and evidence-bounded documentation.
+Repositorio de ingeniería para una mano robótica experimental controlada con sEMG. Incluye firmware ESP32/Arduino versionado, software de adquisición y análisis en Python, esquemáticos KiCad, mallas STL seleccionadas, grabaciones CSV y guías de uso.
 
-This prototype is not a medical device, validated prosthesis, clinical controller, or safety certification.
+El sistema no es un dispositivo médico ni una prótesis validada. Las tablas de pines describen cada sketch; no sustituyen la comprobación de continuidad, alimentación, aislamiento y límites eléctricos del hardware real.
 
-## Current release
+## Estructura del repositorio
 
-- **Mode 1:** ESP32 D3/V3 acquisition firmware and OWO Python 3.2.0 recorder. The offline suite was rerun during this repository reconciliation; its synthetic results do not establish live acquisition or physical performance. See software_emg/mode1/RESULTADOS_PRUEBAS.md and docs/ENVIRONMENT.md.
-- **Mode 3:** V1 through V4 collective open/close versions and a separate V5 sensitivity candidate. V4 remains the manuscript baseline. V5 is compile-only and has no physical validation.
-- **Local source reconciliation:** the supplied Windows folder contains unversioned legacy scripts/sketches and five private CSV recordings. Its code uses a different serial protocol and pin/baud combinations, so it was documented as a candidate and did not replace the versioned release. See [docs/LOCAL_SOURCE_RECONCILIATION.md](docs/LOCAL_SOURCE_RECONCILIATION.md). CSV file hashes were used only for private inventory; sample values were not decoded or published.
-- **Mechanical files:** 23 binary STL files under cad_stl/STL_derecha, arranged in four top-level folders and five inventory categories. The files contain 48 geometric mesh bodies. This is a selected, incomplete set without validated fit, complete assembly, parametric CAD, STEP, 3MF, or G-code.
-- **Printing:** cad_stl/PRINTING_GUIDE.md gives a cross-printer workflow and labels the local PLA profile as a starting reference. The printer, slicer, filament brand, and machine-specific profile were not supplied.
-- **Electronics and materials:** hardware/bom/BOM.csv records reported, configured, required, and unknown items separately. Actual component identities and a complete cost total remain unverified.
-- **KiCad:** two editable schematic variants remain under hardware/kicad_schematic. Exported diagram files are not part of this release. The text-only pin assignments and BOM are not verified wiring or a production-ready board.
-- **Experimental data:** participant-level and partial EMG recordings, participant metadata, photographs, the original ZIP, the internal manuscript, and third-party PDFs are excluded. See experimental_data/README.md and docs/DATA_AND_MODELS.md.
-
-## Start here
-
-Read docs/PROJECT_STATUS.md, docs/ENGINEERING_PILLARS.md, docs/PINOUT.md, docs/DATA_AND_MODELS.md, docs/REPRODUCIBILITY.md, docs/LOCAL_SOURCE_RECONCILIATION.md, and docs/CONTRIBUTION_RECONCILIATION.md. For printing and assembly preparation, read cad_stl/PRINTING_GUIDE.md and cad_stl/README.md. For electronics, materials, and cost limitations, read hardware/bom/README.md.
-
-## Modes and configured signal map
-
-Mode 1 acquires two AD8232 channels through the ESP32 and OWO; it does not control the servos. Mode 3 is separate threshold-based firmware that sends collective open/close commands to five servo signals. The following pins are transcribed from firmware source and are **not a verified wiring diagram**:
-
-| Function | Mode 1 D3/V3 | Mode 3 V4 |
-|---|---:|---:|
-| Flexor ADC / channel 1 OUT | GPIO34 | GPIO34 |
-| Extensor ADC / channel 2 OUT | GPIO35 | GPIO35 |
-| LO+ / LO- channel 1 | Not read | GPIO32 / GPIO33 |
-| LO+ / LO- channel 2 | Not read | GPIO25 / GPIO27 |
-| Thumb servo signal | None | GPIO23 |
-| Index servo signal | None | GPIO22 |
-| Middle servo signal | None | GPIO21 |
-| Ring servo signal | None | GPIO19 |
-| Little-finger servo signal | None | GPIO18 |
-| Serial target | 921600 baud | 115200 baud |
-
-For Mode 1, the local connection note reports AD8232 modules on 3.3 V and shared ESP32 ground, but exact breakout labels, SDN behavior, electrical isolation, and physical continuity remain unverified. Servo power requires a separate supply sized for the actual actuators; never power the servos from the ESP32 logic rail. The BOOT input on GPIO0 detaches PWM signals and is not a power-cut emergency stop. See docs/PINOUT.md and docs/KNOWN_ISSUES.md before bench work.
-
-## Windows installation and execution
-
-The recorded environment is Windows 11 x64 with Python 3.15.2. Create an isolated environment and install only the pinned direct dependencies for the supported recorder:
-
-```powershell
-py -3.15 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r "software_emg\mode1\requirements-mode1.txt"
-python "software_emg\mode1\OWO.py" --version
-python "software_emg\mode1\OWO.py" --help
-python "software_emg\mode1\OWO.py" --list-ports
+```text
+firmware/
+  mode1/                         Adquisición D3/V3
+  mode3/                         Control colectivo V1–V5
+  legacy_candidates/             Sketches Windows conservados como variantes
+  CATALOGO_VERSIONES.md
+  compile_all.ps1
+reference_originals/
+  windows_source_2026-12-08/     Copias originales de scripts, notas y sketches
+hardware/
+  kicad/                         Fuentes editables .kicad_sch/.kicad_pro
+  bom/                           Lista de componentes y materiales
+cad/
+  stl/                           23 mallas STL seleccionadas y guías de impresión
+software/
+  mode1/                         OWO 3.2.0 y grabador EMG v3
+  legacy_windows/                Scripts de adquisición/análisis Windows
+  requirements.txt               Dependencias fijadas para las herramientas legacy
+data/
+  raw_csv/                       Cinco grabaciones sEMG de origen
+  processed_results/             Destino documentado de resultados procesados
+docs/
+  diagrams/                      Arquitectura técnica en Mermaid
+  ...                            Pinout, montaje, seguridad y reproducibilidad
+tools/
+  build_release_manifests.py
+  tests/
 ```
 
-`--list-ports` lists available adapters without opening one. To record, close Arduino Serial Monitor and any other serial client, then launch `python "software_emg\mode1\OWO.py"` and follow its prompts using a pseudonymous session ID. The ESP32 and its sketch must match the selected Mode 1 protocol. For a compile-only firmware check, run `powershell -ExecutionPolicy Bypass -File "firmware\compile_all.ps1"`; this does not upload firmware. Linux/macOS execution and live acquisition were not validated.
+`reference_originals/windows_source_2026-12-08/` conserva una copia sin editar del código y las notas entregadas en la carpeta fuente. Las grabaciones originales se encuentran una sola vez en `data/raw_csv/`. No se encontró un modelo CAD paramétrico, STEP, perfil de laminado específico de impresora ni G-code.
 
-## Offline Mode 1 checks
+## Modos de operación
 
-The offline test report and direct dependency list are in software_emg/mode1. The 61 recorder tests and three manifest tests passed in this reconciliation using synthetic fixtures. They do not require a serial board and do not validate live sampling, signal quality, electrodes, hand movement, or actuation.
+| Modo | Firmware | Función | Enlace serie | Software |
+|---|---|---|---|---|
+| Modo 1 | D3/V3 | Adquiere dos canales sEMG; no mueve servos | USB/UART, 921600 baud | `software/mode1/OWO.py` |
+| Modo 3 | V1–V5 | Umbrales EMG y apertura/cierre colectivos con cinco señales de servo | USB/UART, 115200 baud | Monitor serie para diagnóstico |
+| Legacy Windows | Sketches dentro de `firmware/legacy_candidates/` | Variantes históricas de adquisición, un servo, cinco servos o LEDs | 115200 o 921600 baud según sketch | Scripts en `software/legacy_windows/` |
 
-## Release integrity
+Modo 1 y Modo 3 son configuraciones distintas. Los archivos legacy se incluyen para conservar y documentar las variantes de la fuente; no se intercambian automáticamente con D3/V3 o V4.
 
-Stage only reviewed public files before running `python tools/build_release_manifests.py` from this directory. The generator uses paths in the Git index, not a recursive scan of the working folder; ignored and untracked local files are excluded. Arbitrary CSV, JSON, archives, office documents, media, and model/data binaries are also blocked unless the path is explicitly allowlisted in the script. Inspect staged paths first so private data cannot enter the index. It regenerates `docs/PUBLIC_RELEASE_MANIFEST.csv` and `SHA256SUMS.txt` from the same tracked-file inventory. The selected 23 STL hashes and mesh counts are also summarized in `cad_stl/MANIFEST.csv`.
+## Tabla de conexiones por versión
 
-## Safety and evidence limits
+Las asignaciones corresponden al código fuente de cada sketch. Confirma el modelo exacto de ESP32 y las etiquetas de los breakout AD8232 antes de cablear.
 
-- The controller sends five servo commands collectively. It does not provide five independently controlled fingers or a trained gesture classifier.
-- V4's approximately 129 ms threshold-to-final Servo.write value is derived from source timing. It is not measured sEMG-to-motion latency. A one-second refractory period can delay opening.
-- The BOOT action detaches servo control signals. It does not disconnect actuator power or act as an electrical emergency stop.
-- Servo power topology, common-ground continuity, isolation, electrode current limits, and stall current were not physically verified. Size and check the servo supply for the actual actuators and wiring; never power servos from ESP32 logic rails.
-- No hand motion, force, torque, joint angle, repeatability, physical latency, or human-use safety result is claimed.
-- Do not connect electrodes to a person or power the mechanism based on this repository alone.
+| Versión | AD8232 OUT | LO+ canal 1/2 | LO− canal 1/2 | Señales de servo | BOOT | Serie |
+|---|---|---|---|---|---|---|
+| Modo 1 D3/V3 | Flexores GPIO34; extensores GPIO35 | No leídos | No leídos | Ninguna | — | 921600 |
+| Modo 3 V1 (dos copias) | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO26 | Pulgar 23, índice 22, medio 21, anular 19, meñique 18 | GPIO0 | 115200 |
+| Modo 3 V2, V3, V4 y V5 | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO27 | Pulgar 23, índice 22, medio 21, anular 19, meñique 18 | GPIO0 | 115200 |
+| Legacy `emg_grabar` | GPIO34 / GPIO35 | No leídos | No leídos | Ninguna | — | 921600, línea CSV de 3 columnas |
+| Legacy `emg_ad8232` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | Ninguna | — | 115200 |
+| Legacy `mano_emg_1servo` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | Un servo en GPIO23 | GPIO0 | 115200 |
+| Legacy `mano_emg_servos` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | Pulgar 22, índice 27, medio 26, anular 25, meñique 21 | GPIO0 | 115200 |
+| Legacy `Mano_EMG_Original_LEDS` | GPIO34 / GPIO35 | No leídos | No leídos | Pulgar 23, índice 22, medio 21, anular 19, meñique 18 | GPIO0 | 115200; LEDs 32, 33, 26, 27 y 14 |
 
-## Rights and redistribution
+En los modos con servos, las salidas están controladas colectivamente; no representan dedos independientemente controlados. GPIO0 desconecta/activa señales PWM según el firmware, pero no corta la alimentación de los actuadores ni es un paro de emergencia eléctrico.
 
-The InMoov-derived STL assets carry the attribution and non-commercial notice documented in cad_stl/README.md and docs/THIRD_PARTY_NOTICES.md. That notice does not license the project's firmware, Python code, schematics, or other documents. InMoov endorsement is not implied. Third-party dependencies retain their own terms.
+## Instalación y ejecución en Windows
 
-## Citation and snapshot
+### Modo 1: OWO D3/V3
 
-This documentation snapshot is dated 8 December 2026. No DOI or publication citation exists for this prototype. Sources and scope notes are in docs/REFERENCES.md.
+El entorno versionado de este modo usa Python 3.15.2 y dependencias fijadas en `software/mode1/requirements-mode1.txt`.
+
+```powershell
+py -3.15 -m venv .venv-mode1
+.\.venv-mode1\Scripts\Activate.ps1
+python -m pip install -r software\mode1\requirements-mode1.txt
+python software\mode1\OWO.py --version
+python software\mode1\OWO.py --help
+python software\mode1\OWO.py --list-ports
+```
+
+Carga el sketch D3/V3 correspondiente. Cierra Arduino Serial Monitor y cualquier aplicación que tenga abierto el mismo puerto antes de iniciar la adquisición. La detección de puertos no fija un COM concreto.
+
+### Herramientas legacy de Windows
+
+Los scripts originales indicaban Python 3.12 de 64 bits. `software/requirements.txt` fija las dependencias de adquisición y análisis de esas herramientas.
+
+```powershell
+py -3.12 -m venv .venv-legacy
+.\.venv-legacy\Scripts\Activate.ps1
+python -m pip install -r software\requirements.txt
+python software\legacy_windows\OWO_legacy.py
+python software\legacy_windows\grabar_emg_v2.py
+python software\legacy_windows\grabar_abrir_cerrar.py
+python software\legacy_windows\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
+```
+
+El software puede enumerar los adaptadores disponibles. Selecciona el puerto real que muestre Windows; cierra el monitor serie antes de grabar. Los modos de adquisición legacy producen el protocolo de línea de su sketch y no el framing D3/V3 con CRC.
+
+### Compilar firmware
+
+Con Arduino CLI, el core ESP32 y ESP32Servo instalados, desde PowerShell en la raíz:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
+```
+
+El script compila las siete versiones de la línea principal. No carga firmware a la placa. Los candidatos legacy se compilan por separado y no se incluyen en ese comando.
+
+## Datos
+
+`data/raw_csv/` contiene las cinco grabaciones de origen con las columnas y etiquetas originales. `data/processed_results/` es el destino para salidas derivadas; no se añadieron resultados calculados que no estuvieran disponibles en la carpeta fuente. Consulta `data/raw_csv/README.md` y `docs/DATA_AND_MODELS.md` para el esquema.
+
+## Hardware y seguridad
+
+- Los módulos AD8232 y el ESP32 deben conectarse según la hoja de datos del módulo y la placa exactos. El uso de 3.3 V y tierra común está descrito como configuración de referencia; verifica cada breakout.
+- Alimenta los servos desde una fuente separada dimensionada para los actuadores y conecta las tierras según el diseño verificado. No alimentes servos desde el pin 3V3 del ESP32.
+- Retira la alimentación del actuador antes de ajustar tendones o partes mecánicas. GPIO0 no es un corte de potencia.
+- No conectes electrodos a una persona ni uses la mano como dispositivo clínico basándote solo en este repositorio.
+- Las 23 mallas STL son una selección incompleta; no se ha validado ajuste, holgura, recorrido de tendones o montaje completo.
+
+Consulta [docs/PINOUT.md](docs/PINOUT.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), [cad/stl/PRINTING_GUIDE.md](cad/stl/PRINTING_GUIDE.md) y [hardware/bom/README.md](hardware/bom/README.md) antes de preparar el montaje.
+
+## Atribución y licencias
+
+Las mallas derivadas de InMoov se atribuyen a Gaël Langevin / InMoov bajo CC BY-NC 3.0, con el alcance descrito en [cad/stl/README.md](cad/stl/README.md) y [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md). Esa licencia no se extiende automáticamente al firmware, software, esquemáticos, datos ni documentación del proyecto.

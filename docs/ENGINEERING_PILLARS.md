@@ -11,7 +11,7 @@ The release contains a selected set of 23 local STL files, 48 geometric mesh bod
 | Part group | Upstream guidance | Local print record |
 |---|---|---|
 | Covers, palm cover, finger tips | InMoov Hand i2 page: up to 0.25 mm resolution, 30% infill, 2 mm wall; support required; raft if needed by the printer | PLA/20% gyroid is a local material estimate; no actual spool, printer, slicer, or completed print record is identified |
-| Hand, fingers, pulley, adapter, transmission, forearm, wrist | Use part-specific upstream orientation/support guidance when available; do not transfer upstream settings as local observations | A starting reference is recorded in `cad_stl/PRINTING_GUIDE.md`: 0.20 mm hand/adapter/covers/forearm, 0.16 mm pulleys/transmission/wrist, 4–5 walls, and ≥0.8 mm top/bottom. Machine-specific temperatures, support, orientation, and fit remain unverified |
+| Hand, fingers, pulley, adapter, transmission, forearm, wrist | Use part-specific upstream orientation/support guidance when available; do not transfer upstream settings as local observations | A starting reference is recorded in `cad/stl/PRINTING_GUIDE.md`: 0.20 mm hand/adapter/covers/forearm, 0.16 mm pulleys/transmission/wrist, 4–5 walls, and ≥0.8 mm top/bottom. Machine-specific temperatures, support, orientation, and fit remain unverified |
 
 The upstream values are references only. The local values describe an estimate and preparation starting point, not settings proven on a particular printer or completed print. STL units are not encoded by the file format; verify the slicer's reported dimensions before printing.
 

@@ -11,5 +11,5 @@ These sources provide context for the project and for the upstream mechanical as
 7. TowerPro. SG90 Analog Servo. Manufacturer page: https://towerpro.com.tw/product/sg90-analog/. It is not a verified specification for the local servo marked SG90N.
 8. InMoov. Download page and related body-part/wrist assets: https://inmoov.fr/download/. Used to scope attribution for selected forearm and wrist parts; it does not establish exact local-file identity.
 
-The project bibliography and DOI verification are maintained privately in the local audit. No third-party article PDF is redistributed here.
+No third-party article PDF is redistributed in this repository.
 

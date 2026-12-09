@@ -1,8 +1,19 @@
 # Firmware
 
-The catalogue lists seven distinct release sketches: one Mode 1 D3/V3 acquisition firmware and six Mode 3 hand-control sources, including two V1 copies with different hashes. Each sketch has its own directory. Mode 3 V4 is the manuscript baseline; V5 is a separate compile-only candidate. Four unversioned sketches in the separately reviewed local source bundle were not added because they use different baud rates, pin assignments, and text protocols; see `../docs/LOCAL_SOURCE_RECONCILIATION.md`.
+## Versioned firmware
 
-The control firmware depends on Arduino ESP32 platform 4.0.0 and ESP32Servo 6.0.0 in the recorded environment. No sketch was uploaded to a board in this migration. Check the exact board variant and pinout before compiling or wiring.
+Seven sketches form the compile set: one Mode 1 D3/V3 acquisition sketch and six Mode 3 control sources. The two V1 sources are retained as separate historical files. Mode 3 V4 is the reference controller; V5 is a separate sensitivity/angle candidate.
 
-The BOOT input in V4 calls Servo.detach(); it does not disconnect actuator power. The five servos receive collective open/close commands. Do not describe this behavior as independent finger control or as a verified emergency stop.
+Run the compile set from the repository root with:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
+```
+
+The script compiles the versioned sketches only. It does not upload to a board or verify wiring and physical motion.
+
+## Legacy Windows sketches
+
+Five additional source sketches are preserved in `legacy_candidates/mode1/` and `legacy_candidates/mode3/`. They use alternate serial framing, lead-off and servo pin maps. Their exact pin settings are listed in `../docs/PINOUT.md`. Select the matching Python script in `../software/legacy_windows/` when using one of these legacy protocols.
+
+Do not mix firmware modes or infer wiring from a filename. Verify the actual ESP32 board and sensor breakout before connection. See `CATALOGO_VERSIONES.md` for the versioned sketches and source hashes.

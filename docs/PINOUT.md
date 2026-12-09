@@ -1,39 +1,33 @@
-# Pin assignments
+# Pin assignments by firmware version
 
-**Status:** software-configured pins transcribed from source code. This is not a validated wiring table. The KiCad schematic has unresolved ERC findings and physical continuity was not checked.
+Pin assignments below are read from the corresponding source files. They describe software configuration and do not establish the physical wiring of any particular ESP32 or AD8232 breakout.
 
-## Mode 1: acquisition firmware D3/V3
+## Versioned firmware
 
-| Function | ESP32 pin | Notes |
-|---|---:|---|
-| Flexor-channel ADC input | GPIO34 | AD8232 OUT is the configured input. |
-| Extensor-channel ADC input | GPIO35 | AD8232 OUT is the configured input. |
-| Serial data | USB/UART | D3/V3 firmware target is 921600 baud. |
-| Servos | None | Acquisition-only firmware. |
-| LO+/LO- | None | Acquisition-only firmware does not read these pins. |
+| Firmware | EMG OUT | LO+ channel 1/2 | LO− channel 1/2 | Servo signals (thumb, index, middle, ring, little) | BOOT | Serial |
+|---|---|---|---|---|---|---|
+| Mode 1 D3/V3 | GPIO34 / GPIO35 | Not read | Not read | None | — | 921600 baud |
+| Mode 3 V1 original and historical | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO26 | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | GPIO0 | 115200 baud |
+| Mode 3 V2, V3, V4, V5 | GPIO34 / GPIO35 | GPIO32 / GPIO25 | GPIO33 / GPIO27 | GPIO23 / GPIO22 / GPIO21 / GPIO19 / GPIO18 | GPIO0 | 115200 baud |
 
-The code configures 12-bit ADC conversion and a target 1 kHz paired frame rate; the actual rate, channel skew, analog scaling, and data loss require measurement.
+V1 uses GPIO26 for LO− channel 2. V2 through V5 use GPIO27. V5 changes angle and sensitivity parameters; it remains a separate candidate. Mode 3 sends collective hand commands, not independent finger commands.
 
-The latest project wiring note records two AD8232 breakouts powered from 3.3 V and common ESP32 ground, with each OUT assigned to its ADC input above. It lists two three-lead sets for six electrode positions, but does not identify the actual module or lead connector. It says LO+/LO− are unused; SDN may be left open only when a pull-up is confirmed on the exact breakout, otherwise it must be held high as that module specifies. These are recorded connection intentions, not a checked wiring harness. Confirm labels and datasheets for the exact board and breakout. This text replaces a rendered connection diagram; it does not establish electrical safety or authorize connection to a person.
+## Legacy Windows sketches
 
-## Mode 3: hand-control firmware V4
+| Sketch | EMG OUT | LO+ | LO− | Servo/LED signals | Serial |
+|---|---|---|---|---|---|
+| `emg_grabar` | GPIO34 / GPIO35 | Not read | Not read | None | 921600 baud, three-column line protocol |
+| `emg_ad8232` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | None | 115200 baud |
+| `mano_emg_1servo` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | One servo: GPIO23 | 115200 baud |
+| `mano_emg_servos` | GPIO34 / GPIO35 | GPIO32 / GPIO18 | GPIO33 / GPIO19 | Five servos: GPIO22 / GPIO27 / GPIO26 / GPIO25 / GPIO21 | 115200 baud |
+| `Mano_EMG_Original_LEDS` | GPIO34 / GPIO35 | Not read | Not read | Servos 23/22/21/19/18; LEDs 32/33/26/27/14 | 115200 baud |
 
-| Function | ESP32 pin | Notes |
-|---|---:|---|
-| EMG channel 1 | GPIO34 | Configured ADC input. |
-| EMG channel 2 | GPIO35 | Configured ADC input. |
-| LO+ channel 1 | GPIO32 | Configured digital input; physical connection unverified. |
-| LO- channel 1 | GPIO33 | Configured digital input; physical connection unverified. |
-| LO+ channel 2 | GPIO25 | Configured digital input; physical connection unverified. |
-| LO- channel 2 | GPIO27 | Configured digital input; physical connection unverified. |
-| Thumb servo signal | GPIO23 | Software assignment. |
-| Index servo signal | GPIO22 | Software assignment. |
-| Middle servo signal | GPIO21 | Software assignment. |
-| Ring servo signal | GPIO19 | Software assignment. |
-| Little-finger servo signal | GPIO18 | Software assignment. |
-| BOOT input | GPIO0 | Toggles servo signal attach/detach; not a power-cut E-stop. |
-| Serial diagnostics | USB/UART | V4 target is 115200 baud. |
+## Electrical interface notes
 
-Mode 1 and Mode 3 are different firmware modes. Do not combine the pin tables or assume the schematic proves the wiring. Servo power must use a separate, appropriately rated supply and must not be taken from ESP32 logic rails.
+- Each EMG analog output is assigned to ADC inputs GPIO34 and GPIO35 in the listed firmware. Confirm that the selected board exposes those pins and that the output voltage remains within its ADC input range.
+- Some sketches read the AD8232 lead-off outputs; connect LO+/LO− only to the GPIOs listed for that exact version. Do not use a pin map from another version.
+- The connection notes describe 3.3 V and common ground for the sensor breakouts. Confirm power, SDN behavior, lead labels, and module schematic for the exact breakout before connection.
+- Supply servos from a separate source rated for their stall current. Join grounds only as required by the verified signal design. Never power servos from the ESP32 3V3 output.
+- GPIO0 controls a firmware input/servo-signal behavior; it does not remove actuator power and is not an electrical emergency stop.
 
-
+See [the architecture diagram](diagrams/system-architecture.md) and [known engineering limitations](KNOWN_ISSUES.md).

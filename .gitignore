@@ -41,18 +41,24 @@ dist/
 *.log
 Thumbs.db
 
-# Human recordings and private context must stay outside the public tree
+# Private project context
 /contexto/
 **/grabaciones/
 **/recordings/
 *.csv
-!cad_stl/MANIFEST.csv
-!cad_stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
-!cad_stl/STL_derecha/Documentacion/Inventario_STL.csv
+!cad/stl/MANIFEST.csv
+!cad/stl/STL_derecha/Documentacion/Consumo_PLA_por_grupo.csv
+!cad/stl/STL_derecha/Documentacion/Inventario_STL.csv
 !docs/BOM.csv
-!docs/EXCLUDED_FILES.csv
 !docs/PUBLIC_RELEASE_MANIFEST.csv
 !hardware/bom/BOM.csv
+!data/
+!data/raw_csv/
+!data/raw_csv/emg_20261124_095357.csv
+!data/raw_csv/emg_20261124_095444.csv
+!data/raw_csv/emg_20261124_134402.csv
+!data/raw_csv/emg_20261124_163514.csv
+!data/raw_csv/emg_dual_20261124_174114.csv
 *.json
 *.jsonl
 *.zip
@@ -83,17 +89,10 @@ Thumbs.db
 *.tif
 *.tiff
 *.png
-!cad_stl/STL_derecha/Documentacion/Inventario_visual_STL.png
-
-# Permit only the documented InMoov mesh directory
-*.stl
-!cad_stl/
-!cad_stl/STL_derecha/
-!cad_stl/STL_derecha/*.stl
+!cad/stl/STL_derecha/Documentacion/Inventario_visual_STL.png
 
 # Private CAD editor and incomplete board artifacts
 *.kicad_prl
-*.kicad_pcb
 *.lck
 **/.history/
 **/.git/
