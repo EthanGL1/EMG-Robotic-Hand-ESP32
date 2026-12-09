@@ -43,6 +43,9 @@ BLOCKED_DIRECTORY_NAMES = frozenset(
     {
         ".git",
         ".venv",
+        ".venv-mode1",
+        ".venv-research",
+        ".venv-legacy",
         "venv",
         "env",
         "contexto",

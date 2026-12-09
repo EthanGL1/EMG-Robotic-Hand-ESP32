@@ -46,6 +46,8 @@ class TrialIsolationTests(unittest.TestCase):
         source = MODEL_SCRIPT.read_text(encoding="utf-8")
         self.assertIn("extraer_rasgos_repeticion(df[c].to_numpy(float), idx, ridx, VENTANA, FS)", source)
         self.assertNotIn("senales = {c: preparar(df[c].to_numpy(float))", source)
+        self.assertIn("df, canales_csv = normalize_legacy_csv(df)", source)
+        self.assertIn("validate_cv_class_counts(Y, N_PLIEGUES)", source)
 
 
 if __name__ == "__main__":

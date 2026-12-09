@@ -104,8 +104,9 @@ powershell -ExecutionPolicy Bypass -File firmware\compile_all.ps1
 La compilación no programa la placa. Ejecuta las suites offline con:
 
 ~~~powershell
-python -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
-python -B -m unittest discover -s tools/tests -p "test_*.py" -v
+.\.venv-mode1\Scripts\python.exe -B -m unittest discover -s software/mode1/grabacion_emg_v3/tests -p test_grabador_emg_v3.py -v
+.\.venv-research\Scripts\python.exe -B -m unittest discover -s software/machine_learning/tests -p "test_*.py" -v
+.\.venv-mode1\Scripts\python.exe -B -m unittest discover -s tools/tests -p "test_*.py" -v
 ~~~
 
 Las herramientas de investigación tienen dependencias separadas en software/requirements/research-analysis.txt; consulta software/README.md antes de ejecutar el modelo.
@@ -114,7 +115,7 @@ Las herramientas de investigación tienen dependencias separadas en software/req
 
 Los cinco CSV en data/raw_csv/ conservan bytes originales y hashes documentados en data/raw_csv/README.md. Las nuevas capturas se mantienen ignoradas por Git; configura su salida en software/project_paths.py si necesitas conservarlas localmente. Los resultados derivados se guardan en data/processed_results/.
 
-El modelo PyTorch es una herramienta offline para exploración. Extrae una fila de rasgos por repetición y aplica validación estratificada aleatoria a esa matriz; el filtro bidireccional procesa cada segmento de movimiento/reposo de manera aislada. Esto evita que una repetición vecina aporte contexto al filtro, pero los pliegues pueden incluir ensayos de la misma sesión o participante. La evaluación no demuestra generalización entre sesiones o personas. No hay modelo conectado al firmware ni modelo entrenado publicado.
+El modelo PyTorch es una herramienta offline para exploración. Acepta CSV históricos con `etiqueta`/`repeticion` y `mV` o `flexores_mV`/`extensores_mV`; no consume directamente CSV D3/V3 del Modo 1 porque su esquema de etiquetas requiere una adaptación revisada. Extrae una fila de rasgos por repetición y aplica validación estratificada aleatoria a esa matriz; el filtro bidireccional procesa cada segmento de movimiento/reposo de manera aislada. Esto evita que una repetición vecina aporte contexto al filtro, pero los pliegues pueden incluir ensayos de la misma sesión o participante. La evaluación no demuestra generalización entre sesiones o personas. No hay modelo conectado al firmware ni modelo entrenado publicado.
 
 Regenera docs/PUBLIC_RELEASE_MANIFEST.csv y SHA256SUMS.txt después de preparar los archivos en el índice:
 

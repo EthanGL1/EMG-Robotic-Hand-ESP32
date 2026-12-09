@@ -84,6 +84,7 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.assertFalse(builder.is_public_release_path("data/raw_csv/unlisted.csv"))
         self.assertFalse(builder.is_public_release_path("private/photo.jpg"))
         self.assertTrue(builder.is_public_release_path("data/processed_results/README.md"))
+        self.assertFalse(builder.is_public_release_path(".venv-research/Lib/site-packages/package.py"))
         for path in (
             "software/mode1/RESULTADOS_PRUEBAS.md",
             "docs/checkpoints/CHECKPOINT_29_RECONCILIACION.md",

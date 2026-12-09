@@ -42,14 +42,16 @@ La compilación no carga firmware. Para programar o conectar hardware se debe re
 
 ## 4. Ejecutar análisis Modo 2
 
-Crea un entorno separado desde `software/requirements/research-analysis.txt`. Evalúa calidad o ejecuta el modelo offline con ruta explícita:
+Crea un entorno separado de análisis con CPython 3.12.x. Evalúa calidad o ejecuta el modelo offline con ruta explícita:
 
 ```powershell
-python software\signal_processing\revisar_calidad.py
-python software\machine_learning\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
+py -3.12 -m venv .venv-research
+.\.venv-research\Scripts\python.exe -m pip install -r software\requirements\research-analysis.txt
+.\.venv-research\Scripts\python.exe software\signal_processing\revisar_calidad.py
+.\.venv-research\Scripts\python.exe software\machine_learning\modelo_emg_torch.py data\raw_csv\emg_dual_20261124_174114.csv
 ```
 
-Los gráficos y pesos derivados se guardan en `data/processed_results/`. El modelo no se comunica con el firmware. La validación cruzada separa vectores de rasgos por repetición; no separa grupos de persona o sesión y no estima generalización entre ellas.
+Los gráficos y pesos derivados se guardan en `data/processed_results/`. El modelo no se comunica con el firmware. Admite CSV históricos con `etiqueta`/`repeticion` y `mV` o `flexores_mV`/`extensores_mV`; el esquema D3/V3 actual no es compatible de forma directa y el programa explica el bloqueo sin remapear etiquetas. Cada clase necesita al menos cuatro repeticiones utilizables. La validación cruzada separa vectores de rasgos por repetición; no separa grupos de persona o sesión y no estima generalización entre ellas.
 
 ## 5. Operación Modo 3
 
