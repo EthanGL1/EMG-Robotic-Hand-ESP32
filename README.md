@@ -1,52 +1,80 @@
-# Mano robótica con control sEMG y ESP32
+# Mano robótica EMG con ESP32
 
-Prototipo universitario de ingeniería para adquirir señales de electromiografía de superficie (sEMG), analizar registros de forma offline y accionar una mano mecánica. El repositorio contiene firmware ESP32, software Python, esquemáticos editables de KiCad y una selección de mallas STL.
+[![Quality checks](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml/badge.svg?branch=codex/academic-delivery)](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml?query=branch%3Acodex%2Facademic-delivery)
 
-El proyecto no es un dispositivo médico ni una prótesis validada. La configuración del código no demuestra que el hardware esté conectado, sea seguro o funcione físicamente.
+Prototipo universitario para capturar señales de electromiografía superficial (sEMG), analizarlas offline y controlar una mano mecánica mediante ESP32. Este repositorio conserva firmware, software Python, cinco registros sEMG, una selección de 23 mallas STL, un proyecto KiCad y documentación de métodos y límites.
 
-## Modos de operación
+> **Alcance:** no es un dispositivo médico ni una prótesis validada. Tener código, esquemas o STL no demuestra que el montaje esté cableado, sea seguro o funcione físicamente.
 
-| Modo | Función | Componentes principales |
-|---|---|---|
-| 1 | Adquisición de dos canales sEMG mediante protocolo D3/V3 | ESP32, dos canales AD8232 y OWO Python 3.2.0 |
-| 2 | Inspección y análisis offline de CSV compatibles | Herramientas de procesamiento y modelo exploratorio PyTorch |
-| 3 | Accionamiento de la mano | Un sketch original de ciclo colectivo o un controlador EMG multigesto; son firmwares alternativos |
+## Cómo se relacionan los modos
 
-El Modo 1 no controla los servos en tiempo real. El Modo 2 no se carga en el ESP32. Los dos sketches del Modo 3 usan conexiones distintas; consulta el [mapa de pines](documentacion/ASIGNACION_DE_PINES.md) antes de cablear.
+| Modo | Función | Resultado | Límite clave |
+|---|---|---|---|
+| 1. Captura | El ESP32 transmite dos canales sEMG por el protocolo D3/V3; Python/OWO recibe la sesión. | Visualización y archivos CSV/JSON. | No acciona servos en tiempo real. |
+| 2. Análisis offline | Procesamiento de CSV compatibles y clasificación exploratoria con PyTorch. | Métricas, figuras y modelo local. | No se despliega en el ESP32; la validación aleatoria por repetición no prueba generalización entre personas o sesiones. |
+| 3. Control | Control multigesto vigente, un ciclo temporizado y un candidato experimental adaptativo. | Órdenes a cinco servos y LED en el controlador vigente. | El ciclo no lee EMG; ni el control vigente ni el candidato usan el modelo PyTorch. El candidato aún no se validó en hardware. |
 
-## Estructura
-
-```text
-firmware/       Programas Arduino activos e implementaciones mantenidas
-software/       Adquisición, protocolos, análisis y dependencias
-electronica/       KiCad y lista de materiales
-diseno_3d/        Inventario de 23 mallas y guías de impresión
-datos/datos_originales/   Cinco CSV publicados; nuevas capturas ignoradas por Git
-datos/resultados/  Resultados procesados locales
-documentacion/           Arquitectura, instalación, uso, límites y referencias
-herramientas/          Generador de manifiestos y utilidades de mantenimiento
+```mermaid
+flowchart LR
+    accTitle: Arquitectura del prototipo EMG
+    accDescr: La captura produce CSV para análisis offline. Una ruta independiente lleva dos canales EMG al controlador multigesto vigente, que envía órdenes a servos y LED. Un ciclo temporizado y un controlador adaptativo experimental son alternativas separadas.
+    emg_a[AD8232 A] -->|GPIO34| capture[ESP32 de captura]
+    emg_b[AD8232 B] -->|GPIO35| capture
+    capture -->|UART D3/V3| python[OWO y Python]
+    python --> csv[CSV local]
+    csv --> analysis[Modelo offline]
+    emg_a -->|GPIO34| hand[Control EMG ESP32]
+    emg_b -->|GPIO35| hand
+    hand --> servos[Cinco servos]
+    hand --> leds[Cinco LED]
+    cycle[Sketch alternativo temporizado] --> servos
+    adaptive["Control adaptativo experimental (sin validación física)"] --> servos
 ```
 
-## Inicio rápido
+El diagrama técnico con pinout, formatos y dependencias está en [Arquitectura](documentacion/ARQUITECTURA.md). El esquema Modo 3 está en [KiCad](electronica/kicad/README.md).
 
-Consulta la [guía de uso](documentacion/GUIA_DE_USO.md) para preparar los entornos de Python en Windows, seleccionar un puerto serial y ejecutar las aplicaciones. El firmware activo y sus limitaciones se describen en [firmware/](firmware/README.md). Las dependencias están separadas por entorno en `software/dependencias/`.
+El [controlador adaptativo experimental](firmware/modo_3/control_adaptativo_emg/README.md) y sus [pruebas sintéticas](firmware/pruebas/control_adaptativo/run_tests.sh) se añadieron como alternativa revisable. No sustituye el firmware multigesto de Ethan; su detección LO está desactivada por defecto porque hay pines compartidos con los LED del cableado vigente.
 
-## Datos experimentales
+## Ejecución y comprobaciones
 
-Cinco registros sEMG originales están publicados en [`datos/datos_originales/`](datos/datos_originales/). Las nuevas capturas permanecen locales e ignoradas por Git. La autorización de distribución fue declarada por el propietario del repositorio; el inventario, los esquemas y la procedencia se describen en [datos y modelos](documentacion/DATOS_Y_MODELOS.md).
+Consulta la [guía de uso](documentacion/GUIA_DE_USO.md) y [reproducibilidad](documentacion/REPRODUCIBILIDAD.md) para entornos, captura y análisis. Desde la raíz, con el entorno Python de análisis instalado:
 
-## Materiales y costos
+```bash
+python -m unittest discover -s herramientas/pruebas -v
+python -m unittest discover -s software/aprendizaje_automatico/pruebas -v
+python -m unittest discover -s software/modo_1/grabacion_emg_v3/pruebas -v
+python herramientas/build_release_manifests.py --check
+```
 
-Consulta la [lista independiente de materiales y costos](electronica/materiales_y_costos/LISTA_DE_MATERIALES_Y_COSTOS.md).
+Para compilar los sketches con Arduino CLI:
 
-## Hardware y fabricación
+```bash
+bash firmware/compile_all.sh
+```
 
-El proyecto KiCad vigente se encuentra en `electronica/kicad/control_multigesto/`; el [esquemático editable y su PDF](electronica/kicad/README.md) documentan el controlador multigesto. El inventario CAD contiene 23 mallas, no un kit completo validado. Sigue la [guía general de impresión FDM](diseno_3d/GUIA_DE_IMPRESION.md) y confirma escala, ajuste y recorrido de tendones en un montaje sin energía.
+GitHub Actions ejecuta las pruebas, valida manifiestos y hashes y compila los sketches con dos combinaciones fijadas del core ESP32 y `ESP32Servo`. CI no lee los CSV humanos ni publica métricas de clasificación. La compilación no verifica placa, conexión, carga, seguridad o movimiento real. Consulta el [reporte técnico](REPORTE.md) para resultados y pendientes.
 
-Los LEDs están documentados con ánodos a GPIO y cátodos a tierra común, pero no se confirmó la limitación de corriente. La alimentación de servos tampoco está especificada. No energices LEDs sin limitación adecuada ni alimentes servos desde la línea lógica del ESP32.
+## Fabricación y análisis biomecánico
 
-## Seguridad, alcance y licencias
+La carpeta [diseño 3D](diseno_3d/README.md) contiene 23 mallas, una guía FDM y el [inventario visual](diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png). El inventario representa archivos CAD; no es una fotografía del prototipo impreso o ensamblado.
 
-Mantén disponible un medio físico para desconectar la alimentación de los actuadores. No conectes electrodos a una persona para validar software. La adquisición, el movimiento, el circuito, el ajuste mecánico y la seguridad requieren evaluación independiente en el hardware real.
+El [análisis biomecánico](documentacion/ANALISIS_BIOMECANICO.md) separa longitudes reportadas y geometría de los STL de cálculos condicionales. Los grados de libertad, el recorrido articular, los brazos de momento efectivos, la tensión y la fuerza de prensión todavía requieren mediciones en el conjunto real.
 
-Las mallas derivadas de InMoov conservan su atribución y licencia específica. Esa licencia no cubre automáticamente firmware, software, datos, esquemáticos ni documentación; revisa [avisos de terceros](documentacion/LICENCIAS_Y_ATRIBUCIONES.md).
+## Datos, seguridad y atribución
+
+El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe cinco CSV publicados, sus esquemas y la autorización de distribución declarada por el propietario. La cantidad de archivos no permite inferir cuántas personas participaron. Nuevas capturas y resultados locales permanecen fuera de Git; no amplíes el conjunto sin revisar permisos y procedencia.
+
+Antes de energizar: revisa el [mapa de pines](documentacion/ASIGNACION_DE_PINES.md), los [límites técnicos](documentacion/LIMITACIONES.md), la alimentación real de los servos y la limitación de corriente de los LED. Debe existir un medio físico para desconectar la alimentación de actuadores. No conectes electrodos a una persona para validar solo software.
+
+Las mallas derivadas de InMoov conservan atribución y licencia acotada a esos archivos. El repositorio no tiene una licencia general para su código, datos, documentación o esquemas; consulta [licencias y atribuciones](documentacion/LICENCIAS_Y_ATRIBUCIONES.md) antes de redistribuirlos.
+
+## Documentos
+
+| Documento | Contenido |
+|---|---|
+| [REPORTE.md](REPORTE.md) | Informe del sistema, datos, método, mecánica, pruebas y limitaciones. |
+| [Trazabilidad de rúbrica](documentacion/TRAZABILIDAD_RUBRICA.md) | Evidencia por criterio; pesos provisionales pendientes de confirmar contra el PDF oficial. |
+| [Análisis biomecánico](documentacion/ANALISIS_BIOMECANICO.md) | Geometría, ecuaciones condicionales y mediciones pendientes. |
+| [Comparación y transferencia](documentacion/COMPARACION_Y_TRANSFERENCIA.md) | Qué se conservó y qué se tomó del repositorio de referencia. |
+| [Índice de documentación](documentacion/README.md) | Arquitectura, uso, datos, electrónica, licencias y protocolos. |
+| [Registro de asistencia de IA](documentacion/USO_DE_IA.md) | Cambios asistidos y revisión humana pendiente. |
