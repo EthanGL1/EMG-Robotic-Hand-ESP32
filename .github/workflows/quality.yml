@@ -1,0 +1,93 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Python tests and release manifests
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: software/dependencias/analisis_investigacion.txt
+
+      - name: Install the pinned analysis environment
+        run: python -m pip install -r software/dependencias/analisis_investigacion.txt
+
+      - name: Test release manifest generator
+        run: python -m unittest discover -s herramientas/pruebas -v
+
+      - name: Test offline EMG analysis
+        run: python -m unittest discover -s software/aprendizaje_automatico/pruebas -v
+
+      - name: Test acquisition application
+        run: python -m unittest discover -s software/modo_1/grabacion_emg_v3/pruebas -v
+
+      - name: Check Python syntax
+        run: python -m compileall -q software herramientas diseno_3d/herramientas
+
+      - name: Verify release manifest and hashes
+        run: |
+          python herramientas/build_release_manifests.py --check
+          sha256sum --check SHA256SUMS.txt
+
+  esp32-firmware:
+    name: ESP32 compile (core ${{ matrix.core }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - core: "3.3.12"
+            servo_library: "3.0.9"
+          - core: "4.0.0"
+            servo_library: "6.0.0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+        with:
+          version: "1.6.0"
+
+      - name: Install pinned ESP32 platform and servo library
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install "esp32:esp32@${{ matrix.core }}"
+          arduino-cli lib install "ESP32Servo@${{ matrix.servo_library }}"
+
+      - name: Compile every maintained sketch
+        run: bash firmware/compile_all.sh esp32:esp32:esp32
+
+  adaptive-control-synthetic-tests:
+    name: Adaptive EMG control synthetic tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run isolated C++ unit and sketch simulation tests
+        run: bash firmware/pruebas/control_adaptativo/run_tests.sh
