@@ -41,7 +41,12 @@ DATA_DISTRIBUTION_RIGHTS = (
     "Distribución pública autorizada por el propietario, quien declara contar con permisos de participantes; "
     "no se asigna licencia de reutilización ni se afirma aprobación ética"
 )
-PUBLIC_MEDIA_FILES = frozenset({"diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png"})
+PUBLIC_MEDIA_FILES = frozenset(
+    {
+        "diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png",
+        "electronica/kicad/control_multigesto/esquematico_de_la_mano.png",
+    }
+)
 PUBLIC_PDF_FILES = frozenset({"electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"})
 PUBLIC_PDF_PATHS = frozenset(path.casefold() for path in PUBLIC_PDF_FILES)
 PUBLIC_STATIC_DOCUMENTATION_PATHS = frozenset(
