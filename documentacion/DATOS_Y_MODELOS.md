@@ -14,11 +14,11 @@ El repositorio publica cinco registros originales de origen humano en [`datos/da
 
 El conjunto suma 1.081.463 filas de datos, sin contar encabezados. La finalidad se limita a documentar registros etiquetados para análisis offline; no se infiere un resultado de desempeño físico a partir de ellos.
 
-Las herramientas admiten esquemas históricos con `etiqueta`/`repeticion` y `mV`, o con los canales `flexores_mV`/`extensores_mV`. El protocolo D3/V3 usa `movement`/`repetition` y `emg1_mV`/`emg2_mV`; no se transforma automáticamente porque las etiquetas y la semántica de repetición no son equivalentes. Cada identificador de repetición debe corresponder a una sola etiqueta. El analizador de machine learning requiere al menos cuatro repeticiones válidas por clase para cuatro pliegues.
+Las herramientas de análisis admiten esquemas con `etiqueta`/`repeticion` y `mV`, o con los canales `flexores_mV`/`extensores_mV`. El protocolo D3/V3 usa `movement`/`repetition` y `emg1_mV`/`emg2_mV`; no se transforma automáticamente porque las etiquetas y la semántica de repetición no son equivalentes. Cada identificador de repetición debe corresponder a una sola etiqueta. El analizador de machine learning requiere al menos cuatro repeticiones válidas por clase para cuatro pliegues.
 
 ## Adquisición y productos derivados
 
-OWO 3.2.0 captura tramas D3/V3 y guarda archivos localmente en `datos/datos_originales/`. Las utilidades de adquisición anteriores usan rutas resueltas por `software/project_paths.py`. Los resultados derivados pertenecen a `datos/resultados/`, carpeta local ignorada por Git.
+OWO 3.2.0 captura tramas D3/V3 y guarda archivos localmente en `datos/datos_originales/`. Las utilidades seriales auxiliares usan rutas resueltas por `software/project_paths.py`. Los resultados derivados pertenecen a `datos/resultados/`, carpeta local ignorada por Git.
 
 ## Modelo offline
 

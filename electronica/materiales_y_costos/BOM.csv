@@ -9,10 +9,9 @@ Indicadores,LED azul,1,LED,0.20,0.20,Precio reportado por el propietario,,,Sin c
 Indicadores,LED rojo,1,LED,0.20,0.20,Precio reportado por el propietario,,,Sin comprobante; pieza física no verificada.
 Indicadores,LED blanco,1,LED,0.20,0.20,Precio reportado por el propietario,,,Sin comprobante; pieza física no verificada.
 Indicadores,LED amarillo,1,LED,0.20,0.20,Precio reportado por el propietario,,,Sin comprobante; pieza física no verificada.
-Controles,Pulsador,1,unidad,0.25,0.25,Precio reportado por el propietario,,,Sin comprobante; modelo físico no identificado.
 Impresión 3D,PLA consumido por el modelo,632,g,0.022,13.91,Prorrateo del precio reportado por el propietario,,,Carrete de 1 kg reportado a USD 22.00; el costo proporcional se calcula con la masa original del inventario STL y no suma el carrete completo.
 Impresión 3D,Carrete PLA,1,carrete de 1 kg,22.00,22.00,Precio reportado por el propietario,,,Compra reportada; excluida del presupuesto para no duplicar el costo proporcional del PLA utilizado.
 Mecánica,Hilo de nylon,1,paquete,2.00,2.00,Precio reportado por el propietario,,,No se registró longitud consumida ni recibo.
 Fijaciones,Tornillos de fijación,5,tornillo,0.05,0.25,Precio reportado por el propietario,,,Tipo y dimensiones no identificados; no incluye adaptadores.
-Resumen,Componentes electrónicos y electromecánicos,,,,54.93,Subtotal de referencias y precios reportados,,,Incluye seis electrodos como partida separada.
-Resumen,Total estimado del proyecto,,,,71.09,Presupuesto combinado,,,Si se confirma que los kits AD8232 incluyen los electrodos usados el total es USD 70.07.
+Resumen,Componentes electrónicos y electromecánicos,,,,54.68,Subtotal de referencias y precios reportados,,,Incluye seis electrodos como partida separada.
+Resumen,Total estimado del proyecto,,,,70.84,Presupuesto combinado,,,Si se confirma que los kits AD8232 incluyen los electrodos usados el total es USD 69.82.

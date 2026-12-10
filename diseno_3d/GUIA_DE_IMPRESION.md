@@ -4,7 +4,7 @@ Esta guía documenta una secuencia adaptable a impresoras FDM. No proporciona un
 
 El conjunto seleccionado incluye 23 archivos STL binarios, 48 cuerpos geométricos y cinco categorías de inventario. Es incompleto y no constituye una mano validada. Consulta diseno_3d/MANIFEST.csv y los inventarios de diseno_3d/mano_derecha/documentacion/. STL no declara unidades: confirma dimensiones en el laminador respecto de una referencia conocida antes de imprimir.
 
-Las estimaciones de material se basan en supuestos y no son consumo medido ni salida del laminador. `diseno_3d/README.md` conserva como referencia histórica una propuesta numérica anterior; no es configuración activa ni se ha validado con una impresora, laminador o bobina identificados. No uses esos valores como perfil por defecto.
+Las estimaciones de material del inventario son cálculos de referencia; no equivalen a una salida del laminador ni a una medición de consumo. No hay un perfil de impresora validado en el proyecto. Selecciona valores a partir de la máquina y el filamento reales.
 
 ## Configura la máquina real
 
@@ -36,4 +36,4 @@ Guarda impresora y firmware, laminador y versión, perfiles de máquina/material
 
 El conjunto de 23 archivos está incompleto. Comprueba que estén todas las piezas estructurales, articulaciones, tendones, muñeca y elementos de retención antes de imprimir el conjunto. No realices pruebas con la mano puesta ni con una persona.
 
-No se documenta un ensamblaje terminado, prueba de ajuste, resistencia ni resultado de impresión. Consulta diseno_3d/README.md y documentacion/LICENCIAS_Y_ATRIBUCIONES.md para procedencia y licencia.
+No se documenta un ensamblaje terminado, prueba de ajuste, resistencia ni resultado de impresión. Consulta diseno_3d/README.md y documentacion/LICENCIAS_Y_ATRIBUCIONES.md para atribución y licencia.

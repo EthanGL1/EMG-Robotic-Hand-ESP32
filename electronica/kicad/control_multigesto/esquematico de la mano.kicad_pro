@@ -665,7 +665,7 @@
         "uuid": "b7c0ded3-8baf-43d5-99ef-c0285ace9e48"
       }
     ],
-    "used_designators": "D1,J1-5,Led_reposo1-4,OUTPUT_EXTENSOR1-4,S1,SW1,TP1-25,U1-2,V1,VCC_5V1-4,extensor_LO\\-1-2,flexor_LO+1-2",
+    "used_designators": "D1,J1-5,Led_reposo1-4,OUTPUT_EXTENSOR1-4,TP1-25,U1-2,V1,VCC_5V1-4,extensor_LO\\-1-2,flexor_LO+1-2",
     "variants": []
   },
   "sheets": [

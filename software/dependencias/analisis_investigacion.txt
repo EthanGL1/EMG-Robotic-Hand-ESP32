@@ -1,4 +1,4 @@
-# Entorno de protocolos anteriores, procesamiento y modelo offline.
+# Entorno para protocolos de texto, procesamiento y modelo offline.
 # Pinning registrado para CPython 3.12 x64; no es una categoría por sistema operativo.
 # Modo 1 OWO tiene su entorno separado en dependencias/modo_1.txt.
 pyserial==3.5

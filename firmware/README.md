@@ -1,6 +1,6 @@
 # Firmware ESP32
 
-El árbol activo contiene el firmware D3/V3 de adquisición, dos utilidades Modo 1 con protocolos previos que aún tienen una función independiente y exactamente dos controladores Modo 3. Los modos Modo 3 son implementaciones distintas; no cargues uno suponiendo que usa el pinout del otro.
+El árbol contiene el firmware D3/V3 de adquisición, utilidades Modo 1 de diagnóstico y captura serial, y dos implementaciones independientes de Modo 3. No cargues un sketch suponiendo que usa el pinout de otro.
 
 ## Árbol
 
@@ -9,11 +9,11 @@ firmware/
 ├── modo_1/
 │   ├── emg_grabar_v3/                  # adquisición principal D3/V3
 │   ├── emg_ad8232_diagnostic/          # lectura/diagnóstico serial con LO
-│   └── emg_grabar_text_protocol/       # líneas numéricas para herramientas de protocolo anterior
+│   └── emg_grabar_text_protocol/       # líneas numéricas de captura serial
 ├── modo_3/
 │   ├── apertura_cierre_original/ # ciclo temporizado de servos, sin EMG
 │   └── control_multigesto/    # controlador principal vigente del Modo 3
-├── CATALOGO_DE_VERSIONES.md
+├── FIRMWARE_ACTIVO.md
 └── compile_all.ps1
 ```
 
@@ -31,7 +31,7 @@ El script compila cinco sketches y no programa la placa. El objetivo `esp32:esp3
 
 ## Selección del Modo 3
 
-El controlador EMG actualizado `control_multigesto` es la implementación principal del Modo 3. Clasifica dos canales EMG y controla apertura/cierre colectivos, patrones de medio y pulgar y LEDs. `apertura_cierre_original` es la fuente local original seleccionada: recorre abierto 0°/cerrado 180° cada tres segundos y no lee EMG ni LO. No lo conectes a una mano montada hasta comprobar límites y topes mecánicos. Consulta [el pinout por sketch](../documentacion/ASIGNACION_DE_PINES.md), el [estado y límites actuales](../documentacion/LIMITACIONES.md) y las notas completas en cada `VERSION.md`.
+El controlador `control_multigesto` clasifica dos canales EMG y controla apertura/cierre colectivos, patrones de medio y pulgar y LEDs. `apertura_cierre_original` recorre abierto 0°/cerrado 180° cada tres segundos y no lee EMG ni LO. No lo conectes a una mano montada hasta comprobar límites y topes mecánicos. Consulta [el pinout por sketch](../documentacion/ASIGNACION_DE_PINES.md), las [limitaciones actuales](../documentacion/LIMITACIONES.md) y las notas de cada implementación.
 
 El controlador multigesto espera 20 decisiones consecutivas de reposo antes de llamar a `Servo.attach()`. Es un interlock de software y no garantiza inmovilidad física ni desconecta la alimentación de servos.
 

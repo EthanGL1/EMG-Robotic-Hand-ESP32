@@ -25,6 +25,6 @@ Proporciona un archivo con uno de los esquemas admitidos en [datos y modelos](DA
 
 ## Firmware y archivos reproducibles
 
-El catálogo de firmware y `SHA256SUMS.txt` permiten identificar las fuentes activas. `diseno_3d/MANIFEST.csv` identifica las mallas distribuidas; la carpeta contiene una selección parcial, sin perfil de laminado universal ni G-code.
+`firmware/FIRMWARE_ACTIVO.md` y `SHA256SUMS.txt` permiten identificar las fuentes actuales. `diseno_3d/MANIFEST.csv` identifica las mallas distribuidas; la carpeta contiene una selección parcial, sin perfil de laminado universal ni G-code.
 
-Los scripts funcionales de pruebas y el script de compilación se conservan para el mantenimiento futuro, pero ningún resultado histórico ni compilación sustituye una medición serial, eléctrica, mecánica o de seguridad en el equipo real. Esta documentación no afirma validación física.
+Los scripts de mantenimiento y el script de compilación se conservan para consulta, pero una compilación no sustituye una medición serial, eléctrica, mecánica o de seguridad en el equipo real. Esta documentación no afirma validación física.

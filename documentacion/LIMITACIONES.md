@@ -9,7 +9,7 @@
 ## Seguridad eléctrica y mecánica
 
 - No se identificó la limitación de corriente de los LED representados con ánodos a GPIO y cátodos a GND común. No energices LED desnudos sin un circuito de limitación adecuado.
-- La fuente real de servos, su capacidad, protección y conexión común de tierra no están especificadas. `Servo.detach()` y GPIO0/BOOT no desconectan la alimentación ni son un paro de emergencia.
+- La fuente real de servos, su capacidad, protección y conexión común de tierra no están especificadas. Conserva un medio físico para desconectar su alimentación.
 - Los ángulos del código no son topes mecánicos verificados. El sketch de ciclo original ordena 0° y 180° a cinco servos; verifica topes y montaje antes de energizar.
 
 ## Fabricación
