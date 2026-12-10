@@ -120,15 +120,5 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.assertEqual(self.checksums.read_text(encoding="utf-8"), "stale\n")
 
 
-class HumanDataRightsClassificationTests(unittest.TestCase):
-    def test_existing_human_emg_is_not_marked_as_authorized(self) -> None:
-        classification, rights, destination, _notes = builder.classify(
-            "datos/datos_originales/emg_dual_20261124_174114.csv"
-        )
-        self.assertEqual(classification, "HUMAN_ORIGIN_DATA_RIGHTS_REVIEW_PENDING")
-        self.assertIn("no verificados documentalmente", rights)
-        self.assertEqual(destination, "EXISTING_PUBLIC_BASELINE_PENDING_REVIEW")
-
-
 if __name__ == "__main__":
     unittest.main()

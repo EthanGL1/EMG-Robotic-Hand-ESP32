@@ -12,19 +12,18 @@ La puntuación inicial se refiere al `origin/main` inspeccionado antes de esta r
 | Análisis biomecánico (15) | 3/15 | 8/15 | Longitudes reportadas, dimensiones proyectadas de STL y ecuaciones con supuestos explícitos; no se presentan estimaciones como medidas. | Medir DoF, rangos, recorrido, brazo efectivo, tensión, fuerza de prensión y error entre modelo y mano. | Muy alta |
 | Control por EMG (25) | 14/25 | 18/25 | Firmware multigesto original conservado; candidato experimental con modo proporcional, umbral adaptativo y parada por software; 21 pruebas unitarias + 7 simuladas locales y compilación CI de los seis sketches en dos versiones del core. | Cargar en placa real, confirmar pinout, resolver conflicto LO/LED, probar mano/gestos y documentar fallos y seguridad. | Muy alta |
 | Evaluación del desempeño (20) | 6/20 | 7/20 | Cinco registros, documentación de los esquemas y pruebas de análisis offline; la validación actual agrupa repeticiones de forma aleatoria. | Protocolo de la rúbrica con personas/sesiones, reposo e intentos; aciertos, falsas activaciones, latencia y gráficas de señal durante actuación. No afirmar generalización por la CV actual. | Muy alta |
-| Documentación y reproducibilidad (10) | 5/10 | 8/10 | README, informe, comparación de repos, protocolo, referencias, trazabilidad, manifiestos SHA-256 y CI verde en el run de `push`. | Revisar PDF oficial, autoría/licencias y resolver permisos de los cinco CSV humanos ya presentes en la rama base antes de publicar. | Alta |
+| Documentación y reproducibilidad (10) | 5/10 | 9/10 | README, informe, comparación de repos, protocolo, referencias, trazabilidad, manifiestos SHA-256, CI verde en el run de `push` y comandos reproducibles. | Revisar PDF oficial, autoría/licencias y confirmar cada instrucción con la configuración real. | Alta |
 | Demostración y trabajo en equipo (10) | 2/10 | 3/10 | Repositorio organizado y trazabilidad de cambios preparada para revisión. | Fotos/video propios de la mano, demostración en vivo, roles y contribuciones confirmados por el equipo. | Alta |
-| **Total estimado** | **43/100** | **59/100** | La mejora de 16 puntos refleja documentación, trazabilidad, código y pruebas automatizadas; se descuenta por permisos de datos no verificados. | La evidencia experimental y demostrativa sigue pendiente; no se estima una nota máxima por calidad visual o cantidad de archivos. | — |
+| **Total estimado** | **43/100** | **60/100** | La mejora de 17 puntos refleja documentación, trazabilidad, código y pruebas automatizadas agregadas. | La evidencia experimental y demostrativa sigue pendiente; no se estima una nota máxima por calidad visual o cantidad de archivos. | — |
 
 ## Acciones prioritarias antes de la entrega
 
 1. **P0 — Rúbrica:** localizar y confirmar el PDF oficial; ajustar nombres, pesos, número de personas, intentos y entregables a su texto exacto.
-2. **P0 — Privacidad:** verificar permisos escritos e institucionales para los cinco CSV humanos ya presentes en la rama base. Si no se acreditan, restringir el repo y evaluar retirar los datos y su historial público. No transferir muestras, bloques ni modelos de referencia hasta cerrar este punto.
-3. **P0 — Seguridad y control:** revisar el esquema contra el prototipo; verificar fuente de servos, limitación de corriente de LED, tierras, topes y desconexión física; cargar un solo firmware elegido en una prueba de banco.
-4. **P0 — Desempeño:** ejecutar el protocolo académico confirmado en el hardware real y registrar denominadores, falsas activaciones y latencias; no reutilizar pruebas sintéticas como evidencia de personas.
-5. **P1 — Biomecánica:** medir rangos articulares, transmisión/tendón, fuerzas y corriente; anotar instrumentos, incertidumbre y condiciones.
-6. **P1 — Fabricación/demostración:** agregar fotografías propias del prototipo y registrar material, impresión, ensamblaje, ajustes y fallos.
-7. **P1 — Equipo y derechos:** confirmar autores y roles, atribución del código portado y licencia de materiales propios antes de fusionar/publicar.
+2. **P0 — Seguridad y control:** revisar el esquema contra el prototipo; verificar fuente de servos, limitación de corriente de LED, tierras, topes y desconexión física; compilar y cargar un solo firmware elegido en una prueba de banco.
+3. **P0 — Desempeño:** ejecutar el protocolo académico confirmado en el hardware real y registrar todos los denominadores, falsos disparos y latencias; no reutilizar pruebas sintéticas como evidencia de personas.
+4. **P1 — Biomecánica:** medir rangos articulares, transmisión/tendón, fuerzas y corriente; anotar instrumentos, incertidumbre y condiciones.
+5. **P1 — Fabricación/demostración:** agregar fotos propias fechadas de piezas/prototipo y registrar material, impresión, ensamblaje, ajustes y fallos.
+6. **P1 — Equipo y derechos:** confirmar autores y roles, atribución del código portado y licencia de materiales propios antes de fusionar/publicar.
 
 ## Mejoras de mayor valor con menor esfuerzo
 

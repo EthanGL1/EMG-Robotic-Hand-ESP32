@@ -2,7 +2,7 @@
 
 ## Datos sEMG
 
-La rama base de este repositorio ya contenía cinco registros sEMG de origen humano en [`datos/datos_originales/`](../datos/datos_originales/); esta PR no los copia desde la referencia. Esta auditoría no verificó consentimientos escritos ni los requisitos institucionales para divulgarlos. La revisión de encabezados no encontró campos directos de identidad o contacto, pero esto no demuestra anonimización ni autorización. El inventario y los hashes describen los archivos presentes; no otorgan derechos de distribución ni reutilización. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) antes de cualquier publicación o reutilización.
+El repositorio publica cinco registros originales de origen humano en [`datos/datos_originales/`](../datos/datos_originales/). El propietario y administrador declaró el 9 de diciembre de 2026 que cuenta con los permisos de las personas participantes para su distribución pública. La revisión de los encabezados y campos de texto no encontró campos directos de identidad o contacto; las etiquetas son categorías de gestos y fases. Esta declaración no constituye ni afirma aprobación de un comité de ética. Los registros no se modificaron; sus sumas de verificación constan en [`SHA256SUMS.txt`](../SHA256SUMS.txt) y [`MANIFIESTO_DE_PUBLICACION.csv`](MANIFIESTO_DE_PUBLICACION.csv).
 
 | Archivo | Registros | Canales | Esquema de columnas | Finalidad |
 |---|---:|---|---|---|

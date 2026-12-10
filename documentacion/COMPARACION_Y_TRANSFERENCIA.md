@@ -4,7 +4,7 @@
 
 Se comparó el repositorio de Ethan `EthanGL1/EMG-Robotic-Hand-ESP32` con el repositorio de referencia local que proporcionó el usuario. La rama actual parte de `origin/main` de Ethan y mantiene el firmware y los activos preexistentes. El repositorio de referencia no se modificó.
 
-La copia se limitó a código genérico y pruebas sintéticas. No se copiaron las 24 muestras sEMG, los 18 bloques, las seis grabaciones fuente, modelos JSON por participante, resultados de personas, gráficas de desempeño humano, identificadores ni salidas producidas por los scripts de evaluación de la referencia. La fuente condiciona la divulgación de los datos humanos a verificar permisos documentados e institucionales; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+La copia se limitó a código genérico y pruebas sintéticas. No se copiaron CSV privados, grabaciones, modelos entrenados, resultados de personas, gráficas de desempeño humano, identificadores ni salidas producidas por los scripts de evaluación de la referencia.
 
 ## Comparación funcional
 
