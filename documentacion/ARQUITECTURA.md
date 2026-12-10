@@ -11,6 +11,7 @@ El proyecto integra adquisición sEMG, análisis offline y control autónomo de 
 | 2 — análisis offline | `modelo_emg_torch.py` lee CSV con `etiqueta`/`repeticion` y `mV`, o `flexores_mV`/`extensores_mV`; rechaza directamente el esquema D3/V3. Extrae rasgos por repetición y usa validación cruzada estratificada aleatoria. El preflight exige al menos cuatro repeticiones válidas por clase para cuatro pliegues y que cada ID de repetición corresponda a una sola etiqueta. | Tablas, figuras y modelo experimental local en `datos/resultados/`; no se publica modelo entrenado ni se conecta a firmware. | `software/procesamiento_senales/`, `software/aprendizaje_automatico/modelo_emg_torch.py` |
 | 3 — ciclo colectivo | No lee EMG ni LO; rutina temporizada de cinco servos, entre 0° y 180° con pausas de 3 s. | Movimiento colectivo de ensayo, sin calibración ni gestos independientes. | `firmware/modo_3/apertura_cierre_original/` |
 | 3 — controlador multigesto | Lee dos canales EMG en GPIO34/35, sin usar LO. Clasifica con umbrales y patrones calibrados, no con red neuronal. | Apertura/cierre colectivos y patrones calibrados para medio/pulgar; cinco indicadores de estado. | `firmware/modo_3/control_multigesto/` |
+| 3 — control adaptativo experimental | Lee GPIO34/35, usa RMS/MAV, normalización y umbral adaptativo; ofrece dos canales y un modo proporcional. Incluye parada por software. | Apertura/cierre o posición proporcional para cinco servos; no usa LED. LO está desactivado por defecto por conflicto de GPIO con el montaje actual. | `firmware/modo_3/control_adaptativo_emg/` |
 
 Las utilidades de texto `software/protocolos_experimentales/grabar_abrir_cerrar.py` y `owo_multimovement_gui.py` ejecutan flujos seriales independientes. `software/procesamiento_senales/revisar_calidad.py` recibe registros de esos protocolos y no reemplaza OWO 3.2.0/D3/V3.
 
@@ -32,12 +33,13 @@ flowchart LR
   hand -->|GPIO23 22 21 19 18| servo[Cinco servos]
   hand -->|GPIO32 33 26 27 14| indicators[LED de estado]
   cycle[Sketch original temporizado, sin EMG] -->|GPIO23 22 21 19 18| servo
+  adaptive["Control adaptativo experimental (sin validación física)"] -->|GPIO23 22 21 19 18| servo
   supply[Fuente separada para servos] --> servo
 ~~~
 
 ## Control Modo 3 y límites
 
-Los dos sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. Mantén una fuente de servos separada y un medio físico para desconectar su alimentación. Revisa topes y movimiento sin carga antes de cualquier ensayo.
+Los tres sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. El candidato adaptativo no incluye LEDs y propone LO en pines conectados a LED, por lo que esa detección permanece desactivada. Mantén una fuente de servos separada y un medio físico para desconectar su alimentación. Revisa topes y movimiento sin carga antes de cualquier ensayo.
 
 GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa herramienta y el Modo 3 corresponden a programas y conexiones independientes. Consulta [ASIGNACION_DE_PINES.md](ASIGNACION_DE_PINES.md) antes de cablear.
 
