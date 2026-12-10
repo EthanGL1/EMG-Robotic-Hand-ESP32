@@ -28,18 +28,3 @@ Proporciona un archivo con uno de los esquemas admitidos en [datos y modelos](DA
 `firmware/FIRMWARE_ACTIVO.md` y `SHA256SUMS.txt` permiten identificar las fuentes actuales. `diseno_3d/MANIFEST.csv` identifica las mallas distribuidas; la carpeta contiene una selección parcial, sin perfil de laminado universal ni G-code.
 
 Los scripts de mantenimiento y el script de compilación se conservan para consulta, pero una compilación no sustituye una medición serial, eléctrica, mecánica o de seguridad en el equipo real. Esta documentación no afirma validación física.
-
-## Pruebas y manifiestos
-
-Con el entorno de análisis instalado, ejecuta las suites desde la raíz:
-
-```bash
-python -m unittest discover -s herramientas/pruebas -v
-python -m unittest discover -s software/aprendizaje_automatico/pruebas -v
-python -m unittest discover -s software/modo_1/grabacion_emg_v3/pruebas -v
-bash firmware/pruebas/control_adaptativo/run_tests.sh
-python herramientas/build_release_manifests.py --check
-sha256sum --check SHA256SUMS.txt
-```
-
-GitHub Actions repite las comprobaciones al abrir o actualizar un pull request y en pushes a `main` o ramas `codex/**`. Las pruebas del controlador adaptativo usan señales sintéticas y una placa simulada; el workflow no procesa los CSV sEMG ni publica tablas de clasificación. Para añadir archivos autorizados, actualiza el manifiesto y los hashes con `python herramientas/build_release_manifests.py`, revisa el diff y confirma que el archivo está permitido por el filtro de publicación.

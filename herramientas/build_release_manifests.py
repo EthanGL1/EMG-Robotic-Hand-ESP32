@@ -3,10 +3,8 @@
 
 from __future__ import annotations
 
-import argparse
 import csv
 import hashlib
-import io
 import os
 import subprocess
 from pathlib import Path, PurePosixPath
@@ -47,7 +45,6 @@ PUBLIC_MEDIA_FILES = frozenset(
     {
         "diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png",
         "electronica/kicad/control_multigesto/esquematico_de_la_mano.png",
-        "documentacion/figuras/cortes_transversales_stl.png",
     }
 )
 PUBLIC_PDF_FILES = frozenset({"electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"})
@@ -267,68 +264,38 @@ def content_files() -> list[Path]:
     return sorted(files, key=lambda path: path.relative_to(ROOT).as_posix().casefold())
 
 
-def render_manifest(files: list[Path]) -> bytes:
-    stream = io.StringIO(newline="")
-    writer = csv.writer(stream, lineterminator="\n")
-    writer.writerow(MANIFEST_COLUMNS)
-    for path in files:
-        relative = path.relative_to(ROOT).as_posix()
-        classification, rights, destination, notes = classify(relative)
-        writer.writerow((relative, path.stat().st_size, digest(path), classification, rights, destination, notes))
-    return stream.getvalue().encode("utf-8")
-
-
-def render_checksums(files: list[Path], manifest_bytes: bytes) -> bytes:
-    entries = [
-        (path.relative_to(ROOT).as_posix(), digest(path))
-        for path in files
-        if path.is_file() and path.resolve() != CHECKSUMS.resolve()
-    ]
-    entries.append((MANIFEST.relative_to(ROOT).as_posix(), hashlib.sha256(manifest_bytes).hexdigest()))
-    entries.sort(key=lambda item: item[0].casefold())
-    return "".join(f"{sha256}  {relative}\n" for relative, sha256 in entries).encode("utf-8")
-
-
 def write_manifest(files: list[Path]) -> None:
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_bytes(render_manifest(files))
+    with MANIFEST.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(MANIFEST_COLUMNS)
+        for path in files:
+            relative = path.relative_to(ROOT).as_posix()
+            classification, rights, destination, notes = classify(relative)
+            writer.writerow((relative, path.stat().st_size, digest(path), classification, rights, destination, notes))
 
 
 def write_checksums(files: list[Path]) -> None:
-    CHECKSUMS.write_bytes(render_checksums(files, render_manifest(files)))
+    checksum_files = [*files]
+    if MANIFEST.is_file() and MANIFEST.resolve() not in {path.resolve() for path in checksum_files}:
+        checksum_files.append(MANIFEST)
+    checksum_files = sorted(
+        (path for path in checksum_files if path.is_file() and path.resolve() != CHECKSUMS.resolve()),
+        key=lambda path: path.relative_to(ROOT).as_posix().casefold(),
+    )
+    CHECKSUMS.write_text(
+        "".join(f"{digest(path)}  {path.relative_to(ROOT).as_posix()}\n" for path in checksum_files),
+        encoding="utf-8",
+        newline="",
+    )
 
 
-def check_generated_files(files: list[Path]) -> list[str]:
-    expected = {
-        MANIFEST: render_manifest(files),
-    }
-    expected[CHECKSUMS] = render_checksums(files, expected[MANIFEST])
-    return [
-        f"{path.relative_to(ROOT).as_posix()} is missing or out of date"
-        for path, content in expected.items()
-        if not path.is_file() or path.read_bytes() != content
-    ]
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build or verify the public release manifest and SHA-256 list.")
-    parser.add_argument("--check", action="store_true", help="verify generated files without changing them")
-    args = parser.parse_args(argv)
+def main() -> None:
     files = content_files()
-    if args.check:
-        problems = check_generated_files(files)
-        if problems:
-            for problem in problems:
-                print(problem)
-            print("Run `python herramientas/build_release_manifests.py` after staging authorized files.")
-            return 1
-        print(f"Release manifest and SHA256SUMS are current ({len(files)} content files).")
-        return 0
     write_manifest(files)
     write_checksums(files)
     print(f"Indexed {len(files)} content files; SHA256SUMS covers {len(files) + 1} files including the manifest.")
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

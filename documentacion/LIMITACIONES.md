@@ -4,9 +4,6 @@
 
 - El Modo 1 registra dos canales D3/V3; el objetivo de frecuencia configurado no equivale a una tasa física medida.
 - El controlador multigesto no lee las salidas LO del AD8232 ni detecta un electrodo suelto. Las clases dependen de umbrales y patrones calibrados.
-- El candidato adaptativo tiene vigilancia LO opcional, desactivada por defecto debido a GPIO compartidos con los LED actuales. Sus rutas de LO se prueban solo en simulación; no detectarían pérdida de electrodo en la configuración por defecto.
-- La parada por serie del candidato adaptativo es una orden de software; no corta corriente ni sustituye el interruptor físico de la fuente de servos. El sketch no incorpora la interfaz LED del Modo 3 vigente.
-- Las pruebas C++ del candidato usan señales sintéticas y un simulador de Arduino. No miden tiempos ADC reales, jitter, corriente, fuerza, latencia física o movimiento.
 - El análisis exploratorio no separa de forma independiente a personas o sesiones. Sus métricas no establecen generalización ni eficacia clínica.
 
 ## Seguridad eléctrica y mecánica
