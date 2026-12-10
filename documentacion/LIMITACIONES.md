@@ -22,4 +22,4 @@
 
 ## Datos
 
-Cinco CSV sEMG originales ya estaban en la rama base, pero esta auditoría no verificó consentimiento escrito ni requisitos institucionales para su distribución. La revisión de encabezados no encontró identificadores directos; las señales siguen siendo datos fisiológicos de origen humano y la ausencia de nombres no demuestra anonimización. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) y no amplíes su distribución hasta verificar los permisos correspondientes.
+El repositorio distribuye cinco CSV sEMG originales y 24 submuestras equilibradas derivadas con autorización confirmada por el propietario. Las señales son datos fisiológicos de origen humano; la ausencia de nombres en encabezados no demuestra anonimización. Para las submuestras, la identidad de participante no está confirmada, por lo que no se afirma generalización interparticipante. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) antes de reutilizar o ampliar el conjunto.

@@ -26,7 +26,7 @@ Carga `firmware/modo_1/emg_grabar_v3/emg_grabar_v3.ino` desde Arduino IDE o CLI 
 .\.venv-modo_1\Scripts\python.exe software\modo_1\OWO.py
 ```
 
-El destino predeterminado es `datos/datos_originales/`. Cinco registros humanos ya estaban publicados en la rama base y sus permisos siguen pendientes de verificación documental; las nuevas capturas quedan ignoradas por Git. No publiques otros datos humanos ni metadatos derivados sin autorización verificable de uso y redistribución. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+El destino predeterminado es `datos/datos_originales/`. Los cinco registros originales y las 24 submuestras equilibradas están publicados con autorización confirmada por el propietario. Las nuevas capturas quedan ignoradas por Git; no las añadas al repositorio sin permisos que cubran el uso y la redistribución previstos. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
 
 ## 3. Compilar firmware
 

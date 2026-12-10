@@ -4,7 +4,7 @@
 
 Se comparó el repositorio de Ethan `EthanGL1/EMG-Robotic-Hand-ESP32` con el repositorio de referencia local que proporcionó el usuario. La rama actual parte de `origin/main` de Ethan y mantiene el firmware y los activos preexistentes. El repositorio de referencia no se modificó.
 
-La copia se limitó a código genérico y pruebas sintéticas. No se copiaron las 24 muestras sEMG, los 18 bloques, las seis grabaciones fuente, modelos JSON por participante, resultados de personas, gráficas de desempeño humano, identificadores ni salidas producidas por los scripts de evaluación de la referencia. La fuente condiciona la divulgación de los datos humanos a verificar permisos documentados e institucionales; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+La publicación actual incluye las 24 submuestras equilibradas y sus manifiestos desde el paquete local proporcionado para este proyecto. No incluye los 18 bloques, las seis grabaciones completas, modelos JSON por participante, resultados de personas, gráficas de desempeño humano ni salidas de evaluación de la referencia. La nota anterior de revisión sobre dos participantes no se puede mapear a los IDs del paquete equilibrado; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md). El propietario confirmó la autorización para publicar las submuestras; no se declara aprobación ética.
 
 ## Comparación funcional
 
@@ -14,7 +14,7 @@ La copia se limitó a código genérico y pruebas sintéticas. No se copiaron la
 | Calibración y decisión | Calibración por fases del multigesto, con su interfaz serial/LED propia. | Línea base/MVC, RMS o MAV, umbral adaptativo, anti-cocontracción, un modo de dos canales y otro proporcional. | La calibración automática del candidato se documenta por separado; no se mezcla con el protocolo LED de Ethan. |
 | Seguridad de señal | El controlador vigente no lee LO y no detecta pérdida de electrodos. | La cadena de referencia tiene detección LO configurable, saturación, señal plana, watchdog y timeout. | Se preserva parte de la lógica en el candidato. LO queda desactivado por defecto porque sus GPIO propuestos chocan con LED de Ethan. Estas protecciones solo tienen pruebas sintéticas. |
 | Pinout | EMG 34/35; servos 23/22/21/19/18; LED 32/33/26/27/14. | EMG 34/35; servos 23/22/21/19/18; propuesta LO 32/33/25/26. | Se adaptó el sentido angular invertido del pulgar. El candidato no conserva LED y no es plug-and-play; hay que resolver LO/LED y revisar alimentación antes de usarlo. |
-| Evidencia | Cinco registros sEMG publicados, 23 STL, proyecto KiCad, software de adquisición/análisis y documentación existente. | Incluye más material experimental y modelos locales del equipo de referencia. | Se mantienen los archivos rastreados de Ethan; no se incorporan resultados ni modelos de la referencia. El análisis biomecánico reportado y la figura geométrica aportados por el equipo se documentan con límites explícitos. |
+| Evidencia | Cinco registros sEMG originales y 24 submuestras equilibradas publicadas, 23 STL, proyecto KiCad y software de adquisición/análisis. | Incluye material experimental y modelos locales del equipo de referencia. | Se mantienen los archivos rastreados de Ethan y se añade el paquete local de submuestras con sus manifiestos; no se incorporan los bloques, grabaciones completas ni modelos de la referencia. El análisis biomecánico reportado conserva sus límites explícitos. |
 
 ## Archivos de control transferidos
 

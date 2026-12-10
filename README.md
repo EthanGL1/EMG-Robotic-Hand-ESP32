@@ -1,12 +1,12 @@
 # Mano robótica EMG con ESP32
 
-[![Quality checks](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml/badge.svg?branch=codex/academic-delivery-pending-20261210)](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml?query=branch%3Acodex%2Facademic-delivery-pending-20261210)
+[![Quality checks](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml?query=branch%3Amain)
 
-Prototipo universitario para capturar señales de electromiografía superficial (sEMG), analizarlas offline y controlar una mano mecánica mediante ESP32. Este repositorio conserva firmware, software Python, cinco registros sEMG, una selección de 23 mallas STL, un proyecto KiCad y documentación de métodos y límites.
+Prototipo universitario para capturar señales de electromiografía superficial (sEMG), analizarlas offline y controlar una mano mecánica mediante ESP32. Este repositorio conserva firmware, software Python, cinco registros sEMG originales y 24 submuestras equilibradas derivadas, una selección de 23 mallas STL, un proyecto KiCad y documentación de métodos y límites.
 
 > **Alcance:** no es un dispositivo médico ni una prótesis validada. Tener código, esquemas o STL no demuestra que el montaje esté cableado, sea seguro o funcione físicamente.
 
-> **Datos humanos:** la rama base ya contiene cinco CSV de sEMG de personas reales. Esta auditoría no verificó consentimiento escrito ni requisitos institucionales de publicación. Los datos adicionales y modelos por participante del repositorio de referencia no se copiaron. Revisa [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md) antes de distribuir o reutilizar registros.
+> **Datos humanos:** el propietario confirmó que cuenta con autorización de las personas participantes para publicar los cinco CSV originales y las 24 submuestras equilibradas. No se publica documentación personal ni se afirma aprobación ética. La cantidad de archivos no equivale a la cantidad de participantes; la identidad de participantes de las submuestras no está confirmada. Consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md) y [la guía del conjunto equilibrado](datos/muestras_equilibradas/README.md).
 
 ## Cómo se relacionan los modos
 
@@ -64,7 +64,7 @@ El [análisis biomecánico](documentacion/ANALISIS_BIOMECANICO.md) separa longit
 
 ## Datos, seguridad y atribución
 
-El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe cinco CSV heredados de la rama base y sus esquemas; sus permisos de publicación siguen sin verificación documental. La cantidad de archivos no permite inferir cuántas personas participaron. Nuevas capturas y resultados locales permanecen fuera de Git; no amplíes el conjunto sin revisar [privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md).
+El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe los cinco registros originales y las 24 submuestras equilibradas disponibles. Cada submuestra contiene 98.000 filas; el paquete documenta seis grupos de grabación, pero no proporciona una correspondencia verificada entre grupos y participantes. Nuevas capturas y resultados locales permanecen fuera de Git; publica otros datos únicamente con permisos correspondientes y documentación de procedencia.
 
 Antes de energizar: revisa el [mapa de pines](documentacion/ASIGNACION_DE_PINES.md), los [límites técnicos](documentacion/LIMITACIONES.md), la alimentación real de los servos y la limitación de corriente de los LED. Debe existir un medio físico para desconectar la alimentación de actuadores. No conectes electrodos a una persona para validar solo software.
 

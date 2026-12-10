@@ -1,21 +1,19 @@
 # Privacidad y datos humanos
 
-## Decisión de transferencia
+## Datos publicados y permisos
 
-No se copiaron al repositorio de Ethan las 24 muestras sEMG, los 18 bloques, las seis grabaciones fuente ni los modelos JSON por participante del repositorio de referencia. La documentación del repositorio de origen indica que son señales humanas y derivados que deben permanecer privados hasta verificar permisos documentados de las personas representadas, requisitos institucionales y derechos de los activos.
+El repositorio contiene cinco registros originales en datos/datos_originales/ y 24 submuestras equilibradas derivadas en datos/muestras_equilibradas/. El propietario del repositorio confirmó que cuenta con autorización de las personas participantes para la distribución pública de estos archivos. No se publican documentos personales de participantes. Esta confirmación no se presenta como un consentimiento adjunto ni como aprobación de un comité de ética.
 
-Las 24 muestras son unidades vinculadas a seis grabaciones fuente y a dos participantes etiquetados en el conjunto principal; no representan 24 personas independientes. Los 18 bloques son particiones de esas fuentes, no sujetos ni nuevas sesiones independientes. Esta relación debe conservarse si el equipo llega a publicar los datos.
+Los CSV contienen señales sEMG de origen humano. La revisión de nombres de archivos, encabezados y campos de identificación visibles no encontró nombres ni datos de contacto directos. Esto no constituye una evaluación completa del riesgo de reidentificación ni demuestra anonimización. No se asigna una licencia general de reutilización a los datos.
 
-## Datos que ya existían en el repositorio de Ethan
+## Unidad de datos e identidad de participantes
 
-La rama base de Ethan (`0cf5464`) ya contenía cinco CSV originales de sEMG humana. Esta PR no los copia desde el repositorio de referencia. En la revisión no se encontraron consentimientos escritos ni la revisión institucional necesarios para corroborar su publicación. Por eso, el README y el manifiesto ahora registran los permisos como pendientes, no como un hecho verificado.
+El paquete equilibrado incluye 24 submuestras asociadas a seis grupos de grabación, R01–R06. Cada CSV contiene 14 ensayos, no 14 sujetos. El manifiesto marca la identidad del participante como no confirmada; por eso, la documentación de este paquete no atribuye un número verificado de participantes.
 
-No encontrar nombres o contactos en encabezados no prueba que una señal fisiológica sea anónima ni que pueda divulgarse. GitHub mantiene público el contenido preexistente de la rama base y su historial: esta PR no resuelve esa exposición. Antes de integrar o anunciar una publicación, el equipo debe confirmar documentalmente los permisos y requisitos aplicables para cada registro. Si no se pueden confirmar, debe restringir el repositorio y evaluar la retirada de los archivos y su historial público; restringir la visibilidad por sí solo no elimina copias previas.
+Una nota anterior de revisión del repositorio de referencia describió dos participantes y 18 bloques vinculados a seis grabaciones. La carpeta local publicada no incluye una tabla que relacione cada archivo con esos participantes ni los CSV de los 18 bloques. Esa cifra no se atribuye aquí a las 24 submuestras sin un mapeo verificable. Los bloques y grabaciones fuente completos no se incluyen en este paquete.
 
-## Condiciones para transferir los datos de referencia
+## Uso y nuevas publicaciones
 
-1. Confirmar que el consentimiento de cada participante permite almacenar y divulgar públicamente la señal EMG y sus derivados.
-2. Confirmar las condiciones de la institución y, si corresponde, la revisión ética aplicable.
-3. Confirmar derechos de publicación para cada grabación, bloque, modelo y material asociado.
-4. Documentar cualquier anonimización como evaluación de riesgo; quitar nombres no basta.
-5. Si la divulgación no está autorizada, conservar los archivos en el repositorio privado y publicar solo código, esquemas y datos sintéticos claramente identificados.
+Para análisis predictivos, separa entrenamiento y prueba por participante real cuando exista una correspondencia verificable. Mientras la identidad permanezca desconocida, agrupa como mínimo por registro de origen y no repartas ensayos de una misma grabación entre ambos conjuntos. No afirmes validación interparticipante a partir de estos 24 CSV.
+
+Antes de añadir otras capturas, modelos o resultados humanos, confirma que las autorizaciones cubran el tipo de dato, su publicación y el uso previsto. Revisa también los requisitos institucionales aplicables. Si se detecta información directa de identificación o una restricción de redistribución, no la publiques y solicita una revisión del conjunto afectado.

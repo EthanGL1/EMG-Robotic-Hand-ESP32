@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Submuestras sEMG equilibradas
+
+- Se publicaron 24 submuestras equilibradas de seis grupos de grabación, junto con los manifiestos e instrucciones de origen.
+- Se actualizaron la documentación de datos, privacidad, procedencia, permisos confirmados por el propietario y los manifiestos de publicación y SHA-256.
+- La identidad de participantes del paquete equilibrado permanece sin confirmar; no se presenta el conjunto como 24 personas ni se afirma validación interparticipante.
+
 ## 2026-12-09 — Documentación, materiales y publicación
 
 - Se consolidó la lista de materiales con costos reportados por el propietario y referencias comerciales fechadas de Walmart Estados Unidos.

@@ -47,7 +47,7 @@ GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa h
 
 - `firmware/`: sketches activos, descripciones de implementaciones y compilación.
 - `software/`: adquisición, protocolos, análisis y dependencias separadas.
-- `datos/datos_originales/`: contiene cinco CSV sEMG humanos heredados de la rama base, con permisos de publicación pendientes de verificación; las nuevas capturas siguen ignoradas por Git. Consulta `PRIVACIDAD_Y_DATOS.md`.
+- `datos/datos_originales/`: contiene cinco registros sEMG originales; `datos/muestras_equilibradas/` contiene 24 submuestras derivadas y sus manifiestos. El propietario confirmó la autorización de distribución pública; las nuevas capturas siguen ignoradas por Git. Consulta `PRIVACIDAD_Y_DATOS.md`.
 - `datos/resultados/`: destino local de datos derivados.
 - `electronica/kicad/`: el proyecto editable vigente del Modo 3.
 - `electronica/materiales_y_costos/`: componentes, materiales, cantidades conocidas y datos pendientes.

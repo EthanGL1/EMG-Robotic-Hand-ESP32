@@ -1,8 +1,8 @@
-# Registros sEMG publicados
+# Registros sEMG originales
 
-Esta carpeta contiene cinco CSV originales de sEMG de personas reales que ya estaban versionados en la rama base del repositorio de Ethan; esta PR no los incorpora desde el repositorio de referencia. En esta auditoría no se verificaron consentimientos escritos ni requisitos institucionales de divulgación. El repositorio de referencia incluye una condición de privacidad para sus señales humanas y modelos por participante. Por tanto, este inventario no certifica autorización pública, anonimización ni aprobación ética. La ausencia de nombres o datos de contacto en los encabezados no basta para demostrar que la señal biométrica pueda divulgarse.
+Esta carpeta contiene cinco CSV originales de sEMG de origen humano. El propietario del repositorio confirmó que cuenta con autorización para su distribución pública. Esa confirmación no se presenta como documento de consentimiento ni como aprobación ética. Los archivos conservan sus nombres y contenidos.
 
-La revisión de encabezados y campos de texto no encontró campos directos de identidad o contacto; las etiquetas corresponden a gestos o fases experimentales. Esto no es una evaluación de riesgo de reidentificación ni una autorización de publicación. Antes de mantener estos datos disponibles públicamente, el equipo debe documentar permisos de cada persona representada y revisar los requisitos institucionales. Si no se pueden confirmar, hay que restringir el repositorio y evaluar la retirada de los datos y su historial. Los registros conservan su contenido original. Los tamaños y SHA-256 se registran en [`../../SHA256SUMS.txt`](../../SHA256SUMS.txt) y [`../../documentacion/MANIFIESTO_DE_PUBLICACION.csv`](../../documentacion/MANIFIESTO_DE_PUBLICACION.csv).
+Los campos visibles describen tiempos, canales, etiquetas y repeticiones; esto no constituye una evaluación integral del riesgo de reidentificación ni permite afirmar anonimización. No se asigna una licencia general de reutilización a los datos.
 
 | Archivo | Registros | Canales sEMG | Columnas | Finalidad experimental |
 |---|---:|---|---|---|
@@ -13,3 +13,7 @@ La revisión de encabezados y campos de texto no encontró campos directos de id
 | `emg_dual_20261124_174114.csv` | 405.905 | `flexores_mV`, `extensores_mV` | `t_ms`, `flexores_mV`, `extensores_mV`, `etiqueta`, `clase_id`, `repeticion`, `fase`, `tiempo_fase_ms` | Registro simultáneo de dos canales, con etiquetas de gesto y fase experimental. |
 
 El total es de 1.081.463 registros. Las cantidades son filas de datos, sin contar encabezados. Conserva los CSV originales sin modificar. Los analizadores aceptan esquemas de columnas distintos al protocolo D3/V3; consulta [datos y modelos](../../documentacion/DATOS_Y_MODELOS.md), ya que este protocolo no se convierte automáticamente al esquema de entrenamiento.
+
+Las 24 submuestras equilibradas derivadas disponibles están documentadas por separado en [datos/muestras_equilibradas](../muestras_equilibradas/README.md). No son 24 participantes ni reemplazan los archivos originales.
+
+Los tamaños y SHA-256 se registran en [SHA256SUMS.txt](../../SHA256SUMS.txt) y [MANIFIESTO_DE_PUBLICACION.csv](../../documentacion/MANIFIESTO_DE_PUBLICACION.csv).

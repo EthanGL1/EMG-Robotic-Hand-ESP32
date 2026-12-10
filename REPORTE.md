@@ -56,7 +56,7 @@ flowchart LR
 
 ## 3. Registros EMG y análisis
 
-El índice del repositorio enumera cinco registros sEMG humanos que ya existían en la rama base. Esta auditoría no encontró documentos que permitan verificar permisos para su distribución pública o requisitos institucionales. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización, y no se afirma aprobación de un comité de ética; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Los CSV se mantienen originales; Actions no procesa su contenido.
+El repositorio contiene cinco registros originales sEMG y 24 submuestras equilibradas derivadas. El propietario confirmó que cuenta con autorización para distribuir públicamente estos archivos; no se publica documentación personal ni se afirma aprobación de un comité de ética. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización. Las 24 submuestras se agrupan por seis registros de origen y la identidad de participante no está confirmada; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Actions no procesa el contenido de los CSV.
 
 | Archivo | Filas | Canales | Repeticiones de gestos reportadas por etiquetas | Observación para el entrenador actual |
 |---|---:|---|---:|---|
@@ -65,6 +65,8 @@ El índice del repositorio enumera cinco registros sEMG humanos que ya existían
 | `emg_20261124_134402.csv` | 72.083 | 1 | 2–4 por clase observada | No cumple el mínimo de cuatro repeticiones para todas las clases del entrenador actual. |
 | `emg_20261124_163514.csv` | 296.875 | 1 | 8 por cada una de 6 clases | Esquema histórico de una señal; cumple el recuento mínimo, sin separar sesiones/personas. |
 | `emg_dual_20261124_174114.csv` | 405.905 | 2 | 8 por cada una de 7 clases | Incluye extensión y campos de fase; el esquema histórico acepta los dos canales tras normalización explícita. |
+
+Además, el repositorio incluye 24 submuestras equilibradas de seis registros de origen, con 98.000 filas por archivo y 14 ensayos por muestra. Su método, columnas y manifiestos se describen en [la guía del conjunto equilibrado](datos/muestras_equilibradas/README.md). La identidad de participantes no está confirmada en ese paquete; no se consideran 24 sujetos independientes.
 
 El código de características usa reposo y gesto de una misma repetición, filtra ambos segmentos y extrae una ventana configurada entre 0,5 y 3,0 s desde el inicio del movimiento. La documentación de colocación de electrodos y preparación de piel aún no está registrada; la literatura metodológica describe esos factores como parte importante de la adquisición y la interpretación de sEMG (De Luca, 1997; Hermens et al., 2000). La configuración del entrenador se resume abajo; las cifras describen código, no rendimiento observado.
 
@@ -160,7 +162,7 @@ La revisión ejecuta tres suites Python, pruebas C++ sintéticas del candidato y
 
 1. Confirmar autores, contribuciones, origen de firmware/modelos/CAD y licencia apropiada para el software propio. No existe una licencia general del repositorio.
 2. Confirmar el PDF de la rúbrica y los requisitos exactos de participantes, repeticiones, informe y demostración.
-3. Resolver la autorización de los CSV humanos ya presentes en la rama base y documentar permisos, procedencia y número de personas; revisar [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). No inferir participantes a partir de la cantidad de archivos.
+3. Mantener documentados los permisos confirmados por el propietario y la procedencia de los datos; obtener un mapeo verificable de participantes si se pretende evaluar generalización interparticipante. No inferir participantes a partir de la cantidad de archivos.
 4. Completar fotografías propias de piezas impresas y conjunto montado, con material, perfil de laminado, orientación, tolerancias y ajustes observados.
 5. Revisar el esquemático ERC y compararlo con el cableado real. Confirmar modelo/capacidad de la fuente de servos, tierra común cuando corresponda y protección de LED/actuadores.
 6. Compilar y cargar el firmware con la placa, core, bibliotecas y pines realmente usados; conservar versiones y salida de compilación.
