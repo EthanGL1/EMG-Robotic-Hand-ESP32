@@ -72,6 +72,7 @@ dist/
 *.png
 !diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png
 !electronica/kicad/control_multigesto/esquematico_de_la_mano.png
+!documentacion/figuras/cortes_transversales_stl.png
 
 # Datos tabulares y científicos locales; publicar solo las excepciones autorizadas
 *.csv
