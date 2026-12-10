@@ -19,3 +19,9 @@ El paquete entregado conserva sin alterar sus datos originales el campo `partici
 Para análisis predictivos, separa entrenamiento y prueba por `participante_id_asignado` cuando el objetivo sea estimar generalización entre participantes. Con solo dos participantes, reporta resultados descriptivos por participante y limita cualquier estimación agrupada. Para particiones dentro de participante, agrupa como mínimo por registro de origen y no distribuyas ensayos de una misma grabación entre entrenamiento y prueba.
 
 Antes de añadir otras capturas, modelos o resultados humanos, confirma que los permisos cubran el tipo de dato, su publicación y el uso previsto; revisa también los requisitos institucionales aplicables. Si se detecta información directa de identificación o una restricción de redistribución, no publiques el archivo afectado.
+
+## Alcance de la retirada del historial de GitHub
+
+Comprobación del 10 de diciembre de 2026: el árbol y el historial alcanzable de `main` contienen las 24 submuestras publicadas y no contienen los cinco CSV anteriores. Sin embargo, los refs internos `refs/pull/2/head`, `refs/pull/3/head` y `refs/pull/4/head` siguen apuntando a commits cuyos árboles incluyen esos archivos. `refs/pull/1/head` no los incluye.
+
+Los refs `refs/pull/*` son administrados por GitHub y son de solo lectura; un push normal o forzado a `main` no los elimina. La [guía de GitHub para retirar datos sensibles](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) indica contactar a GitHub Support para los refs de pull requests y objetos retenidos cuando corresponda. GitHub evalúa si el caso cumple sus criterios. No se ha enviado una solicitud a Support ni se ha confirmado una purga del lado del servidor; por ello, solo puede afirmarse que `main` está limpio, no que los datos hayan desaparecido de todas las referencias, cachés o almacenamiento de GitHub.
