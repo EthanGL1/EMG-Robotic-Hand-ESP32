@@ -26,7 +26,7 @@ Carga `firmware/modo_1/emg_grabar_v3/emg_grabar_v3.ino` desde Arduino IDE o CLI 
 .\.venv-modo_1\Scripts\python.exe software\modo_1\OWO.py
 ```
 
-El destino predeterminado es `datos/datos_originales/`. Los cinco registros originales y las 24 submuestras equilibradas están publicados con autorización confirmada por el propietario. Las nuevas capturas quedan ignoradas por Git; no las añadas al repositorio sin permisos que cubran el uso y la redistribución previstos. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+El destino predeterminado de las capturas originales es `datos/datos_originales/`; los CSV de esa carpeta quedan ignorados por Git. El único conjunto EMG publicado son las 24 submuestras equilibradas de [datos/muestras_equilibradas](../datos/muestras_equilibradas/README.md). No añadas otras capturas al repositorio sin permisos que cubran el uso y la redistribución previstos. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
 
 ## 3. Compilar firmware
 

@@ -82,14 +82,9 @@ dist/
 !documentacion/MANIFIESTO_DE_PUBLICACION.csv
 !electronica/materiales_y_costos/BOM.csv
 
-# Ignorar capturas nuevas; incluir únicamente los cinco CSV originales autorizados
+# Las capturas originales locales no se publican
 /datos/datos_originales/*.csv
-!/datos/datos_originales/emg_20261124_095357.csv
-!/datos/datos_originales/emg_20261124_095444.csv
-!/datos/datos_originales/emg_20261124_134402.csv
-!/datos/datos_originales/emg_20261124_163514.csv
-!/datos/datos_originales/emg_dual_20261124_174114.csv
-# Submuestras equilibradas autorizadas y sus manifiestos; nuevas capturas siguen excluidas
+# Publicar únicamente las 24 submuestras equilibradas autorizadas y sus manifiestos
 /datos/muestras_equilibradas/*.csv
 !/datos/muestras_equilibradas/manifest_ensayos.csv
 !/datos/muestras_equilibradas/manifest_muestras.csv

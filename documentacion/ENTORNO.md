@@ -15,4 +15,4 @@ Usa un entorno virtual distinto para cada archivo de dependencias. Las instrucci
 
 ## Salidas y hardware
 
-Las rutas comunes se definen en `software/project_paths.py`. Los cinco CSV originales y las 24 submuestras equilibradas están versionados con autorización de distribución confirmada por el propietario; las nuevas capturas y los resultados de análisis permanecen locales e ignorados por Git. Cierra el monitor serial antes de iniciar una aplicación que use el puerto.
+Las rutas comunes se definen en `software/project_paths.py`. Solo las 24 submuestras equilibradas están publicadas; las capturas originales y los resultados de análisis permanecen locales e ignorados por Git. Cierra el monitor serial antes de iniciar una aplicación que use el puerto.

@@ -1,33 +1,23 @@
 # Datos y modelos
 
-## Datos sEMG
+## Conjunto sEMG publicado
 
-El repositorio contiene cinco registros originales de sEMG en [datos/datos_originales](../datos/datos_originales/) y 24 submuestras equilibradas derivadas en [datos/muestras_equilibradas](../datos/muestras_equilibradas/). El propietario confirmó que cuenta con autorización para la distribución pública de ambos conjuntos. Esta confirmación no equivale a una aprobación ética ni establece una licencia general de reutilización. La ausencia de nombres en los esquemas no demuestra anonimización; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+El único conjunto de señales sEMG publicado en el árbol actual contiene 24 CSV en [datos/muestras_equilibradas](../datos/muestras_equilibradas/README.md). Cada archivo contiene 98.000 filas de datos y 14 ensayos: dos por cada uno de siete gestos, con reposo previo. El total es de 2.352.000 filas. Las columnas originales son t_ms, flexores_mV, extensores_mV, etiqueta, clase_id, repeticion, fase y tiempo_fase_ms.
 
-| Archivo | Registros | Canales | Esquema de columnas | Finalidad |
-|---|---:|---|---|---|
-| `emg_20261124_095357.csv` | 9.740 | `mV` | `t_ms`, `mV`, `etiqueta`, `repeticion` | Reposo y gesto anular, captura monocanal. |
-| `emg_20261124_095444.csv` | 296.860 | `mV` | `t_ms`, `mV`, `etiqueta`, `repeticion` | Reposo, gestos de dedos y puño, captura monocanal. |
-| `emg_20261124_134402.csv` | 72.083 | `mV` | `t_ms`, `mV`, `etiqueta`, `repeticion` | Reposo, gestos de dedos y puño, captura monocanal. |
-| `emg_20261124_163514.csv` | 296.875 | `mV` | `t_ms`, `mV`, `etiqueta`, `repeticion` | Reposo, gestos de dedos y puño, captura monocanal. |
-| `emg_dual_20261124_174114.csv` | 405.905 | `flexores_mV`, `extensores_mV` | `t_ms`, `flexores_mV`, `extensores_mV`, `etiqueta`, `clase_id`, `repeticion`, `fase`, `tiempo_fase_ms` | Captura simultánea de dos canales con etiquetas de gesto y fase. |
+El paquete incluye 24 filas de muestra, 672 filas de segmentos y seis registros de origen en sus manifiestos. Los archivos corresponden a seis grupos de grabación, no a 24 personas. El campo de identidad de participante está marcado como no confirmado. Una nota anterior de revisión describió dos participantes y 18 bloques para un conjunto de referencia, pero no se proporciona un mapeo verificable entre esos datos y los CSV publicados aquí.
 
-El conjunto original suma 1.081.463 filas de datos, sin contar encabezados. La finalidad se limita a documentar registros etiquetados para análisis offline; no se infiere un resultado de desempeño físico a partir de ellos.
+La preparación conserva filas y columnas fuente, selecciona por registro y gesto dos repeticiones por submuestra y mantiene límites de ensayo. Los tiempos pueden contener saltos o duplicados. No se deben crear ventanas ni filtrar a través de límites de ensayo; consulta los manifiestos y la guía del conjunto.
 
-## Submuestras equilibradas
+El propietario confirmó la autorización de distribución pública de estas 24 submuestras. No se afirma aprobación ética ni anonimización completa y no se asigna una licencia general de reutilización. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
 
-El paquete contiene 24 CSV, cada uno con 98.000 filas de datos, 14 ensayos y ocho columnas: t_ms, flexores_mV, extensores_mV, etiqueta, clase_id, repeticion, fase y tiempo_fase_ms. Cada muestra contiene dos ensayos por cada uno de siete gestos, con reposo previo. En total son 2.352.000 filas. Los archivos, instrucciones y manifiestos están en [datos/muestras_equilibradas](../datos/muestras_equilibradas/README.md).
+## Análisis y límites de validación
 
-El paquete agrupa los ensayos por seis registros de origen. Su campo de identidad de participante está marcado como no confirmado. Una nota de revisión previa describe dos participantes y 18 bloques para un conjunto de referencia, pero no proporciona un mapeo verificable con estos archivos. Para evitar fuga entre entrenamiento y prueba, agrupa por grabación de origen como mínimo y no afirmes validación interparticipante sin IDs reales.
+El entrenador offline acepta esquemas con etiqueta/repeticion y mV, o con flexores_mV/extensores_mV. El protocolo D3/V3 usa movement/repetition y emg1_mV/emg2_mV; las etiquetas y la semántica de repetición no son equivalentes y no se convierten automáticamente.
 
-Las herramientas de análisis admiten esquemas con etiqueta/repeticion y mV, o con los canales flexores_mV/extensores_mV. El protocolo D3/V3 usa movement/repetition y emg1_mV/emg2_mV; no se transforma automáticamente porque las etiquetas y la semántica de repetición no son equivalentes. Cada identificador de repetición debe corresponder a una sola etiqueta. El analizador de machine learning requiere al menos cuatro repeticiones válidas por clase para cuatro pliegues.
+Cada CSV equilibrado contiene dos repeticiones por gesto. Un archivo individual no alcanza el mínimo de cuatro repeticiones válidas por clase que requiere el analizador para cuatro pliegues. El software no combina automáticamente los 24 archivos ni agrupa la validación por participante. Separa por participante real si se obtiene un mapeo verificable; mientras tanto, agrupa como mínimo por registro de origen y no afirmes evaluación interparticipante.
 
-## Adquisición y productos derivados
+La validación cruzada estratificada aleatoria puede repartir repeticiones de una misma sesión entre pliegues; no demuestra generalización a nuevas personas o sesiones. El modelo PyTorch es offline, no se distribuye ni se carga en el firmware.
 
-OWO 3.2.0 captura tramas D3/V3 y guarda archivos localmente en `datos/datos_originales/`. Las utilidades seriales auxiliares usan rutas resueltas por `software/project_paths.py`. Los resultados derivados pertenecen a `datos/resultados/`, carpeta local ignorada por Git.
+## Capturas y resultados locales
 
-## Modelo offline
-
-El modelo PyTorch permite regresión logística o una MLP y extrae un vector de características por repetición. La validación cruzada estratificada aleatoria puede repartir repeticiones de la misma sesión entre pliegues; por ello no demuestra generalización a personas o sesiones nuevas. El programa rechaza las combinaciones de etiquetas y formatos que no cumplen el esquema esperado.
-
-El archivo de modelo `.pt` no se distribuye ni se carga en firmware. El controlador de la mano no ejecuta inferencia PyTorch.
+OWO y las utilidades de adquisición guardan nuevas capturas localmente en datos/datos_originales/, directorio ignorado por Git. Los resultados derivados corresponden a datos/resultados/, también ignorado. Las capturas locales no se publican automáticamente.

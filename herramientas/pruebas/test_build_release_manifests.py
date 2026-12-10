@@ -80,7 +80,8 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.assertTrue(builder.is_public_release_path("diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png"))
         self.assertTrue(builder.is_public_release_path("electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"))
         self.assertTrue(builder.is_public_release_path("documentacion/figuras/cortes_transversales_stl.png"))
-        self.assertTrue(builder.is_public_release_path("datos/datos_originales/emg_20261124_095357.csv"))
+        self.assertFalse(builder.is_public_release_path("datos/datos_originales/emg_20261124_095357.csv"))
+        self.assertTrue(builder.is_public_release_path("datos/muestras_equilibradas/muestras/M01_R01.csv"))
         self.assertFalse(builder.is_public_release_path("documentacion/evidence/erc-report.pdf"))
         self.assertFalse(builder.is_public_release_path("sessions/session.csv"))
         self.assertFalse(builder.is_public_release_path("datos/datos_originales/unlisted.csv"))
@@ -121,13 +122,14 @@ class TrackedFileInventoryTests(unittest.TestCase):
 
 
 class HumanDataRightsClassificationTests(unittest.TestCase):
-    def test_existing_human_emg_is_not_marked_as_authorized(self) -> None:
+    def test_only_balanced_subsamples_are_marked_as_owner_confirmed(self) -> None:
         classification, rights, destination, _notes = builder.classify(
-            "datos/datos_originales/emg_dual_20261124_174114.csv"
+            "datos/muestras_equilibradas/muestras/M01_R01.csv"
         )
-        self.assertEqual(classification, "HUMAN_ORIGIN_DATA_RIGHTS_REVIEW_PENDING")
-        self.assertIn("no verificados documentalmente", rights)
-        self.assertEqual(destination, "EXISTING_PUBLIC_BASELINE_PENDING_REVIEW")
+        self.assertEqual(classification, "HUMAN_ORIGIN_DATA_RIGHTS_OWNER_CONFIRMED")
+        self.assertIn("confirma", rights)
+        self.assertEqual(destination, "PUBLIC_PACKAGE_OWNER_CONFIRMED")
+        self.assertFalse(builder.is_public_release_path("datos/datos_originales/emg_dual_20261124_174114.csv"))
 
 
 if __name__ == "__main__":

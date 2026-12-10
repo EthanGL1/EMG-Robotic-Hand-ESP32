@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-Este informe describe el alcance que puede comprobarse en el repositorio: firmware ESP32 para adquisición y accionamiento, herramientas Python para adquisición/análisis offline, cinco archivos CSV sEMG publicados, una selección de 23 mallas STL, un esquemático KiCad del Modo 3, un candidato experimental de control adaptativo con pruebas sintéticas y documentación de uso, datos y límites.
+Este informe describe el alcance que puede comprobarse en el repositorio: firmware ESP32 para adquisición y accionamiento, herramientas Python para adquisición/análisis offline, 24 submuestras equilibradas sEMG, una selección de 23 mallas STL, un esquemático KiCad del Modo 3, un candidato experimental de control adaptativo con pruebas sintéticas y documentación de uso, datos y límites.
 
 El proyecto se presenta como prototipo universitario, no como dispositivo médico ni prótesis validada. El repositorio distingue tres flujos: captura EMG, análisis offline y control de servos. El modelo PyTorch no se ejecuta en el ESP32; el control multigesto usa umbrales y patrones calibrados. Las pruebas de software no sustituyen compilación/carga local, movimiento físico, mediciones biomecánicas ni revisión de seguridad.
 
@@ -56,17 +56,13 @@ flowchart LR
 
 ## 3. Registros EMG y análisis
 
-El repositorio contiene cinco registros originales sEMG y 24 submuestras equilibradas derivadas. El propietario confirmó que cuenta con autorización para distribuir públicamente estos archivos; no se publica documentación personal ni se afirma aprobación de un comité de ética. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización. Las 24 submuestras se agrupan por seis registros de origen y la identidad de participante no está confirmada; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Actions no procesa el contenido de los CSV.
+El único conjunto sEMG publicado consta de 24 submuestras equilibradas autorizadas por el propietario. No se publica documentación personal ni se afirma aprobación de un comité de ética. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización. Las submuestras se agrupan por seis registros de origen y la identidad de participante no está confirmada; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Actions no procesa el contenido de los CSV.
 
-| Archivo | Filas | Canales | Repeticiones de gestos reportadas por etiquetas | Observación para el entrenador actual |
-|---|---:|---|---:|---|
-| `emg_20261124_095357.csv` | 9.740 | 1 | 1 de anular | Una clase/repetición; insuficiente para validación cruzada de cuatro pliegues. |
-| `emg_20261124_095444.csv` | 296.860 | 1 | 8 por cada una de 6 clases | Esquema histórico de una señal; cumple el recuento mínimo, sin separar sesiones/personas. |
-| `emg_20261124_134402.csv` | 72.083 | 1 | 2–4 por clase observada | No cumple el mínimo de cuatro repeticiones para todas las clases del entrenador actual. |
-| `emg_20261124_163514.csv` | 296.875 | 1 | 8 por cada una de 6 clases | Esquema histórico de una señal; cumple el recuento mínimo, sin separar sesiones/personas. |
-| `emg_dual_20261124_174114.csv` | 405.905 | 2 | 8 por cada una de 7 clases | Incluye extensión y campos de fase; el esquema histórico acepta los dos canales tras normalización explícita. |
+| Conjunto publicado | Archivos | Filas por archivo | Filas totales | Canales y estructura |
+|---|---:|---:|---:|---|
+| Submuestras equilibradas | 24 | 98.000 | 2.352.000 | Dos canales sEMG; 14 ensayos por archivo, dos por cada uno de siete gestos, con reposo previo. |
 
-Además, el repositorio incluye 24 submuestras equilibradas de seis registros de origen, con 98.000 filas por archivo y 14 ensayos por muestra. Su método, columnas y manifiestos se describen en [la guía del conjunto equilibrado](datos/muestras_equilibradas/README.md). La identidad de participantes no está confirmada en ese paquete; no se consideran 24 sujetos independientes.
+Los archivos están organizados en seis grupos de grabación. El paquete conserva ocho columnas y su procedimiento se describe en [la guía de las submuestras equilibradas](datos/muestras_equilibradas/README.md). Los CSV contienen dos repeticiones por gesto cada uno; un archivo individual no alcanza el mínimo de cuatro repeticiones por clase que requiere el entrenador para cuatro pliegues. Las 24 submuestras no se consideran 24 sujetos independientes.
 
 El código de características usa reposo y gesto de una misma repetición, filtra ambos segmentos y extrae una ventana configurada entre 0,5 y 3,0 s desde el inicio del movimiento. La documentación de colocación de electrodos y preparación de piel aún no está registrada; la literatura metodológica describe esos factores como parte importante de la adquisición y la interpretación de sEMG (De Luca, 1997; Hermens et al., 2000). La configuración del entrenador se resume abajo; las cifras describen código, no rendimiento observado.
 
@@ -142,21 +138,19 @@ El repositorio distribuye 23 mallas STL seleccionadas y el PNG de inventario. Lo
 
 **Figura 6. Inventario geométrico de STL.** Los pesos y cuerpos indicados por la figura son estimaciones geométricas; no predicen G-code, consumo real, soportes, tolerancias ni resultado de impresión.
 
-## 7. Verificaciones del repositorio
+## 7. Verificaciones documentadas
 
-La revisión ejecuta tres suites Python, pruebas C++ sintéticas del candidato y compilación sintáctica Python. Pasan **115/115 comprobaciones locales**: 87 de las suites Python preexistentes más 21 pruebas unitarias y 7 verificaciones del sketch con un ESP32 simulado. El entorno Python fue CPython 3.11.9, con NumPy 2.4.6, pandas 3.0.3, SciPy 1.17.1, scikit-learn 1.9.0, PyTorch 2.12.0, Matplotlib 3.10.9 y pyserial 3.5; difiere de los entornos fijados en los archivos de dependencias. El workflow añade estas pruebas y la verificación de manifiestos en GitHub Actions, y compila los seis sketches con versiones fijadas. La compilación CI verifica buildabilidad bajo esas combinaciones, no el Arduino IDE local, la carga, la placa específica, el cableado ni el movimiento real.
+Los siguientes resultados son históricos y corresponden a una revisión anterior; esta actualización documental no volvió a ejecutar pruebas ni compilaciones. El entorno registrado entonces fue CPython 3.11.9 con NumPy 2.4.6, pandas 3.0.3, SciPy 1.17.1, scikit-learn 1.9.0, PyTorch 2.12.0, Matplotlib 3.10.9 y pyserial 3.5. Las cifras describen aserciones de software, no resultados fisiológicos, eléctricos ni mecánicos.
 
-| Verificación | Resultado de esta revisión | Qué demuestra / qué no demuestra |
-|---|---|---|
-| Pruebas de mantenimiento, rutas y contrato del Modo 3 | 10/10 aprobadas tras los cambios. | Contratos de archivos/código, no hardware. |
-| Pruebas del análisis offline | 16/16 aprobadas tras los cambios. | Esquemas, rasgos sintéticos y validaciones de entrada, no validez clínica ni generalización. |
-| Pruebas del grabador Modo 1 V3 | 61/61 aprobadas tras los cambios. | Protocolo, procesamiento y exportación con fixtures/pruebas, no calidad fisiológica real. |
-| Pruebas unitarias del control adaptativo | 21/21 aprobadas con señales EMG sintéticas. | Filtrado, envolventes, calibración, modos, timeout y protecciones según sus aserciones; no datos fisiológicos ni desempeño de usuario. |
-| Sketch adaptativo con ESP32 simulado | 7/7 aprobadas. | Secuencia serial, salida a servos simulados y una desconexión LO simulada; no temporización eléctrica, pines físicos ni movimiento real. |
-| Sintaxis Python | `compileall` terminó sin errores tras los cambios. | Sintaxis, no ejecución integral de cada aplicación. |
-| Repetición del entrenador offline | Dos ejecuciones locales sobre `emg_20261124_095444.csv` produjeron las mismas líneas resumidas de métricas; no se copiaron valores ni modelos al repositorio. | Comprueba repetibilidad en un CSV y este entorno, no generalización, rendimiento físico ni equivalencia entre entornos. |
-| Manifiesto y SHA-256 | Generados al cerrar esta rama; el workflow incluye `--check` y verificación de hashes. | Integridad de archivo, no autoría ni licencia. |
-| Compilación local ESP32/KiCad ERC | No ejecutable en el equipo de revisión: no hay `arduino-cli` ni `kicad-cli`. | El resultado del workflow queda pendiente; no se afirma validación física. |
+| Verificación histórica | Resultado documentado | Alcance |
+|---|---:|---|
+| Mantenimiento, rutas y contrato Modo 3 | 10/10 | Contratos de archivos y código; no hardware. |
+| Análisis offline | 16/16 | Esquemas y rasgos sintéticos; no generalización ni validez clínica. |
+| Grabador Modo 1 V3 | 61/61 | Protocolo y exportación con fixtures; no calidad fisiológica. |
+| Control adaptativo y sketch simulado | 28/28 | Lógica y señales sintéticas; no temporización eléctrica ni movimiento real. |
+| Compilación local ESP32 / KiCad ERC | No ejecutada | No se documentó `arduino-cli` ni `kicad-cli` en el entorno anterior. |
+
+Una repetición local histórica del entrenador utilizó un CSV original que ya no está en el conjunto público; ese resultado no se puede reproducir con las 24 submuestras publicadas. El workflow de CI configura pruebas y compilaciones, pero su configuración por sí sola no demuestra que hayan terminado con éxito. La compilación, incluso cuando pasa, no valida carga, cableado ni funcionamiento físico. Los manifiestos y checksums de esta versión se regeneran como parte de la publicación.
 
 ## 8. Limitaciones y tareas antes de la entrega académica
 

@@ -32,13 +32,6 @@ PUBLIC_INVENTORY_CSVS = frozenset(
         "electronica/materiales_y_costos/BOM.csv",
     }
 )
-EXISTING_HUMAN_EMG_CSVS = {
-    "datos/datos_originales/emg_20261124_095357.csv": "Registro monocanal original; reposo y gesto anular.",
-    "datos/datos_originales/emg_20261124_095444.csv": "Registro monocanal original; reposo, gestos de dedos y puño.",
-    "datos/datos_originales/emg_20261124_134402.csv": "Registro monocanal original; reposo, gestos de dedos y puño.",
-    "datos/datos_originales/emg_20261124_163514.csv": "Registro monocanal original; reposo, gestos de dedos y puño.",
-    "datos/datos_originales/emg_dual_20261124_174114.csv": "Registro original de dos canales; gestos y fases experimentales.",
-}
 BALANCED_SAMPLE_FILES = {
     f"datos/muestras_equilibradas/muestras/M{sample:02d}_R{(sample - 1) // 4 + 1:02d}.csv": (
         f"Submuestra equilibrada M{sample:02d}; 98.000 filas; grupo de grabación "
@@ -53,7 +46,7 @@ BALANCED_DATA_MANIFESTS = frozenset(
         "datos/muestras_equilibradas/registros_origen.csv",
     }
 )
-PUBLIC_HUMAN_EMG_CSVS = {**EXISTING_HUMAN_EMG_CSVS, **BALANCED_SAMPLE_FILES}
+PUBLIC_HUMAN_EMG_CSVS = BALANCED_SAMPLE_FILES
 DATA_DISTRIBUTION_RIGHTS = (
     "El propietario confirma que cuenta con autorización para distribución pública; "
     "no se asigna licencia general de reutilización ni se afirma aprobación ética"
@@ -189,7 +182,14 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PUBLIC_PACKAGE",
             "See diseno_3d/README.md; local changes and physical-fit limits are disclosed",
         )
-    if relative in {"datos/datos_originales/README.md", "datos/muestras_equilibradas/README.md"}:
+    if relative == "datos/datos_originales/README.md":
+        return (
+            "PROJECT_DATA_USAGE_DOCUMENTATION",
+            "Destino local de capturas originales; los CSV no se distribuyen en el paquete público",
+            "PUBLIC_PACKAGE",
+            "Documentación de una carpeta local de captura excluida de Git",
+        )
+    if relative == "datos/muestras_equilibradas/README.md":
         return (
             "PROJECT_DATA_USAGE_DOCUMENTATION",
             "El propietario confirma autorización para distribución pública; no se asigna licencia general de reutilización ni se afirma aprobación ética",

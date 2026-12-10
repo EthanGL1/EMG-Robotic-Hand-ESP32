@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Conjunto sEMG publicado
+
+- Se retiraron del árbol actual los cinco CSV originales y sus referencias como datos disponibles.
+- El conjunto público de sEMG queda limitado a 24 submuestras equilibradas; las capturas originales permanecen locales e ignoradas por Git.
+- Se actualizaron la estructura documentada, las reglas de inclusión, los permisos y los manifiestos de publicación y SHA-256.
+
 ## 2026-12-10 — Submuestras sEMG equilibradas
 
 - Se publicaron 24 submuestras equilibradas de seis grupos de grabación, junto con los manifiestos e instrucciones de origen.

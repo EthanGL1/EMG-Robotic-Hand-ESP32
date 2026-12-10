@@ -21,7 +21,7 @@ py -3.12 -m venv .venv-analisis
 .\.venv-analisis\Scripts\python.exe software\aprendizaje_automatico\modelo_emg_torch.py RUTA_LOCAL_A_CSV_AUTORIZADO
 ```
 
-Proporciona localmente un archivo con uno de los esquemas admitidos en [datos y modelos](DATOS_Y_MODELOS.md). El propietario confirmó la autorización para distribuir los cinco CSV originales y las 24 submuestras equilibradas. Esta autorización no confirma anonimización, aprobación ética ni generalización entre participantes; agrupa las submuestras por registro de origen y consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
+Proporciona localmente un archivo con uno de los esquemas admitidos en [datos y modelos](DATOS_Y_MODELOS.md). El único conjunto sEMG publicado son las 24 submuestras equilibradas, con autorización confirmada por el propietario. Esta autorización no confirma anonimización, aprobación ética ni generalización entre participantes; agrupa las submuestras por registro de origen y consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md).
 
 ## Firmware y archivos reproducibles
 
