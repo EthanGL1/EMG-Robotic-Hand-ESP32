@@ -520,8 +520,9 @@ class ArduinoSketchContractTests(unittest.TestCase):
         sketch = PROJECT / "firmware" / "modo_3" / "apertura_cierre_original" / "apertura_cierre_original.ino"
         self.assertTrue(sketch.is_file(), "Debe existir la rutina original de ciclo de servos")
         source = sketch.read_text(encoding="utf-8")
+        canonical_source = sketch.read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(
-            hashlib.sha256(sketch.read_bytes()).hexdigest().upper(),
+            hashlib.sha256(canonical_source).hexdigest().upper(),
             "D92EA4445C63B0D4D78013A6A84B2F8A4D3D1E81056D7E66A922F4764E32EA48",
         )
         self.assertIn("pulgar.attach(23)", source)
