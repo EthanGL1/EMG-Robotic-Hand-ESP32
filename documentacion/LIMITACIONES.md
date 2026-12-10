@@ -4,6 +4,9 @@
 
 - El Modo 1 registra dos canales D3/V3; el objetivo de frecuencia configurado no equivale a una tasa física medida.
 - El controlador multigesto no lee las salidas LO del AD8232 ni detecta un electrodo suelto. Las clases dependen de umbrales y patrones calibrados.
+- El candidato adaptativo tiene vigilancia LO opcional, desactivada por defecto debido a GPIO compartidos con los LED actuales. Sus rutas de LO se prueban solo en simulación; no detectarían pérdida de electrodo en la configuración por defecto.
+- La parada por serie del candidato adaptativo es una orden de software; no corta corriente ni sustituye el interruptor físico de la fuente de servos. El sketch no incorpora la interfaz LED del Modo 3 vigente.
+- Las pruebas C++ del candidato usan señales sintéticas y un simulador de Arduino. No miden tiempos ADC reales, jitter, corriente, fuerza, latencia física o movimiento.
 - El análisis exploratorio no separa de forma independiente a personas o sesiones. Sus métricas no establecen generalización ni eficacia clínica.
 
 ## Seguridad eléctrica y mecánica
@@ -19,4 +22,4 @@
 
 ## Datos
 
-Los cinco CSV sEMG originales están publicados con autorización de distribución declarada por el propietario, quien afirma contar con permisos de las personas participantes. La revisión no encontró identificadores directos en encabezados o campos categóricos; las señales siguen siendo datos fisiológicos de origen humano. Esta autorización no implica aprobación de un comité de ética. No publiques otros registros o derivados identificables sin autorización.
+Cinco CSV sEMG originales ya estaban en la rama base, pero esta auditoría no verificó consentimiento escrito ni requisitos institucionales para su distribución. La revisión de encabezados no encontró identificadores directos; las señales siguen siendo datos fisiológicos de origen humano y la ausencia de nombres no demuestra anonimización. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) y no amplíes su distribución hasta verificar los permisos correspondientes.
