@@ -1,6 +1,6 @@
 # Mano robótica EMG con ESP32
 
-[![Quality checks](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml/badge.svg?branch=codex/academic-delivery)](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml?query=branch%3Acodex%2Facademic-delivery)
+[![Quality checks](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml/badge.svg?branch=codex/academic-delivery-pending-20261210)](https://github.com/EthanGL1/EMG-Robotic-Hand-ESP32/actions/workflows/quality.yml?query=branch%3Acodex%2Facademic-delivery-pending-20261210)
 
 Prototipo universitario para capturar señales de electromiografía superficial (sEMG), analizarlas offline y controlar una mano mecánica mediante ESP32. Este repositorio conserva firmware, software Python, cinco registros sEMG, una selección de 23 mallas STL, un proyecto KiCad y documentación de métodos y límites.
 
