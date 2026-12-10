@@ -22,4 +22,4 @@
 
 ## Datos
 
-Los cinco CSV sEMG originales están publicados con autorización de distribución declarada por el propietario, quien afirma contar con permisos de las personas participantes. La revisión no encontró identificadores directos en encabezados o campos categóricos; las señales siguen siendo datos fisiológicos de origen humano. Esta autorización no implica aprobación de un comité de ética. No publiques otros registros o derivados identificables sin autorización.
+Cinco CSV sEMG originales ya estaban en la rama base, pero esta auditoría no verificó consentimiento escrito ni requisitos institucionales para su distribución. La revisión de encabezados no encontró identificadores directos; las señales siguen siendo datos fisiológicos de origen humano y la ausencia de nombres no demuestra anonimización. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) y no amplíes su distribución hasta verificar los permisos correspondientes.
