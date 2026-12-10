@@ -32,7 +32,7 @@ PUBLIC_INVENTORY_CSVS = frozenset(
         "electronica/materiales_y_costos/BOM.csv",
     }
 )
-PUBLIC_EXPERIMENTAL_CSVS = {
+EXISTING_HUMAN_EMG_CSVS_PENDING_REVIEW = {
     "datos/datos_originales/emg_20261124_095357.csv": "Registro monocanal original; reposo y gesto anular.",
     "datos/datos_originales/emg_20261124_095444.csv": "Registro monocanal original; reposo, gestos de dedos y puño.",
     "datos/datos_originales/emg_20261124_134402.csv": "Registro monocanal original; reposo, gestos de dedos y puño.",
@@ -40,7 +40,7 @@ PUBLIC_EXPERIMENTAL_CSVS = {
     "datos/datos_originales/emg_dual_20261124_174114.csv": "Registro original de dos canales; gestos y fases experimentales.",
 }
 DATA_DISTRIBUTION_RIGHTS = (
-    "Distribución pública autorizada por el propietario, quien declara contar con permisos de participantes; "
+    "Permisos para distribución pública no verificados documentalmente en esta auditoría; "
     "no se asigna licencia de reutilización ni se afirma aprobación ética"
 )
 PUBLIC_MEDIA_FILES = frozenset(
@@ -53,7 +53,7 @@ PUBLIC_MEDIA_FILES = frozenset(
 PUBLIC_PDF_FILES = frozenset({"electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"})
 PUBLIC_PDF_PATHS = frozenset(path.casefold() for path in PUBLIC_PDF_FILES)
 PUBLIC_STATIC_DOCUMENTATION_PATHS = frozenset(
-    {"datos/resultados/README.md", "datos/datos_originales/README.md", *PUBLIC_EXPERIMENTAL_CSVS}
+    {"datos/resultados/README.md", "datos/datos_originales/README.md", *EXISTING_HUMAN_EMG_CSVS_PENDING_REVIEW}
 )
 BLOCKED_DIRECTORY_NAMES = frozenset(
     {
@@ -172,16 +172,16 @@ def classify(relative: str) -> tuple[str, str, str, str]:
     if relative == "datos/datos_originales/README.md":
         return (
             "PROJECT_DATA_USAGE_DOCUMENTATION",
-            "Distribución pública autorizada por declaración del propietario; no se asigna licencia de reutilización",
+            "Permisos para distribución pública no verificados documentalmente en esta auditoría; no se asigna licencia de reutilización",
             "PUBLIC_PACKAGE",
-            "Inventario de cinco registros originales publicados, sus esquemas y la procedencia declarada de autorización",
+            "Inventario de cinco CSV sEMG humanos ya existentes en la rama base; revisar permisos antes de distribuir",
         )
-    if relative in PUBLIC_EXPERIMENTAL_CSVS:
+    if relative in EXISTING_HUMAN_EMG_CSVS_PENDING_REVIEW:
         return (
-            "HUMAN_ORIGIN_EXPERIMENTAL_DATA",
+            "HUMAN_ORIGIN_DATA_RIGHTS_REVIEW_PENDING",
             DATA_DISTRIBUTION_RIGHTS,
-            "PUBLIC_PACKAGE",
-            PUBLIC_EXPERIMENTAL_CSVS[relative],
+            "EXISTING_PUBLIC_BASELINE_PENDING_REVIEW",
+            EXISTING_HUMAN_EMG_CSVS_PENDING_REVIEW[relative],
         )
     if relative.startswith(("firmware/", "software/")):
         return (
@@ -234,7 +234,7 @@ def is_public_release_path(relative: str) -> bool:
     ):
         return False
     if suffix == ".csv":
-        allowed_csvs = PUBLIC_INVENTORY_CSVS | frozenset(PUBLIC_EXPERIMENTAL_CSVS)
+        allowed_csvs = PUBLIC_INVENTORY_CSVS | frozenset(EXISTING_HUMAN_EMG_CSVS_PENDING_REVIEW)
         return normalized.casefold() in {path.casefold() for path in allowed_csvs}
     if suffix in {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".tif", ".tiff"}:
         return normalized.casefold() in {path.casefold() for path in PUBLIC_MEDIA_FILES}
