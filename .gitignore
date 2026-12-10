@@ -71,6 +71,7 @@ dist/
 *.tiff
 *.png
 !diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png
+!electronica/kicad/control_multigesto/esquematico_de_la_mano.png
 
 # Datos tabulares y científicos locales; publicar solo las excepciones autorizadas
 *.csv
