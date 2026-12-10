@@ -10,7 +10,7 @@
 | Modelo no encuentra CSV | Pasa la ruta completa o relativa de un CSV con un esquema admitido; búsqueda automática solo usa `datos/datos_originales/emg_*.csv`. |
 | Resultados aparecen junto a código | Actualiza la versión del script; los activos importan `software/project_paths.py`. Los datos derivados deben ir en `datos/resultados/`. |
 | LED/servo se comporta distinto de lo esperado | Comprueba documentacion/ASIGNACION_DE_PINES.md: el controlador multigesto usa ánodos LED a GPIO y cátodos a GND común, activos en HIGH según lo reportado. Verifica el tipo y la limitación interna de corriente de los LED antes de energizar; la rutina de ciclo ordena 0°/180°. |
-| Compilación ESP32 falla | Verifica FQBN, plataforma ESP32, ESP32Servo y el nombre de carpeta/`.ino`; `compile_all.ps1` compila cinco sketches y no los carga. |
+| Compilación ESP32 falla | Verifica FQBN, plataforma ESP32, ESP32Servo y el nombre de carpeta/`.ino`; `compile_all.ps1` compila seis sketches y no los carga. |
 | KiCad informa problemas eléctricos | Abre la hoja vigente y revisa cada conexión; ERC no valida cableado, seguridad ni movimiento físico. |
 
 No diagnostiques movimiento con la mano puesta ni electrodos conectados sin revisión de seguridad independiente. Desconecta físicamente la alimentación antes de intervenir el montaje.
