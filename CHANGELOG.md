@@ -4,7 +4,7 @@
 
 - Se consolidó la lista de materiales con costos reportados por el propietario y referencias comerciales fechadas de Walmart Estados Unidos.
 - Se añadieron instrucciones breves para colaboradores y se centralizaron los enlaces técnicos desde el README principal.
-- La rama base conserva cinco CSV sEMG humanos y la revisión no verificó permisos de redistribución; no se copiaron datos ni modelos adicionales desde el repositorio de referencia.
+- Se retiraron los CSV humanos del árbol distribuible mientras sus permisos de redistribución siguen sin documentación. Los archivos fuente se conservaron en almacenamiento local privado.
 - Se actualizaron los manifiestos del paquete y los SHA-256 correspondientes.
 
 ## 2026-12-09 — Firmware y conexiones

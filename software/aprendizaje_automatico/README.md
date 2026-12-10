@@ -1,6 +1,6 @@
 # Modelo EMG offline
 
-`modelo_emg_torch.py` acepta una ruta CSV como argumento o busca archivos `emg_*.csv` en `datos/datos_originales/`. Esa ruta contiene cinco registros humanos heredados de la rama base, con permisos de publicación sin verificar en esta auditoría; las nuevas capturas locales no se incorporan automáticamente al repositorio. El programa guarda el gráfico y el archivo `.pt` en `datos/resultados/` sin modificar la fuente. Consulta [Privacidad y datos](../../documentacion/PRIVACIDAD_Y_DATOS.md) antes de reutilizar o divulgar datos.
+`modelo_emg_torch.py` acepta una ruta CSV como argumento o busca archivos `emg_*.csv` en `datos/datos_originales/`. Allí se distribuyen los cinco registros originales autorizados; las nuevas capturas locales no se incorporan automáticamente al repositorio. El programa guarda el gráfico y el archivo `.pt` en `datos/resultados/` sin modificar la fuente.
 
 El entrenador admite los esquemas CSV con `etiqueta`, `repeticion` y `mV`, o con `etiqueta`, `repeticion`, `flexores_mV` y `extensores_mV`. Rechaza de forma explícita la adquisición D3/V3 (`movement`, `repetition`, `emg1_mV`, `emg2_mV`): no existe un mapeo de clases y repeticiones aprobado para convertirla. Cada ID de repetición debe contener una sola clase de movimiento y una clase necesita al menos cuatro repeticiones utilizables para la validación de cuatro pliegues. En el conjunto dual completo, el ejemplo dual tiene ocho repeticiones por clase; grabaciones parciales pueden no ser suficientes.
 

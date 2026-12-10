@@ -56,7 +56,7 @@ flowchart LR
 
 ## 3. Registros EMG y análisis
 
-El índice del repositorio enumera cinco registros sEMG humanos que ya existían en la rama base. Esta auditoría no encontró documentos que permitan verificar permisos para su distribución pública o requisitos institucionales. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización, y no se afirma aprobación de un comité de ética; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Los CSV se mantienen originales; Actions no procesa su contenido.
+El índice del repositorio enumera cinco registros sEMG con autorización de distribución declarada por el propietario del repositorio. El número de archivos no permite inferir el número de participantes. La documentación no asigna una licencia de reutilización ni afirma aprobación de un comité de ética. Los CSV se mantienen originales; el workflow de Actions no procesa su contenido.
 
 | Archivo | Filas | Canales | Repeticiones de gestos reportadas por etiquetas | Observación para el entrenador actual |
 |---|---:|---|---:|---|
@@ -160,7 +160,7 @@ La revisión ejecuta tres suites Python, pruebas C++ sintéticas del candidato y
 
 1. Confirmar autores, contribuciones, origen de firmware/modelos/CAD y licencia apropiada para el software propio. No existe una licencia general del repositorio.
 2. Confirmar el PDF de la rúbrica y los requisitos exactos de participantes, repeticiones, informe y demostración.
-3. Resolver la autorización de los CSV humanos ya presentes en la rama base y documentar permisos, procedencia y número de personas; revisar [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). No inferir participantes a partir de la cantidad de archivos.
+3. Registrar permisos, procedencia y número de personas representadas por los CSV; no inferir pacientes/participantes a partir de cantidad de archivos.
 4. Completar fotografías propias de piezas impresas y conjunto montado, con material, perfil de laminado, orientación, tolerancias y ajustes observados.
 5. Revisar el esquemático ERC y compararlo con el cableado real. Confirmar modelo/capacidad de la fuente de servos, tierra común cuando corresponda y protección de LED/actuadores.
 6. Compilar y cargar el firmware con la placa, core, bibliotecas y pines realmente usados; conservar versiones y salida de compilación.

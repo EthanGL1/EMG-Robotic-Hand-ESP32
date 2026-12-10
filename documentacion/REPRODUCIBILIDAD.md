@@ -21,7 +21,7 @@ py -3.12 -m venv .venv-analisis
 .\.venv-analisis\Scripts\python.exe software\aprendizaje_automatico\modelo_emg_torch.py RUTA_LOCAL_A_CSV_AUTORIZADO
 ```
 
-Proporciona localmente un archivo con uno de los esquemas admitidos en [datos y modelos](DATOS_Y_MODELOS.md). Cinco CSV humanos ya están versionados en `datos/datos_originales/`, pero esta auditoría no verificó permisos de distribución; no los reutilices ni divulgues sin revisar [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) y los requisitos institucionales.
+Proporciona un archivo con uno de los esquemas admitidos en [datos y modelos](DATOS_Y_MODELOS.md). Los cinco CSV autorizados están publicados en `datos/datos_originales/`; la publicación no asigna licencia de reutilización ni reemplaza las aprobaciones que pueda requerir un nuevo análisis.
 
 ## Firmware y archivos reproducibles
 

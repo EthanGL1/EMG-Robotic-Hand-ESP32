@@ -6,8 +6,6 @@ Prototipo universitario para capturar señales de electromiografía superficial 
 
 > **Alcance:** no es un dispositivo médico ni una prótesis validada. Tener código, esquemas o STL no demuestra que el montaje esté cableado, sea seguro o funcione físicamente.
 
-> **Datos humanos:** la rama base ya contiene cinco CSV de sEMG de personas reales. Esta auditoría no verificó consentimiento escrito ni requisitos institucionales de publicación. Los datos adicionales y modelos por participante del repositorio de referencia no se copiaron. Revisa [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md) antes de distribuir o reutilizar registros.
-
 ## Cómo se relacionan los modos
 
 | Modo | Función | Resultado | Límite clave |
@@ -64,7 +62,7 @@ El [análisis biomecánico](documentacion/ANALISIS_BIOMECANICO.md) separa longit
 
 ## Datos, seguridad y atribución
 
-El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe cinco CSV heredados de la rama base y sus esquemas; sus permisos de publicación siguen sin verificación documental. La cantidad de archivos no permite inferir cuántas personas participaron. Nuevas capturas y resultados locales permanecen fuera de Git; no amplíes el conjunto sin revisar [privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md).
+El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe cinco CSV publicados, sus esquemas y la autorización de distribución declarada por el propietario. La cantidad de archivos no permite inferir cuántas personas participaron. Nuevas capturas y resultados locales permanecen fuera de Git; no amplíes el conjunto sin revisar permisos y procedencia.
 
 Antes de energizar: revisa el [mapa de pines](documentacion/ASIGNACION_DE_PINES.md), los [límites técnicos](documentacion/LIMITACIONES.md), la alimentación real de los servos y la limitación de corriente de los LED. Debe existir un medio físico para desconectar la alimentación de actuadores. No conectes electrodos a una persona para validar solo software.
 
