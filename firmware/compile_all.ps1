@@ -9,8 +9,7 @@ $sketches = @(
     "modo_1/emg_ad8232_diagnostic",
     "modo_1/emg_grabar_text_protocol",
     "modo_3/apertura_cierre_original",
-    "modo_3/control_multigesto",
-    "modo_3/control_adaptativo_emg"
+    "modo_3/control_multigesto"
 )
 
 foreach ($relative in $sketches) {
@@ -22,4 +21,4 @@ foreach ($relative in $sketches) {
     }
 }
 
-Write-Host "All six maintained firmware sketches compiled."
+Write-Host "All five maintained firmware sketches compiled."

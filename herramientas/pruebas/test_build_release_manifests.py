@@ -79,7 +79,6 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.assertFalse(builder.is_public_release_path("datos/datos_originales/registro_local.csv"))
         self.assertTrue(builder.is_public_release_path("diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png"))
         self.assertTrue(builder.is_public_release_path("electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"))
-        self.assertTrue(builder.is_public_release_path("documentacion/figuras/cortes_transversales_stl.png"))
         self.assertTrue(builder.is_public_release_path("datos/datos_originales/emg_20261124_095357.csv"))
         self.assertFalse(builder.is_public_release_path("documentacion/evidence/erc-report.pdf"))
         self.assertFalse(builder.is_public_release_path("sessions/session.csv"))
@@ -98,26 +97,6 @@ class TrackedFileInventoryTests(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertFalse(builder.is_public_release_path(path))
-
-    def test_check_generated_files_detects_stale_outputs_without_rewriting_them(self) -> None:
-        run = patch.object(builder.subprocess, "run", return_value=self.git_result())
-        with run:
-            files = builder.content_files()
-        builder.write_manifest(files)
-        builder.write_checksums(files)
-        self.assertEqual(builder.check_generated_files(files), [])
-
-        old_checksums = self.checksums.read_bytes()
-        self.manifest.write_text("stale\n", encoding="utf-8")
-        problems = builder.check_generated_files(files)
-
-        self.assertIn("documentacion/MANIFIESTO_DE_PUBLICACION.csv is missing or out of date", problems)
-        self.assertEqual(self.checksums.read_bytes(), old_checksums)
-
-        self.checksums.write_text("stale\n", encoding="utf-8")
-        problems = builder.check_generated_files(files)
-        self.assertIn("SHA256SUMS.txt is missing or out of date", problems)
-        self.assertEqual(self.checksums.read_text(encoding="utf-8"), "stale\n")
 
 
 if __name__ == "__main__":

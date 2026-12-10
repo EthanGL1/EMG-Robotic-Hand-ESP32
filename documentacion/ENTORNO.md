@@ -2,7 +2,7 @@
 
 ## Firmware
 
-Arduino CLI y la plataforma Espressif `esp32:esp32` se usan para compilar los sketches. Los controladores Modo 3 dependen de la biblioteca ESP32Servo. `firmware/compile_all.ps1` compila los seis sketches mantenidos; no programa una placa y no confirma la revisión física del módulo.
+Arduino CLI y la plataforma Espressif `esp32:esp32` se usan para compilar los sketches. Los dos controladores del Modo 3 dependen de la biblioteca ESP32Servo. `firmware/compile_all.ps1` compila los cinco sketches activos; no programa una placa y no confirma la revisión física del módulo.
 
 ## Python
 
