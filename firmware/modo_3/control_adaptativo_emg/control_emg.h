@@ -279,7 +279,8 @@ class Control {
   bool latch_ok = true;            // una orden por contraccion
   bool armado = false;             // tras calibrar, reanudar o cambiar de modo, la primera orden exige reposo
   bool activo_f = false, activo_e = false;
-  const float EPS = 0.05f;
+  // Evita `EPS`: los encabezados Xtensa del ESP32 lo definen como macro numerica.
+  const float LOG_EPSILON = 0.05f;
 
   void actualizar_umbrales() {
     int ic = cal.ic, io = cal.io;
@@ -291,8 +292,8 @@ class Control {
     ae_puno = (cal.puno[io] - cal.base[io]) / re;           // extensor durante el puno
     uc = af_abre + cfg.frac_cierre * (1.0f - af_abre); if (uc < on_f) uc = on_f;
     uo = cfg.frac_apertura; if (uo < on_e) uo = on_e;
-    dir_f = logf((1.0f + EPS) / ((ae_puno > 0 ? ae_puno : 0) + EPS));
-    dir_o = logf(((af_abre > 0 ? af_abre : 0) + EPS) / (1.0f + EPS));
+    dir_f = logf((1.0f + LOG_EPSILON) / ((ae_puno > 0 ? ae_puno : 0) + LOG_EPSILON));
+    dir_o = logf(((af_abre > 0 ? af_abre : 0) + LOG_EPSILON) / (1.0f + LOG_EPSILON));
     dir_medio = 0.5f * (dir_f + dir_o);
     dir_margen = cfg.margen_dir * 0.5f * (dir_f - dir_o);
   }
@@ -303,7 +304,7 @@ class Control {
     float re = cal.abre[io] - cal.base[io]; if (re < 0.01f) re = 0.01f;
     af = (env[ic] - cal.base[ic]) / rf;
     ae = (env[io] - cal.base[io]) / re;
-    dir = logf(((af > 0 ? af : 0) + EPS) / ((ae > 0 ? ae : 0) + EPS));
+    dir = logf(((af > 0 ? af : 0) + LOG_EPSILON) / ((ae > 0 ? ae : 0) + LOG_EPSILON));
   }
 
   // Umbral adaptativo: con la persona en reposo, la linea base y su desviacion siguen al ruido real
