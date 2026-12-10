@@ -80,7 +80,7 @@ class TrackedFileInventoryTests(unittest.TestCase):
         self.assertTrue(builder.is_public_release_path("diseno_3d/mano_derecha/documentacion/Inventario_visual_STL.png"))
         self.assertTrue(builder.is_public_release_path("electronica/kicad/control_multigesto/esquematico_de_la_mano.pdf"))
         self.assertTrue(builder.is_public_release_path("documentacion/figuras/cortes_transversales_stl.png"))
-        self.assertFalse(builder.is_public_release_path("datos/datos_originales/emg_20261124_095357.csv"))
+        self.assertFalse(builder.is_public_release_path("datos/datos_originales/registro_original.csv"))
         self.assertTrue(builder.is_public_release_path("datos/muestras_equilibradas/muestras/M01_R01.csv"))
         self.assertFalse(builder.is_public_release_path("documentacion/evidence/erc-report.pdf"))
         self.assertFalse(builder.is_public_release_path("sessions/session.csv"))
@@ -129,7 +129,7 @@ class HumanDataRightsClassificationTests(unittest.TestCase):
         self.assertEqual(classification, "HUMAN_ORIGIN_DATA_RIGHTS_OWNER_CONFIRMED")
         self.assertIn("confirma", rights)
         self.assertEqual(destination, "PUBLIC_PACKAGE_OWNER_CONFIRMED")
-        self.assertFalse(builder.is_public_release_path("datos/datos_originales/emg_dual_20261124_174114.csv"))
+        self.assertFalse(builder.is_public_release_path("datos/datos_originales/registro_dual.csv"))
 
 
 if __name__ == "__main__":

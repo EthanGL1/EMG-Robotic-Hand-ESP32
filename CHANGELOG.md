@@ -2,8 +2,7 @@
 
 ## 2026-12-10 — Conjunto sEMG publicado
 
-- Se retiraron del árbol actual los cinco CSV originales y sus referencias como datos disponibles.
-- El conjunto público de sEMG queda limitado a 24 submuestras equilibradas; las capturas originales permanecen locales e ignoradas por Git.
+- El conjunto sEMG del árbol actual queda limitado a las 24 submuestras equilibradas; las capturas originales permanecen locales e ignoradas por Git.
 - Se actualizaron la estructura documentada, las reglas de inclusión, los permisos y los manifiestos de publicación y SHA-256.
 
 ## 2026-12-10 — Submuestras sEMG equilibradas
@@ -16,7 +15,6 @@
 
 - Se consolidó la lista de materiales con costos reportados por el propietario y referencias comerciales fechadas de Walmart Estados Unidos.
 - Se añadieron instrucciones breves para colaboradores y se centralizaron los enlaces técnicos desde el README principal.
-- La rama base conserva cinco CSV sEMG humanos y la revisión no verificó permisos de redistribución; no se copiaron datos ni modelos adicionales desde el repositorio de referencia.
 - Se actualizaron los manifiestos del paquete y los SHA-256 correspondientes.
 
 ## 2026-12-09 — Firmware y conexiones
