@@ -7,12 +7,12 @@ El proyecto integra adquisición sEMG, análisis offline y control autónomo de 
 | Modo | Entrada y procesamiento | Salida | Fuentes mantenidas |
 |---|---|---|---|
 | 1 — adquisición D3/V3 | Dos salidas analógicas AD8232; firmware D3/V3 y OWO 3.2.0. GPIO34/35 y 921600 baud son configuración de código. El objetivo de 1 kHz no es una tasa física medida. OWO enumera puertos y deja seleccionar el COM en tiempo de ejecución. | Visualización y archivos CSV/JSON en `datos/datos_originales/`; sin control de servos. | `firmware/modo_1/emg_grabar_v3/`, `software/modo_1/OWO.py` |
-| 1 — protocolos auxiliares anteriores | El firmware de texto numérico y `grabar_emg_v2.py` usan 921600 baud; el diagnóstico AD8232 lee OUT/LO a 115200 baud. No mezclar framing, baud ni firmware con D3/V3. | Captura o diagnóstico serial, separados de OWO D3/V3. | `firmware/modo_1/emg_grabar_text_protocol/`, `software/adquisicion/grabar_emg_v2.py`, `firmware/modo_1/emg_ad8232_diagnostic/` |
-| 2 — análisis offline | `modelo_emg_torch.py` lee CSV históricos con `etiqueta`/`repeticion` y `mV`, o `flexores_mV`/`extensores_mV`; rechaza directamente el esquema D3/V3. Extrae rasgos por repetición y usa validación cruzada estratificada aleatoria. El preflight exige al menos cuatro repeticiones válidas por clase para cuatro pliegues y que cada ID de repetición corresponda a una sola etiqueta. | Tablas, figuras y modelo experimental local en `datos/resultados/`; no se publica modelo entrenado ni se conecta a firmware. | `software/procesamiento_senales/`, `software/aprendizaje_automatico/modelo_emg_torch.py` |
-| 3 — ciclo original | No lee EMG, LO ni botón; rutina temporizada de cinco servos, entre 0° y 180° con pausas de 3 s. | Movimiento colectivo de ensayo, sin calibración ni gestos independientes. | `firmware/modo_3/apertura_cierre_original/` |
+| 1 — adquisición y diagnóstico serial | El firmware de texto numérico y `grabar_emg_v2.py` usan 921600 baud; el diagnóstico AD8232 lee OUT/LO a 115200 baud. No mezclar framing, baud ni firmware con D3/V3. | Captura o diagnóstico serial, separados de OWO D3/V3. | `firmware/modo_1/emg_grabar_text_protocol/`, `software/adquisicion/grabar_emg_v2.py`, `firmware/modo_1/emg_ad8232_diagnostic/` |
+| 2 — análisis offline | `modelo_emg_torch.py` lee CSV con `etiqueta`/`repeticion` y `mV`, o `flexores_mV`/`extensores_mV`; rechaza directamente el esquema D3/V3. Extrae rasgos por repetición y usa validación cruzada estratificada aleatoria. El preflight exige al menos cuatro repeticiones válidas por clase para cuatro pliegues y que cada ID de repetición corresponda a una sola etiqueta. | Tablas, figuras y modelo experimental local en `datos/resultados/`; no se publica modelo entrenado ni se conecta a firmware. | `software/procesamiento_senales/`, `software/aprendizaje_automatico/modelo_emg_torch.py` |
+| 3 — ciclo colectivo | No lee EMG ni LO; rutina temporizada de cinco servos, entre 0° y 180° con pausas de 3 s. | Movimiento colectivo de ensayo, sin calibración ni gestos independientes. | `firmware/modo_3/apertura_cierre_original/` |
 | 3 — controlador multigesto | Lee dos canales EMG en GPIO34/35, sin usar LO. Clasifica con umbrales y patrones calibrados, no con red neuronal. | Apertura/cierre colectivos y patrones calibrados para medio/pulgar; cinco indicadores de estado. | `firmware/modo_3/control_multigesto/` |
 
-Las utilidades de texto experimentales `software/protocolos_experimentales/grabar_abrir_cerrar.py` y `owo_multimovement_gui.py` son auxiliares antiguas. `software/procesamiento_senales/revisar_calidad.py` acompaña flujos de protocolo anteriores; no reemplaza OWO 3.2.0/D3/V3.
+Las utilidades de texto `software/protocolos_experimentales/grabar_abrir_cerrar.py` y `owo_multimovement_gui.py` ejecutan flujos seriales independientes. `software/procesamiento_senales/revisar_calidad.py` recibe registros de esos protocolos y no reemplaza OWO 3.2.0/D3/V3.
 
 El análisis offline usa una fila de características por repetición. Las repeticiones de una persona o sesión pueden caer en particiones distintas; las métricas no prueban generalización entre sujetos o sesiones. El filtrado bidireccional se aplica dentro de cada segmento movimiento/reposo de una repetición.
 
@@ -37,17 +37,17 @@ flowchart LR
 
 ## Control Modo 3 y límites
 
-Los dos sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. GPIO0/BOOT y `Servo.detach()` no desconectan la alimentación de los actuadores ni son un paro de emergencia. Usa fuente de servos separada y revisa topes y movimiento sin carga antes de cualquier ensayo.
+Los dos sketches Modo 3 son alternativas y no se cargan simultáneamente. El controlador multigesto espera 20 decisiones consecutivas de reposo antes de `Servo.attach()`. Sus LED se reportan activos en HIGH, con ánodos a GPIO32/33/26/27/14 y cátodos a GND común; el tipo de diodo y la limitación de corriente no están confirmados. Mantén una fuente de servos separada y un medio físico para desconectar su alimentación. Revisa topes y movimiento sin carga antes de cualquier ensayo.
 
 GPIO32/33 también aparecen como LO en la utilidad de diagnóstico Modo 1; esa herramienta y el Modo 3 corresponden a programas y conexiones independientes. Consulta [ASIGNACION_DE_PINES.md](ASIGNACION_DE_PINES.md) antes de cablear.
 
 ## Organización
 
-- `firmware/`: sketches activos, catálogo y compilación.
+- `firmware/`: sketches activos, descripciones de implementaciones y compilación.
 - `software/`: adquisición, protocolos, análisis y dependencias separadas.
 - `datos/datos_originales/`: contiene cinco CSV sEMG originales publicados con autorización de distribución declarada por el propietario; el resto de los CSV de esta ruta continúa ignorado por Git.
 - `datos/resultados/`: destino local de datos derivados.
-- `electronica/kicad/`: un proyecto editable actual del Modo 3; las hojas históricas se recuperan del historial Git.
+- `electronica/kicad/`: el proyecto editable vigente del Modo 3.
 - `electronica/materiales_y_costos/`: componentes, materiales, cantidades conocidas y datos pendientes.
 - `diseno_3d/`: selección incompleta de 23 mallas y guías FDM generales.
 - `documentacion/`: arquitectura, instrucciones de uso y límites técnicos.

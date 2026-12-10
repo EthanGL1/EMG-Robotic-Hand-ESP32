@@ -36,4 +36,4 @@ Carga firmware/modo_1/emg_grabar_v3/emg_grabar_v3.ino en el ESP32 correspondient
 
 Las pruebas usan tramas seriales sintéticas y fixtures offline. Ejecútalas con los comandos de documentacion/REPRODUCIBILIDAD.md. No se validaron electrodos, cableado, tasa física, calibración analógica, aislamiento eléctrico, actuación, latencia física ni seguridad de uso humano.
 
-Los sketches emg_ad8232_diagnostic y emg_grabar_text_protocol son utilidades independientes. Sus protocolos no son D3/V3 y no sustituyen el grabador principal. El grabador serial histórico de tres columnas tampoco valida CRC ni calidad de una sesión D3/V3.
+Los sketches emg_ad8232_diagnostic y emg_grabar_text_protocol son utilidades independientes. Sus protocolos no son D3/V3 y no sustituyen el grabador principal. La utilidad serial de tres columnas tampoco valida CRC ni calidad de una sesión D3/V3.

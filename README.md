@@ -17,7 +17,7 @@ El Modo 1 no controla los servos en tiempo real. El Modo 2 no se carga en el ESP
 ## Estructura
 
 ```text
-firmware/       Programas Arduino activos y catálogo
+firmware/       Programas Arduino activos e implementaciones mantenidas
 software/       Adquisición, protocolos, análisis y dependencias
 electronica/       KiCad y lista de materiales
 diseno_3d/        Inventario de 23 mallas y guías de impresión
@@ -47,6 +47,6 @@ Los LEDs están documentados con ánodos a GPIO y cátodos a tierra común, pero
 
 ## Seguridad, alcance y licencias
 
-GPIO0/BOOT y `Servo.detach()` no desconectan la fuente de los servos ni son un paro de emergencia. No conectes electrodos a una persona para validar software. La adquisición, el movimiento, el circuito, el ajuste mecánico y la seguridad requieren evaluación independiente en el hardware real.
+Mantén disponible un medio físico para desconectar la alimentación de los actuadores. No conectes electrodos a una persona para validar software. La adquisición, el movimiento, el circuito, el ajuste mecánico y la seguridad requieren evaluación independiente en el hardware real.
 
 Las mallas derivadas de InMoov conservan su atribución y licencia específica. Esa licencia no cubre automáticamente firmware, software, datos, esquemáticos ni documentación; revisa [avisos de terceros](documentacion/LICENCIAS_Y_ATRIBUCIONES.md).
