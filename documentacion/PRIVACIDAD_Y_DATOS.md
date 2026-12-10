@@ -8,12 +8,14 @@ Las señales son datos fisiológicos de origen humano. La revisión de nombres, 
 
 ## Unidad de datos e identidad
 
-Las 24 submuestras pertenecen a seis grupos de grabación, R01–R06. Cada archivo contiene 14 ensayos, no 14 sujetos. Los manifiestos marcan la identidad de participante como no confirmada, por lo que esta documentación no atribuye un número verificado de participantes.
+Las 24 submuestras pertenecen a seis grupos de grabación, R01–R06, y están asignadas a dos participantes seudonimizados, 12 muestras por cada uno: P01 = R01–R03/M01–M12; P02 = R04–R06/M13–M24. Cada CSV contiene 14 ensayos; ni los archivos ni los ensayos son sujetos independientes.
 
-Una nota anterior sobre el repositorio de referencia describió dos participantes y 18 bloques vinculados a seis grabaciones. El paquete público actual no incluye una tabla que relacione sus archivos con esos participantes ni los CSV de esos bloques. La cifra de dos participantes no se atribuye a estas submuestras sin un mapeo verificable.
+La correspondencia se verificó contra el [README del paquete equilibrado del repositorio fuente](https://github.com/Yehudha-kennedy/project6-emg-robotic-hand/blob/main/datos/submuestras_equilibradas/README.md), las carpetas `datos/grabaciones/participante1/` y `datos/grabaciones/participante2/`, y los hashes/tamaños de los 24 archivos. Los seis registros R01–R06 están repartidos en tres por participante. Los 18 bloques del repositorio fuente son tres particiones por grabación y nueve por participante; no son 18 sujetos y no forman parte del paquete publicado aquí. La asignación se basa en la trazabilidad de archivos, no en semejanza biométrica de las señales.
+
+El paquete entregado conserva sin alterar sus datos originales el campo `participante_id=no_confirmado`. Los manifiestos de este repositorio añaden `participante_id_asignado` con P01/P02 según el cruce verificado. P01 y P02 son etiquetas seudonimizadas; no revelan identidades civiles.
 
 ## Uso y nuevas publicaciones
 
-Para análisis predictivos, separa entrenamiento y prueba por participante real cuando haya una correspondencia verificable. Mientras no exista, agrupa como mínimo por registro de origen y no repartas ensayos de una misma grabación entre ambos conjuntos. No afirmes validación interparticipante a partir de estos 24 CSV.
+Para análisis predictivos, separa entrenamiento y prueba por `participante_id_asignado` cuando el objetivo sea estimar generalización entre participantes. Con solo dos participantes, reporta resultados descriptivos por participante y limita cualquier estimación agrupada. Para particiones dentro de participante, agrupa como mínimo por registro de origen y no distribuyas ensayos de una misma grabación entre entrenamiento y prueba.
 
 Antes de añadir otras capturas, modelos o resultados humanos, confirma que los permisos cubran el tipo de dato, su publicación y el uso previsto; revisa también los requisitos institucionales aplicables. Si se detecta información directa de identificación o una restricción de redistribución, no publiques el archivo afectado.

@@ -56,7 +56,7 @@ flowchart LR
 
 ## 3. Registros EMG y análisis
 
-El único conjunto sEMG publicado consta de 24 submuestras equilibradas autorizadas por el propietario. No se publica documentación personal ni se afirma aprobación de un comité de ética. El número de archivos no permite inferir participantes. La revisión de encabezados no prueba anonimización. Las submuestras se agrupan por seis registros de origen y la identidad de participante no está confirmada; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Actions no procesa el contenido de los CSV.
+El único conjunto sEMG publicado consta de 24 submuestras equilibradas autorizadas por el propietario, asignadas por procedencia a dos participantes seudonimizados (12 por participante) y seis registros de origen. No se publican documentos personales ni se afirma aprobación de un comité de ética. La asignación no demuestra anonimización ni generalización estadística; consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md). Actions no procesa el contenido de los CSV.
 
 | Conjunto publicado | Archivos | Filas por archivo | Filas totales | Canales y estructura |
 |---|---:|---:|---:|---|

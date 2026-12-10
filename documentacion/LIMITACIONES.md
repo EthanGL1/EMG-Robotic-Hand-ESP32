@@ -22,4 +22,4 @@
 
 ## Datos
 
-El repositorio distribuye únicamente 24 submuestras sEMG equilibradas con autorización confirmada por el propietario. Las señales son datos fisiológicos de origen humano; la ausencia de nombres en encabezados no demuestra anonimización. La identidad de participante no está confirmada, por lo que no se afirma generalización interparticipante. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) antes de reutilizar o ampliar el conjunto.
+El repositorio distribuye únicamente 24 submuestras sEMG equilibradas, asignadas por procedencia a dos participantes seudonimizados (12 por cada uno), con autorización confirmada por el propietario. Las señales son datos fisiológicos de origen humano; la ausencia de nombres en encabezados no demuestra anonimización. El mapeo de participantes no sustituye una evaluación agrupada ni demuestra generalización; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) antes de reutilizar o ampliar el conjunto.

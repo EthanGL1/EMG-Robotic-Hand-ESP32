@@ -1,5 +1,5 @@
 EMG — 24 submuestras equilibradas por registro
-No son 24 pacientes. Los 6 registros únicos pueden corresponder a menos de 6 personas; la identidad de participante no consta en los CSV.
+Son 24 submuestras de dos participantes seudonimizados, 12 por participante: P01 corresponde a R01–R03/M01–M12 y P02 a R04–R06/M13–M24. No son 24 pacientes ni se infiere identidad a partir de la señal.
 Se excluyó emg_dual_20261207_174924.csv, idéntico SHA-256 a emg_dual_20261207_174924(1).csv, que se conserva según el orden de carga.
 Método: por registro y gesto se ordenan las 8 repeticiones por número original; se asignan las primeras 2 a la primera submuestra, las siguientes 2 a la segunda, etc.
 Cada ensayo incluye las primeras 4000 filas de reposo previo y las primeras 3000 filas de movimiento. Se conservan las columnas y valores originales, incluidos los tiempos y repeticiones. No se interpola, genera ruido ni se duplican filas.
@@ -8,3 +8,5 @@ Los ensayos se ordenan cronológicamente dentro de la muestra pero NO necesariam
 Las fases inicial de calibración y final se excluyen; se recorta el excedente de filas por fase para igualar tamaños. El manifest de origen cuantifica las exclusiones.
 Para aprendizaje automático, separar entrenamiento y prueba por participante real; si se desconoce, al menos agrupar por registro_origen. No utilizar cortes de una misma grabación en ambos conjuntos ni afirmar validación interpaciente sin identificaciones reales.
 Las filas en los manifiestos son 1-indexadas y no cuentan la cabecera del CSV.
+
+ACTUALIZACIÓN DE PROCEDENCIA: el manifiesto fuente conservó participante_id como no_confirmado. El cruce del README del repositorio fuente Yehudha-kennedy/project6-emg-robotic-hand y las carpetas por participante asigna R01–R03 (M01–M12) a P01 y R04–R06 (M13–M24) a P02. El repositorio añade participante_id_asignado sin modificar las señales. Son 24 submuestras de dos participantes seudonimizados, 12 por cada uno; los 18 bloques son particiones de las seis grabaciones y no están incluidos en este paquete. Esta asignación proviene de la trazabilidad de archivos, no de similitud de señal.

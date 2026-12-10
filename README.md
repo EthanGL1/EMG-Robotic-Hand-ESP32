@@ -6,7 +6,7 @@ Prototipo universitario para capturar señales de electromiografía superficial 
 
 > **Alcance:** no es un dispositivo médico ni una prótesis validada. Tener código, esquemas o STL no demuestra que el montaje esté cableado, sea seguro o funcione físicamente.
 
-> **Datos humanos:** el propietario confirmó que cuenta con autorización de las personas participantes para publicar las 24 submuestras equilibradas. No se publican documentos personales ni se afirma aprobación ética. El conjunto agrupa seis registros de origen; la identidad de participantes no está confirmada y las muestras no representan 24 personas independientes. Consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md) y [la guía del conjunto equilibrado](datos/muestras_equilibradas/README.md).
+> **Datos humanos:** el propietario confirmó que cuenta con autorización para publicar las 24 submuestras equilibradas. El cruce de procedencia con el repositorio fuente asigna 12 muestras al participante seudonimizado P01 (R01–R03, M01–M12) y 12 a P02 (R04–R06, M13–M24). Son muestras de dos participantes, no 24 pacientes ni 24 sujetos independientes. No se publican documentos personales ni se afirma aprobación ética. Consulta [Privacidad y datos](documentacion/PRIVACIDAD_Y_DATOS.md) y [la guía del conjunto equilibrado](datos/muestras_equilibradas/README.md).
 
 ## Cómo se relacionan los modos
 
@@ -64,7 +64,7 @@ El [análisis biomecánico](documentacion/ANALISIS_BIOMECANICO.md) separa longit
 
 ## Datos, seguridad y atribución
 
-El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe las 24 submuestras equilibradas disponibles. Cada CSV contiene 98.000 filas; el paquete documenta seis grupos de grabación, pero no proporciona una correspondencia verificada entre grupos y participantes. Las capturas originales y resultados locales permanecen fuera de Git; publica otros datos únicamente con permisos correspondientes y documentación de procedencia.
+El [índice de datos](documentacion/DATOS_Y_MODELOS.md) describe las 24 submuestras equilibradas disponibles. Cada CSV contiene 98.000 filas y 14 ensayos. La asignación se verifica por la carpeta de participante del repositorio fuente y el cruce de los seis registros de origen: R01–R03 corresponden a P01 y R04–R06 a P02. Las capturas completas y los 18 bloques archivados no forman parte de este paquete. Las capturas locales y resultados permanecen fuera de Git; publica otros datos únicamente con permisos y procedencia documentados.
 
 Antes de energizar: revisa el [mapa de pines](documentacion/ASIGNACION_DE_PINES.md), los [límites técnicos](documentacion/LIMITACIONES.md), la alimentación real de los servos y la limitación de corriente de los LED. Debe existir un medio físico para desconectar la alimentación de actuadores. No conectes electrodos a una persona para validar solo software.
 

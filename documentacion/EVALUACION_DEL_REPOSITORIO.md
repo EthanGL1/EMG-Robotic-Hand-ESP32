@@ -19,7 +19,7 @@ La puntuación inicial se refiere al `origin/main` inspeccionado antes de esta r
 ## Acciones prioritarias antes de la entrega
 
 1. **P0 — Rúbrica:** localizar y confirmar el PDF oficial; ajustar nombres, pesos, número de personas, intentos y entregables a su texto exacto.
-2. **P0 — Privacidad:** el propietario confirmó la autorización para distribuir las 24 submuestras equilibradas que permanecen en el árbol actual. No se afirma aprobación ética ni se atribuyen IDs de participante no documentados. Mantener la agrupación por registro y no incorporar otros bloques o modelos sin revisar sus derechos.
+2. **P0 — Privacidad:** el propietario confirmó la autorización para distribuir las 24 submuestras equilibradas. El cruce de procedencia las asigna a dos participantes seudonimizados, 12 por cada uno; no se afirma aprobación ética ni anonimización. Mantener la agrupación por participante al evaluar generalización y no incorporar los 18 bloques o modelos sin revisar sus derechos.
 3. **P0 — Seguridad y control:** revisar el esquema contra el prototipo; verificar fuente de servos, limitación de corriente de LED, tierras, topes y desconexión física; cargar un solo firmware elegido en una prueba de banco.
 4. **P0 — Desempeño:** ejecutar el protocolo académico confirmado en el hardware real y registrar denominadores, falsas activaciones y latencias; no reutilizar pruebas sintéticas como evidencia de personas.
 5. **P1 — Biomecánica:** medir rangos articulares, transmisión/tendón, fuerzas y corriente; anotar instrumentos, incertidumbre y condiciones.

@@ -4,7 +4,7 @@
 
 Se comparó el repositorio de Ethan `EthanGL1/EMG-Robotic-Hand-ESP32` con el repositorio de referencia local que proporcionó el usuario. La rama actual parte de `origin/main` de Ethan y mantiene el firmware y los activos preexistentes. El repositorio de referencia no se modificó.
 
-La publicación actual incluye las 24 submuestras equilibradas y sus manifiestos desde el paquete local proporcionado para este proyecto. No incluye los 18 bloques, las seis grabaciones completas, modelos JSON por participante, resultados de personas, gráficas de desempeño humano ni salidas de evaluación de la referencia. La nota anterior de revisión sobre dos participantes no se puede mapear a los IDs del paquete equilibrado; consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md). El propietario confirmó la autorización para publicar las submuestras; no se declara aprobación ética.
+La publicación actual incluye las 24 submuestras equilibradas y sus manifiestos desde el paquete local proporcionado para este proyecto. La asignación verificada con las carpetas de muestras del repositorio fuente es P01 = M01–M12/R01–R03 y P02 = M13–M24/R04–R06. No incluye los 18 bloques, las seis grabaciones completas, modelos JSON por participante, resultados, gráficas de desempeño humano ni salidas de evaluación de la referencia. El propietario confirmó la autorización para publicar las submuestras; no se declara aprobación ética. Consulta [Privacidad y datos](PRIVACIDAD_Y_DATOS.md) para la procedencia y los límites.
 
 ## Comparación funcional
 

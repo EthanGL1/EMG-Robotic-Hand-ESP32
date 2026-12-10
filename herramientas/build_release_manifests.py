@@ -32,12 +32,17 @@ PUBLIC_INVENTORY_CSVS = frozenset(
         "electronica/materiales_y_costos/BOM.csv",
     }
 )
+RECORD_PARTICIPANT = {
+    **{f"R{record:02d}": "P01" for record in range(1, 4)},
+    **{f"R{record:02d}": "P02" for record in range(4, 7)},
+}
 BALANCED_SAMPLE_FILES = {
-    f"datos/muestras_equilibradas/muestras/M{sample:02d}_R{(sample - 1) // 4 + 1:02d}.csv": (
-        f"Submuestra equilibrada M{sample:02d}; 98.000 filas; grupo de grabación "
-        f"R{(sample - 1) // 4 + 1:02d}; identidad de participante no confirmada."
+    f"datos/muestras_equilibradas/muestras/M{sample:02d}_R{record:02d}.csv": (
+        f"Submuestra equilibrada M{sample:02d}; 98.000 filas; registro R{record:02d}; "
+        f"participante seudonimizado {RECORD_PARTICIPANT[f'R{record:02d}']}"
     )
     for sample in range(1, 25)
+    for record in [(sample - 1) // 4 + 1]
 }
 BALANCED_DATA_MANIFESTS = frozenset(
     {
@@ -194,14 +199,14 @@ def classify(relative: str) -> tuple[str, str, str, str]:
             "PROJECT_DATA_USAGE_DOCUMENTATION",
             "El propietario confirma autorización para distribución pública; no se asigna licencia general de reutilización ni se afirma aprobación ética",
             "PUBLIC_PACKAGE",
-            "Describe registros y submuestras sEMG; consultar procedencia y límites de identificación de participantes",
+            "Describe 24 submuestras asignadas por procedencia a P01 y P02; consultar el cruce y sus límites",
         )
     if relative in BALANCED_DATA_MANIFESTS:
         return (
             "PROJECT_DATA_INVENTORY",
             "Metadatos de muestras y segmentos; no constituye una licencia de uso de los datos",
             "PUBLIC_PACKAGE",
-            "Manifiesto del paquete equilibrado de 24 submuestras; identidades de participantes no confirmadas",
+            "Manifiestos de 24 submuestras; incluye participante_id_asignado y conserva el valor original no_confirmado",
         )
     if relative in PUBLIC_HUMAN_EMG_CSVS:
         return (

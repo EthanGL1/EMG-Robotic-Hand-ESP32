@@ -5,7 +5,7 @@ Este paquete contiene 24 CSV derivados de seis grupos de grabación. No son 24 p
 ## Contenido
 
 - muestras/: 24 CSV, desde M01_R01.csv hasta M24_R06.csv.
-- manifest_muestras.csv: una fila por submuestra.
+- manifest_muestras.csv: una fila por submuestra; conserva el campo de identidad del paquete recibido y añade `participante_id_asignado` con el cruce de procedencia verificado.
 - manifest_ensayos.csv: 672 filas que localizan los segmentos de reposo y movimiento.
 - registros_origen.csv: seis filas con metadatos de los registros de origen.
 - LEEME.txt: instrucciones de preparación preservadas desde el paquete fuente.
@@ -18,11 +18,24 @@ Según LEEME.txt, para cada registro y gesto se ordenaron ocho repeticiones por 
 
 Los ensayos de una submuestra se ordenan cronológicamente, pero no necesariamente son contiguos en la grabación. No se deben filtrar ni construir ventanas que atraviesen límites de ensayo. Los tiempos t_ms pueden conservar saltos o duplicados de origen. Los índices de fila de los manifiestos empiezan en 1 y excluyen la cabecera del CSV. Las fases iniciales de calibración y las fases finales se excluyeron; el manifiesto de origen registra las exclusiones.
 
-El paquete reporta seis grupos de grabación, R01–R06. Los manifiestos marcan la identidad de participante como no confirmada. Una nota anterior de revisión mencionó dos participantes y 18 bloques para un conjunto de referencia, pero este paquete no contiene una correspondencia verificable por participante ni los CSV de esos bloques. Por ello, aquí no se afirma que el conjunto represente exactamente a dos personas ni se publican 18 bloques.
+## Participantes, registros y bloques
+
+El conjunto principal tiene **24 submuestras de dos participantes seudonimizados: 12 por participante**. La asignación verificable es:
+
+| Participante seudonimizado | Registros de origen | Submuestras | Cantidad |
+|---|---|---|---:|
+| P01 | R01, R02, R03 | M01–M12 | 12 |
+| P02 | R04, R05, R06 | M13–M24 | 12 |
+
+El cruce se tomó del [README del paquete equilibrado del repositorio fuente](https://github.com/Yehudha-kennedy/project6-emg-robotic-hand/blob/main/datos/submuestras_equilibradas/README.md) y se cotejó con la ubicación exacta de M01–M12 en `datos/grabaciones/participante1/` y M13–M24 en `datos/grabaciones/participante2/`. Los 24 archivos publicados coinciden byte por byte con esas rutas del repositorio fuente (hash de blob Git y tamaño). La asignación se basa en procedencia y manifiestos, no en similitud de formas de onda.
+
+El paquete recibido conserva `participante_id=no_confirmado` en sus columnas originales. Las columnas añadidas `participante_id_asignado` expresan el cruce verificado sin modificar las señales ni borrar el valor original. La nota de asignación también se explica en [Privacidad y datos](../../documentacion/PRIVACIDAD_Y_DATOS.md).
+
+El repositorio fuente organiza seis grabaciones en 18 bloques: tres bloques consecutivos por grabación y nueve por participante. Esos bloques son particiones temporales, no personas ni nuevas muestras independientes, y no están incluidos aquí. No se asignaron participantes por tendencias de señal.
 
 ## Uso en análisis
 
-Para aprendizaje automático, separa los conjuntos de entrenamiento y prueba por participante real cuando exista una correspondencia verificable. Mientras no exista, agrupa al menos por registro de origen y no repartas segmentos de una misma grabación entre entrenamiento y prueba. No describas una evaluación como interparticipante sin identificadores de participante confirmados. Las 24 submuestras no constituyen 24 sujetos independientes.
+Para aprendizaje automático, utiliza `participante_id_asignado` para mantener las muestras de P01 y P02 separadas al evaluar generalización entre participantes. Si se evalúa dentro de participante, agrupa como mínimo por registro de origen y no repartas ensayos de una misma grabación entre entrenamiento y prueba. La asignación de dos participantes no convierte 24 archivos ni 336 ensayos en observaciones independientes; informa los resultados por participante y no presentes validación aleatoria por ensayo como generalización interparticipante.
 
 Las columnas y etiquetas originales se conservan. No se convierten automáticamente al protocolo D3/V3; revisa [Datos y modelos](../../documentacion/DATOS_Y_MODELOS.md) antes de usar estos archivos con el entrenador del repositorio.
 

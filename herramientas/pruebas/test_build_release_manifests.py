@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import sys
 import tempfile
 import unittest
@@ -130,6 +131,49 @@ class HumanDataRightsClassificationTests(unittest.TestCase):
         self.assertIn("confirma", rights)
         self.assertEqual(destination, "PUBLIC_PACKAGE_OWNER_CONFIRMED")
         self.assertFalse(builder.is_public_release_path("datos/datos_originales/registro_dual.csv"))
+
+
+class BalancedSampleParticipantAssignmentTests(unittest.TestCase):
+    def test_public_sample_inventory_assigns_twelve_samples_to_each_pseudonym(self) -> None:
+        self.assertEqual(len(builder.BALANCED_SAMPLE_FILES), 24)
+        for sample in range(1, 25):
+            record = (sample - 1) // 4 + 1
+            participant = "P01" if record <= 3 else "P02"
+            path = f"datos/muestras_equilibradas/muestras/M{sample:02d}_R{record:02d}.csv"
+            with self.subTest(sample=sample):
+                self.assertIn(path, builder.BALANCED_SAMPLE_FILES)
+                self.assertIn(participant, builder.BALANCED_SAMPLE_FILES[path])
+
+    def test_recording_crosswalk_has_three_origins_per_participant(self) -> None:
+        self.assertEqual(
+            [record for record, participant in builder.RECORD_PARTICIPANT.items() if participant == "P01"],
+            ["R01", "R02", "R03"],
+        )
+        self.assertEqual(
+            [record for record, participant in builder.RECORD_PARTICIPANT.items() if participant == "P02"],
+            ["R04", "R05", "R06"],
+        )
+
+    def test_enriched_manifests_have_twelve_samples_and_all_segments_assigned(self) -> None:
+        data_root = builder.ROOT / "datos" / "muestras_equilibradas"
+        with (data_root / "manifest_muestras.csv").open(encoding="utf-8", newline="") as stream:
+            samples = list(csv.DictReader(stream))
+        with (data_root / "registros_origen.csv").open(encoding="utf-8", newline="") as stream:
+            recordings = list(csv.DictReader(stream))
+        with (data_root / "manifest_ensayos.csv").open(encoding="utf-8", newline="") as stream:
+            segments = list(csv.DictReader(stream))
+
+        sample_counts = {}
+        for row in samples:
+            participant = row["participante_id_asignado"]
+            sample_counts[participant] = sample_counts.get(participant, 0) + 1
+            self.assertEqual(row["participante_id"], "no_confirmado")
+            self.assertEqual(row["participante_id_asignado"], builder.RECORD_PARTICIPANT[row["registro_origen"]])
+
+        self.assertEqual(sample_counts, {"P01": 12, "P02": 12})
+        self.assertEqual(len(recordings), 6)
+        self.assertEqual(len(segments), 672)
+        self.assertTrue(all(row["participante_id_asignado"] in {"P01", "P02"} for row in segments))
 
 
 if __name__ == "__main__":
